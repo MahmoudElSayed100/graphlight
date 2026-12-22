@@ -1,0 +1,9 @@
+__pycache__/
+*.egg-info/
+.venv/
+node_modules/
+frontend/dist/
+.env
+data/live_cache.jsonl
+.pytest_cache/
+.ruff_cache/
