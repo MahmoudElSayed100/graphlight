@@ -1,0 +1,43 @@
+# Pioneers of computing and AI. Chosen because the articles link to each other a lot.
+max_chars_per_article: 12000
+titles:
+  - Ada Lovelace
+  - Charles Babbage
+  - Analytical engine
+  - Alan Turing
+  - Turing Award
+  - Enigma machine
+  - Bletchley Park
+  - Gordon Welchman
+  - Tommy Flowers
+  - Colossus computer
+  - Max Newman
+  - Alonzo Church
+  - Kurt Gödel
+  - John von Neumann
+  - EDVAC
+  - ENIAC
+  - J. Presper Eckert
+  - John Mauchly
+  - Grace Hopper
+  - Howard H. Aiken
+  - Harvard Mark I
+  - Claude Shannon
+  - Norbert Wiener
+  - Warren Sturgis McCulloch
+  - Walter Pitts
+  - Frank Rosenblatt
+  - Perceptron
+  - Marvin Minsky
+  - John McCarthy (computer scientist)
+  - Lisp (programming language)
+  - Dartmouth workshop
+  - Allen Newell
+  - Herbert A. Simon
+  - Arthur Samuel (computer scientist)
+  - John Backus
+  - Edsger W. Dijkstra
+  - Donald Knuth
+  - Douglas Engelbart
+  - Barbara Liskov
+  - Geoffrey Hinton
