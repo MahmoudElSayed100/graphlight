@@ -439,9 +439,10 @@ const currentSection = (sections, line = 0.55) =>
 
 function header(life, { project, sections, repo }, glide) {
   const path = make("b", {}, `~/${project}`);
-  const command = make("em");
-  const logo = make("a", { className: "k-logo", href: HOME, ariaLabel: "mahmoud@ai, back to elsayed.engineer" },
-    "mahmoud@ai:", path, "$ ", command, make("i", { className: "k-caret" }));
+  const command = make("em", { ariaHidden: "true" });
+  const logo = make("a", { className: "k-logo", href: HOME },
+    "mahmoud@ai:", path, "$ ", command, make("i", { className: "k-caret" }),
+    make("span", { className: "k-sr" }, " back to elsayed.engineer"));
   const links = make("div", { className: "k-links", id: "k-links" },
     make("a", { className: "k-home", href: HOME }, "← portfolio"),
     ...sections.map((s) => make("a", { href: `#${s.id}` }, s.label ?? s.id)),
@@ -519,7 +520,7 @@ function header(life, { project, sections, repo }, glide) {
 }
 
 function footer(life, { repo, quips }, openTerminal, glide) {
-  const key = make("button", { type: "button", ariaLabel: "Open the terminal" }, "[T]");
+  const key = make("button", { type: "button" }, "[T]", make("span", { className: "k-sr" }, " open the terminal"));
   const top = make("a", { href: "#" }, "back to top ↑");
   const foot = make("footer", { className: "k-foot" },
     make("div", {}, `© ${new Date().getFullYear()} Mahmoud El Sayed · Paris, France`),
