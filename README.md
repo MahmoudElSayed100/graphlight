@@ -131,4 +131,4 @@ GRAPHLIGHT_TEST_NEO4J_URI=bolt://localhost:7687 pytest
 
 ## Data and licence
 
-Code: [MIT](LICENSE). The text in `corpus/pages/`, `corpus/demo/graph.yaml`, `data/` and `frontend/public/data/` comes from Wikipedia under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It was changed: articles are shortened, with headings and reference sections removed. [`corpus/pages/manifest.json`](corpus/pages/manifest.json) lists every article with the exact revision used. Fonts: Space Grotesk and JetBrains Mono, under the SIL Open Font License.
+Code: [MIT](LICENSE). The text in `corpus/pages/`, `corpus/demo/graph.yaml`, `data/` and `frontend/public/data/` comes from Wikipedia under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It was changed: articles are shortened, with headings and reference sections removed. [`corpus/pages/manifest.json`](corpus/pages/manifest.json) lists every article with the exact revision used. Bundled in `frontend/src/kit/`: Space Grotesk and JetBrains Mono (SIL Open Font License) and Lenis (MIT).
