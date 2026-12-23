@@ -45,12 +45,26 @@ def strip_sections(text: str, max_chars: int) -> str:
     return "\n\n".join(kept)
 
 
+def _get(client: httpx.Client, params: dict, attempts: int = 6) -> httpx.Response:
+    """GET the API, waiting as long as it asks when it is busy."""
+    for _ in range(attempts):
+        response = client.get(API, params=params)
+        if response.status_code != 429:
+            break
+        time.sleep(min(int(response.headers.get("retry-after", "30")) + 1, 120))
+    return response
+
+
 def fetch(titles: list[str], out_dir: Path, max_chars: int) -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
-    manifest = []
+    record = out_dir / "manifest.json"
+    manifest = json.loads(record.read_text()) if record.exists() else []
+    done = {m["requested"] for m in manifest}
     with httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=30) as client:
         for title in titles:
-            response = client.get(API, params={
+            if title in done:  # already downloaded: keep the recorded revision
+                continue
+            response = _get(client, {
                 "action": "query", "format": "json", "formatversion": "2", "redirects": "1",
                 "prop": "extracts|revisions", "explaintext": "1", "rvprop": "ids|timestamp",
                 "titles": title,
@@ -64,15 +78,16 @@ def fetch(titles: list[str], out_dir: Path, max_chars: int) -> None:
             (out_dir / f"{slug}.txt").write_text(strip_sections(page["extract"], max_chars) + "\n")
             manifest.append({
                 "file": f"{slug}.txt",
+                "requested": title,
                 "title": page["title"],
                 "revision_id": str(revision["revid"]),
                 "revision_time": revision["timestamp"],
                 "url": f"https://en.wikipedia.org/w/index.php?oldid={revision['revid']}",
                 "license": LICENSE,
             })
-            print(f"fetched {page['title']} @ {revision['revid']}")
-            time.sleep(0.5)
-    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+            record.write_text(json.dumps(manifest, indent=2) + "\n")
+            print(f"fetched {page['title']} @ {revision['revid']}", flush=True)
+            time.sleep(2)
 
 
 def load(corpus_dir: Path) -> list[tuple[Document, str]]:

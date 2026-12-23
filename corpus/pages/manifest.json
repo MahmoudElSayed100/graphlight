@@ -1,0 +1,362 @@
+[
+  {
+    "file": "ada-lovelace.txt",
+    "requested": "Ada Lovelace",
+    "title": "Ada Lovelace",
+    "revision_id": "1391368534",
+    "revision_time": "2026-12-13T22:39:51Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1391368534",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "charles-babbage.txt",
+    "requested": "Charles Babbage",
+    "title": "Charles Babbage",
+    "revision_id": "1392322777",
+    "revision_time": "2026-12-19T02:39:00Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392322777",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "analytical-engine.txt",
+    "requested": "Analytical engine",
+    "title": "Analytical engine",
+    "revision_id": "1391728912",
+    "revision_time": "2026-12-15T19:25:07Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1391728912",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "alan-turing.txt",
+    "requested": "Alan Turing",
+    "title": "Alan Turing",
+    "revision_id": "1392111860",
+    "revision_time": "2026-12-17T20:01:28Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392111860",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "turing-award.txt",
+    "requested": "Turing Award",
+    "title": "Turing Award",
+    "revision_id": "1391896248",
+    "revision_time": "2026-12-16T15:25:26Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1391896248",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "enigma-machine.txt",
+    "requested": "Enigma machine",
+    "title": "Enigma machine",
+    "revision_id": "1389179007",
+    "revision_time": "2026-12-02T05:52:49Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1389179007",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "bletchley-park.txt",
+    "requested": "Bletchley Park",
+    "title": "Bletchley Park",
+    "revision_id": "1390288035",
+    "revision_time": "2026-12-08T16:45:29Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390288035",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "gordon-welchman.txt",
+    "requested": "Gordon Welchman",
+    "title": "Gordon Welchman",
+    "revision_id": "1381086052",
+    "revision_time": "2026-10-19T23:04:50Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1381086052",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "tommy-flowers.txt",
+    "requested": "Tommy Flowers",
+    "title": "Tommy Flowers",
+    "revision_id": "1376959965",
+    "revision_time": "2026-09-27T03:57:54Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1376959965",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "colossus-computer.txt",
+    "requested": "Colossus computer",
+    "title": "Colossus computer",
+    "revision_id": "1392871641",
+    "revision_time": "2026-12-22T18:33:55Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392871641",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "max-newman.txt",
+    "requested": "Max Newman",
+    "title": "Max Newman",
+    "revision_id": "1387053181",
+    "revision_time": "2026-11-22T05:29:32Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387053181",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "alonzo-church.txt",
+    "requested": "Alonzo Church",
+    "title": "Alonzo Church",
+    "revision_id": "1389486973",
+    "revision_time": "2026-12-04T00:33:44Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1389486973",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "kurt-g-del.txt",
+    "requested": "Kurt G\u00f6del",
+    "title": "Kurt G\u00f6del",
+    "revision_id": "1392528542",
+    "revision_time": "2026-12-20T14:40:28Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392528542",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "john-von-neumann.txt",
+    "requested": "John von Neumann",
+    "title": "John von Neumann",
+    "revision_id": "1392543556",
+    "revision_time": "2026-12-20T17:06:09Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392543556",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "edvac.txt",
+    "requested": "EDVAC",
+    "title": "EDVAC",
+    "revision_id": "1388261608",
+    "revision_time": "2026-11-27T09:17:41Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1388261608",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "eniac.txt",
+    "requested": "ENIAC",
+    "title": "ENIAC",
+    "revision_id": "1392105724",
+    "revision_time": "2026-12-17T19:14:49Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392105724",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "j-presper-eckert.txt",
+    "requested": "J. Presper Eckert",
+    "title": "J. Presper Eckert",
+    "revision_id": "1383112900",
+    "revision_time": "2026-11-01T01:33:02Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383112900",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "john-mauchly.txt",
+    "requested": "John Mauchly",
+    "title": "John Mauchly",
+    "revision_id": "1383241026",
+    "revision_time": "2026-11-01T18:31:04Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1383241026",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "grace-hopper.txt",
+    "requested": "Grace Hopper",
+    "title": "Grace Hopper",
+    "revision_id": "1390740818",
+    "revision_time": "2026-12-10T18:56:21Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390740818",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "howard-h-aiken.txt",
+    "requested": "Howard H. Aiken",
+    "title": "Howard H. Aiken",
+    "revision_id": "1391224710",
+    "revision_time": "2026-12-13T03:19:34Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1391224710",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "harvard-mark-i.txt",
+    "requested": "Harvard Mark I",
+    "title": "Harvard Mark I",
+    "revision_id": "1379363178",
+    "revision_time": "2026-10-09T14:27:38Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1379363178",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "claude-shannon.txt",
+    "requested": "Claude Shannon",
+    "title": "Claude Shannon",
+    "revision_id": "1392864755",
+    "revision_time": "2026-12-22T17:29:54Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392864755",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "norbert-wiener.txt",
+    "requested": "Norbert Wiener",
+    "title": "Norbert Wiener",
+    "revision_id": "1392880648",
+    "revision_time": "2026-12-22T19:47:23Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392880648",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "warren-sturgis-mcculloch.txt",
+    "requested": "Warren Sturgis McCulloch",
+    "title": "Warren Sturgis McCulloch",
+    "revision_id": "1390932706",
+    "revision_time": "2026-12-11T14:35:55Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390932706",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "walter-pitts.txt",
+    "requested": "Walter Pitts",
+    "title": "Walter Pitts",
+    "revision_id": "1390939159",
+    "revision_time": "2026-12-11T15:18:47Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390939159",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "frank-rosenblatt.txt",
+    "requested": "Frank Rosenblatt",
+    "title": "Frank Rosenblatt",
+    "revision_id": "1380681031",
+    "revision_time": "2026-10-17T06:18:30Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1380681031",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "perceptron.txt",
+    "requested": "Perceptron",
+    "title": "Perceptron",
+    "revision_id": "1387461587",
+    "revision_time": "2026-11-24T01:29:38Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387461587",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "marvin-minsky.txt",
+    "requested": "Marvin Minsky",
+    "title": "Marvin Minsky",
+    "revision_id": "1388469064",
+    "revision_time": "2026-11-28T08:43:00Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1388469064",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "john-mccarthy-computer-scientist.txt",
+    "requested": "John McCarthy (computer scientist)",
+    "title": "John McCarthy (computer scientist)",
+    "revision_id": "1385694682",
+    "revision_time": "2026-11-14T19:49:40Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1385694682",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "lisp-programming-language.txt",
+    "requested": "Lisp (programming language)",
+    "title": "Lisp (programming language)",
+    "revision_id": "1391030460",
+    "revision_time": "2026-12-12T00:01:59Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1391030460",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "dartmouth-workshop.txt",
+    "requested": "Dartmouth workshop",
+    "title": "Dartmouth workshop",
+    "revision_id": "1386331308",
+    "revision_time": "2026-11-18T00:00:55Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1386331308",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "allen-newell.txt",
+    "requested": "Allen Newell",
+    "title": "Allen Newell",
+    "revision_id": "1390102229",
+    "revision_time": "2026-12-07T14:17:02Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1390102229",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "herbert-a-simon.txt",
+    "requested": "Herbert A. Simon",
+    "title": "Herbert A. Simon",
+    "revision_id": "1391365729",
+    "revision_time": "2026-12-13T22:24:21Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1391365729",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "arthur-samuel-computer-scientist.txt",
+    "requested": "Arthur Samuel (computer scientist)",
+    "title": "Arthur Samuel (computer scientist)",
+    "revision_id": "1388951130",
+    "revision_time": "2026-12-01T02:09:55Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1388951130",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "john-backus.txt",
+    "requested": "John Backus",
+    "title": "John Backus",
+    "revision_id": "1392696025",
+    "revision_time": "2026-12-21T15:29:54Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392696025",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "edsger-w-dijkstra.txt",
+    "requested": "Edsger W. Dijkstra",
+    "title": "Edsger W. Dijkstra",
+    "revision_id": "1387087283",
+    "revision_time": "2026-11-22T12:12:58Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1387087283",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "donald-knuth.txt",
+    "requested": "Donald Knuth",
+    "title": "Donald Knuth",
+    "revision_id": "1391266534",
+    "revision_time": "2026-12-13T08:39:03Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1391266534",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "douglas-engelbart.txt",
+    "requested": "Douglas Engelbart",
+    "title": "Douglas Engelbart",
+    "revision_id": "1391279135",
+    "revision_time": "2026-12-13T10:19:27Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1391279135",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "barbara-liskov.txt",
+    "requested": "Barbara Liskov",
+    "title": "Barbara Liskov",
+    "revision_id": "1391263670",
+    "revision_time": "2026-12-13T08:20:12Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1391263670",
+    "license": "CC BY-SA 4.0"
+  },
+  {
+    "file": "geoffrey-hinton.txt",
+    "requested": "Geoffrey Hinton",
+    "title": "Geoffrey Hinton",
+    "revision_id": "1392249692",
+    "revision_time": "2026-12-18T16:25:51Z",
+    "url": "https://en.wikipedia.org/w/index.php?oldid=1392249692",
+    "license": "CC BY-SA 4.0"
+  }
+]
