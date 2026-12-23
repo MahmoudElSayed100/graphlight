@@ -1,0 +1,46 @@
+# Frozen before any retrieval measurement. Facts are checked against the article text.
+- {"id": "s01", "type": "single", "question": "Who designed the analytical engine?", "gold": "Charles Babbage.", "facts": [[["analytical engine", "Babbage"]]]}
+- {"id": "s02", "type": "single", "question": "Which machine did Tommy Flowers design and build during the Second World War?", "gold": "Colossus.", "facts": [[["Flowers", "Colossus"]]]}
+- {"id": "s03", "type": "single", "question": "Who is the Turing Award named after?", "gold": "Alan Turing.", "facts": [[["named after", "Alan Turing"]]]}
+- {"id": "s04", "type": "single", "question": "In which year did Donald Knuth receive the Turing Award?", "gold": "1974.", "facts": [[["Knuth", "1974"]]]}
+- {"id": "s05", "type": "single", "question": "Which programming language did the team led by John Backus invent?", "gold": "FORTRAN.", "facts": [[["Backus", "FORTRAN"]]]}
+- {"id": "s06", "type": "single", "question": "Where did Alan Turing work during the Second World War?", "gold": "At the Government Code and Cypher School at Bletchley Park.", "facts": [[["Turing", "Bletchley Park"]]]}
+- {"id": "s07", "type": "single", "question": "What is Alonzo Church best known for?", "gold": "The lambda calculus, the Church-Turing thesis and proving the Entscheidungsproblem unsolvable.", "facts": [[["Church", "lambda calculus"]]]}
+- {"id": "s08", "type": "single", "question": "Who coined the term machine learning in 1959?", "gold": "Arthur Samuel.", "facts": [[["Samuel", "machine learning", "1959"]]]}
+- {"id": "s09", "type": "single", "question": "When did John McCarthy begin developing Lisp?", "gold": "In 1958.", "facts": [[["McCarthy", "Lisp", "1958"]]]}
+- {"id": "s10", "type": "single", "question": "Which award did Barbara Liskov receive for 2008?", "gold": "The Turing Award.", "facts": [[["Liskov", "2008", "Turing Award"]]]}
+- {"id": "s11", "type": "single", "question": "Who is considered the originator of cybernetics?", "gold": "Norbert Wiener.", "facts": [[["Wiener", "cybernetics"]]]}
+- {"id": "s12", "type": "single", "question": "Which input device came out of Douglas Engelbart's lab?", "gold": "The computer mouse.", "facts": [[["Engelbart", "mouse"]]]}
+- {"id": "s13", "type": "single", "question": "Who led the Harvard Mark I team that Grace Hopper joined?", "gold": "Howard H. Aiken.", "facts": [[["Mark I", "led by", "Aiken"]]]}
+- {"id": "s14", "type": "single", "question": "Who wrote The Art of Computer Programming?", "gold": "Donald Knuth.", "facts": [[["Knuth", "Art of Computer Programming"]]]}
+- {"id": "s15", "type": "single", "question": "Which electromechanical codebreaking machine did Turing design?", "gold": "The Bombe.", "facts": [[["Turing", "Bombe"]]]}
+- {"id": "m01", "type": "multi", "question": "Which inventor's difference engine inspired the man who led Grace Hopper's Harvard Mark I team?", "gold": "Charles Babbage's difference engine inspired Howard Aiken, who led the team.", "facts": [[["Mark I", "Aiken"]], [["Babbage", "difference engine", "inspired"], ["Babbage", "Aiken"]]]}
+- {"id": "m02", "type": "multi", "question": "The doctoral supervisor of Alan Turing is best known for which formal system?", "gold": "Turing's supervisor was Alonzo Church, known for the lambda calculus.", "facts": [[["Turing", "Church", "doctoral"], ["Turing", "STUDENT OF", "Church"]], [["Church", "lambda calculus"]]]}
+- {"id": "m03", "type": "multi", "question": "Who developed the programming language that was influenced by Church's lambda calculus?", "gold": "John McCarthy developed Lisp.", "facts": [[["Lisp", "lambda calculus"]], [["McCarthy", "Lisp"]]]}
+- {"id": "m04", "type": "multi", "question": "Which programming language was created by a person Barbara Liskov worked with at Stanford?", "gold": "Lisp, created by John McCarthy.", "facts": [[["she worked with John McCarthy"], ["Liskov", "COLLABORATED WITH", "McCarthy"]], [["McCarthy", "Lisp"]]]}
+- {"id": "m05", "type": "multi", "question": "Which book by Marvin Minsky attacked the work of the creator of the Mark I Perceptron?", "gold": "Perceptrons, by Minsky and Papert, attacked Frank Rosenblatt's work.", "facts": [[["Rosenblatt", "Mark I Perceptron"]], [["Perceptrons", "Minsky", "Rosenblatt"]]]}
+- {"id": "m06", "type": "multi", "question": "Whose plans was the machine built by Tommy Flowers based on?", "gold": "Colossus was based on plans developed by Max Newman.", "facts": [[["Flowers", "Colossus"]], [["Colossus", "Max Newman"], ["plans", "Newman"]]]}
+- {"id": "m07", "type": "multi", "question": "The company that built UNIVAC I was started by the designers of which earlier computer?", "gold": "Mauchly and Eckert, who designed ENIAC, started the Eckert-Mauchly Computer Corporation.", "facts": [[["Eckert", "Mauchly", "Computer Corporation"], ["Mauchly", "FOUNDED", "Eckert"]], [["Mauchly", "ENIAC"], ["Eckert", "ENIAC"]]]}
+- {"id": "m08", "type": "multi", "question": "Which award, named after a Bletchley Park codebreaker, did John McCarthy receive?", "gold": "The Turing Award, named after Alan Turing.", "facts": [[["McCarthy", "Turing Award"]], [["named after", "Alan Turing"]]]}
+- {"id": "m09", "type": "multi", "question": "Who did Claude Shannon meet in 1943 that had studied under Alonzo Church?", "gold": "Alan Turing.", "facts": [[["Shannon", "Turing", "1943"], ["Shannon", "RELATED TO", "Turing"]], [["Turing", "Church", "doctoral"], ["Turing", "STUDENT OF", "Church"]]]}
+- {"id": "m10", "type": "multi", "question": "Which university's computing laboratory did Turing join in 1948, and who had founded it?", "gold": "The University of Manchester laboratory founded by Max Newman.", "facts": [[["Turing", "Newman", "1948"], ["Turing", "WORKED AT", "Computing Machine Laboratory"]], [["Newman", "established", "Computing Machine Laboratory"], ["Newman", "FOUNDED", "Computing Machine Laboratory"]]]}
+- {"id": "m11", "type": "multi", "question": "Which laureate shared the 1975 Turing Award with Allen Newell, and in which field did that person later win a Nobel prize?", "gold": "Herbert Simon, who won the Nobel Memorial Prize in Economic Sciences in 1978.", "facts": [[["Newell", "Simon", "Turing Award"]], [["Simon", "Nobel", "Economic"]]]}
+- {"id": "m12", "type": "multi", "question": "Which organisers of the Dartmouth workshop also met Turing during the war?", "gold": "Claude Shannon.", "facts": [[["Dartmouth", "Shannon"]], [["Shannon", "Turing"]]]}
+- {"id": "m13", "type": "multi", "question": "Who proposed an artificial neuron with Walter Pitts, and what was their 1943 paper called?", "gold": "Warren McCulloch; A Logical Calculus of the Ideas Immanent in Nervous Activity.", "facts": [[["McCulloch", "Pitts"]], [["A Logical Calculus of the Ideas Immanent in Nervous Activity"]]]}
+- {"id": "m14", "type": "multi", "question": "Which consultant to the ENIAC designers wrote the First Draft of a Report on the EDVAC?", "gold": "John von Neumann.", "facts": [[["ENIAC", "von Neumann", "consulting"], ["von Neumann", "EDVAC", "consulting"]], [["von Neumann", "First Draft"]]]}
+- {"id": "m15", "type": "multi", "question": "Which collaborator of Ada Lovelace designed the machine she wrote about, and what was it called?", "gold": "Charles Babbage; the analytical engine.", "facts": [[["Lovelace", "Babbage"]], [["analytical engine", "Babbage"]]]}
+- {"id": "u01", "type": "unanswerable", "question": "What did Ada Lovelace think of Alan Turing?"}
+- {"id": "u02", "type": "unanswerable", "question": "What was Grace Hopper's salary at the Eckert-Mauchly Computer Corporation?"}
+- {"id": "u03", "type": "unanswerable", "question": "Which programming language did Charles Babbage write for the Harvard Mark I?"}
+- {"id": "u04", "type": "unanswerable", "question": "How many children did Tommy Flowers have?"}
+- {"id": "u05", "type": "unanswerable", "question": "What did Donald Knuth say about large language models?"}
+- {"id": "u06", "type": "unanswerable", "question": "Which car did John von Neumann drive to Los Alamos in 1943?"}
+- {"id": "u07", "type": "unanswerable", "question": "Who won the Turing Award in 2030?"}
+- {"id": "u08", "type": "unanswerable", "question": "What is the capital of Australia?"}
+- {"id": "u09", "type": "unanswerable", "question": "Which chess opening did Claude Shannon prefer?"}
+- {"id": "u10", "type": "unanswerable", "question": "What did Barbara Liskov study at the University of Manchester?"}
+- {"id": "u11", "type": "unanswerable", "question": "How much did it cost to build the analytical engine when it was completed?"}
+- {"id": "u12", "type": "unanswerable", "question": "Which of Geoffrey Hinton's students invented Lisp?"}
+- {"id": "u13", "type": "unanswerable", "question": "What was Alonzo Church's favourite food?"}
+- {"id": "u14", "type": "unanswerable", "question": "Did Edsger Dijkstra work at Bletchley Park during the war, and in which hut?"}
+- {"id": "u15", "type": "unanswerable", "question": "What is the GPU memory needed to train the Mark I Perceptron?"}
