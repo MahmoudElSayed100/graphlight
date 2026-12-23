@@ -1,4 +1,4 @@
-# `docker compose up demo`   recorded demo, no key needed, http://localhost:8000
+# `docker compose up demo`   demo, no key needed, http://localhost:8000
 # `docker compose up live`   live mode on Neo4j, needs ANTHROPIC_API_KEY
 services:
   demo:
@@ -10,6 +10,7 @@ services:
     ports: ["127.0.0.1:7474:7474", "127.0.0.1:7687:7687"]
     environment:
       NEO4J_AUTH: neo4j/${GRAPHLIGHT_NEO4J_PASSWORD:-graphlight-local}
+    volumes: ["neo4j-data:/data"]
     healthcheck:
       test: ["CMD", "cypher-shell", "-u", "neo4j", "-p", "${GRAPHLIGHT_NEO4J_PASSWORD:-graphlight-local}", "RETURN 1"]
       interval: 5s
@@ -24,7 +25,13 @@ services:
       GRAPHLIGHT_STORE: neo4j
       GRAPHLIGHT_NEO4J_URI: bolt://neo4j:7687
       GRAPHLIGHT_NEO4J_PASSWORD: ${GRAPHLIGHT_NEO4J_PASSWORD:-graphlight-local}
-    command: sh -c "graphlight load-neo4j && graphlight serve --host 0.0.0.0"
+      FASTEMBED_CACHE_PATH: /models
+    volumes: ["./data:/app/data", "models:/models"]
+    command: sh -c "graphlight load-neo4j --if-empty && graphlight serve --host 0.0.0.0"
     depends_on:
       neo4j:
         condition: service_healthy
+
+volumes:
+  neo4j-data:
+  models:
