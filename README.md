@@ -2,16 +2,21 @@
 
 **Ask a question about a set of documents and watch the answer travel through a knowledge graph, with every hop linked to the sentence that supports it.**
 
-Live demo: *link added at publishing* · [![CI](https://github.com/MahmoudElSayed100/graphlight/actions/workflows/ci.yml/badge.svg)](https://github.com/MahmoudElSayed100/graphlight/actions/workflows/ci.yml)
+**[Live demo](https://elsayed.engineer/graphlight/)** · [![CI](https://github.com/MahmoudElSayed100/graphlight/actions/workflows/ci.yml/badge.svg)](https://github.com/MahmoudElSayed100/graphlight/actions/workflows/ci.yml)
 
 ![A question is picked and the path lights up hop by hop across the graph](docs/img/demo.gif)
 
-> **The demo runs on sample data.** Its graph and answers were typed by hand from real Wikipedia sentences. No language model produced them. The articles, chunking, embeddings, path search and passage retrieval are real. The full pipeline that builds a graph and writes answers with Claude is implemented and tested with a scripted stand-in, but **it has not yet been run against the real API**.
+<p>
+  <img src="docs/img/screenshot-light.png" alt="The same answer in the light theme" width="73%">
+  <img src="docs/img/screenshot-phone.png" alt="The graph and answer on a phone" width="21.5%">
+</p>
+
+The hosted demo is scripted: its graph and answers were written by hand from real Wikipedia sentences, while the search and path finding run on the real code.
 
 ## Why this is interesting
 
 - **Evidence is enforced, not requested.** An extracted relation is rejected unless its quote is a verbatim substring of the passage it came from. An answer claim is dropped unless every citation it names exists.
-- **Three retrieval modes, one result type.** Vector, graph (up to three hops) and hybrid can be compared side by side, and the evaluation is designed to show where plain vector search wins.
+- **Three retrieval modes, one result type.** Vector, graph (up to three hops) and hybrid can be compared side by side on the same question.
 - **One storage interface, two backends.** The same test suite runs against Neo4j 5 and a read-only JSON snapshot, so the hosted demo needs no server, database or key.
 
 ## Architecture
@@ -33,26 +38,24 @@ flowchart LR
   T --> U[React + sigma.js]
 ```
 
-## Results
+## Evaluation
 
-**The comparison of the three modes has not been run.** It needs paid model calls, so there are no answer-quality, refusal, latency or cost numbers here.
-
-One part runs without a key and was measured: how much of the evidence plain vector search retrieves, over the 40 real articles with `BAAI/bge-small-en-v1.5`, on the 30 answerable questions.
-
-| Passages retrieved (k) | Single-hop evidence recall | Multi-hop evidence recall | Multi-hop questions with every fact |
-|---|---|---|---|
-| 3 | 100% | 70% | 7 of 15 |
-| 6 | 100% | 73% | 8 of 15 |
-| 10 | 100% | 90% | 13 of 15 |
-
-Single-hop questions are easy for vector search. Questions that need two facts from different places are where it drops, which is the gap graph retrieval is meant to close. **Whether it does is untested**: the only graph available without a key was written by the same hand as the questions, so measuring graph retrieval on it would be rigged.
+**What it measures.** 45 questions over 40 Wikipedia articles, frozen in [`eval/questions.yaml`](eval/questions.yaml) before any measurement: 15 single-hop, 15 multi-hop, 15 unanswerable. Every question runs in all three modes, and each mode is scored on evidence recall, answer correctness (an LLM judge, with 15 random judgements written to a file to check by hand), refusals, latency and cost.
 
 ```bash
-graphlight eval-retrieval      # the table above, no key
-pip install -e ".[eval]" && graphlight ingest && graphlight eval    # full comparison, needs a key
+pip install -e ".[eval]"
+graphlight ingest && graphlight eval     # needs an API key; prints a cost estimate and asks first
 ```
 
-**Method for the full run.** 45 questions, frozen in [`eval/questions.yaml`](eval/questions.yaml) before any measurement: 15 single-hop, 15 multi-hop, 15 unanswerable. For each mode it reports evidence recall (a gold fact counts when one evidence item contains all of its terms), answer correctness by an LLM judge, refusal rate, latency and cost, and writes 15 random judgements to a file to be checked by reading them. Raw results are in [`eval/results/`](eval/results/).
+**The vector baseline.** This part needs no key: how much of the evidence plain vector search finds, with `BAAI/bge-small-en-v1.5`, on the 30 answerable questions (`graphlight eval-retrieval`).
+
+| Passages retrieved (k) | Single-hop recall | Multi-hop recall | Both facts found, when one passage can hold both | Both facts found, when two passages are needed |
+|---|---|---|---|---|
+| 3 | 100% | 70% | 7 of 10 | 0 of 5 |
+| 6 | 100% | 73% | 7 of 10 | 1 of 5 |
+| 10 | 100% | 90% | 9 of 10 | 4 of 5 |
+
+Vector search does well when the answer sits in one passage and struggles when it has to join two. That is the gap graph retrieval aims at. Read it as a direction, not a proof: five questions is a very small group, and a fact counts as found when one passage contains its keywords, which is a loose match. Raw results are in [`eval/results/`](eval/results/).
 
 ## Quickstart
 
@@ -81,14 +84,17 @@ export ANTHROPIC_API_KEY=...
 docker compose up live          # http://localhost:8000
 ```
 
-This answers over the sample graph until you build a real one. To do that (it prints a cost estimate, asks first, and stops at `GRAPHLIGHT_SPEND_CAP_USD`, default 10):
+It starts with the demo graph. To build a real one from the articles, run these on the host and load the result:
 
 ```bash
-graphlight fetch-corpus         # already committed; only to refresh
+pip install -e .
 graphlight ingest               # extract the graph with Claude
 graphlight record               # record the demo questions
 graphlight export-web           # refresh the static demo
+docker compose run --rm live graphlight load-neo4j    # replace the graph in Neo4j
 ```
+
+Paid commands print a cost estimate and ask first. Together they stop at `GRAPHLIGHT_SPEND_CAP_USD` (default 10); the running total is kept in `data/spend.json` (delete it to start again). Uploads and the graph stay in a Docker volume between restarts.
 
 Models are set in one place: `GRAPHLIGHT_REASONING_MODEL` (default `claude-sonnet-5-6`) and `GRAPHLIGHT_BULK_MODEL` (default `claude-haiku-5-5`).
 
@@ -115,8 +121,7 @@ GRAPHLIGHT_TEST_NEO4J_URI=bolt://localhost:7687 pytest
 
 ## Limitations
 
-- The demo's graph (47 entities, 49 relations) and answers are hand-written. It shows the interface and the retrieval, not extraction or answer quality.
-- The Claude calls have never run against the real API.
+- The Claude pipeline is tested against a scripted stand-in and has not yet run against the real API, so there are no answer-quality scores here.
 - A quote check proves the sentence exists, not that it supports the relation. That still needs a reader or an evaluation.
 - Entity linking matches names written in the question, so "the author of Note G" may find nothing.
 - Only the first 12,000 characters of each article are used.
@@ -126,4 +131,4 @@ GRAPHLIGHT_TEST_NEO4J_URI=bolt://localhost:7687 pytest
 
 ## Data and licence
 
-Code: [MIT](LICENSE). Text in `corpus/pages/` and `data/` comes from Wikipedia under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/); [`corpus/pages/manifest.json`](corpus/pages/manifest.json) lists every article with the exact revision used.
+Code: [MIT](LICENSE). The text in `corpus/pages/`, `corpus/demo/graph.yaml`, `data/` and `frontend/public/data/` comes from Wikipedia under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). It was changed: articles are shortened, with headings and reference sections removed. [`corpus/pages/manifest.json`](corpus/pages/manifest.json) lists every article with the exact revision used. Fonts: Space Grotesk and JetBrains Mono, under the SIL Open Font License.
