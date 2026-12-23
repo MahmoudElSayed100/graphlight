@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import AnswerCard from "./AnswerCard";
 import * as api from "./api";
+import { explorer } from "./explorer";
 import EvidenceList from "./EvidenceList";
-import GraphCanvas, { TYPE_COLORS } from "./GraphCanvas";
+import GraphCanvas, { TYPE_TOKENS } from "./GraphCanvas";
+import { theme } from "./kit/kit.js";
 import type { AskResult, Evidence, GraphData, Mode, Replays } from "./types";
 
 const HOP_MS = 850;
@@ -34,11 +36,15 @@ export default function App() {
   const [pathIndex, setPathIndex] = useState(0);
   const [active, setActive] = useState<string | null>(null);
   const reducedMotion = useMedia("(prefers-reduced-motion: reduce)");
-  const [dark, setDark] = useState(true); // dark first, like elsayed.engineer
+  const [dark, setDark] = useState(() => theme.get() === "dark");
   const narrow = useMedia("(max-width: 860px)");
-  const stage = useRef<HTMLDivElement>(null);
+  const controls = useRef<HTMLDivElement>(null);
 
-  useEffect(() => { document.documentElement.dataset.theme = dark ? "dark" : "light"; }, [dark]);
+  useEffect(() => {
+    const change = () => setDark(theme.get() === "dark");
+    window.addEventListener("k-theme", change);
+    return () => window.removeEventListener("k-theme", change);
+  }, []);
 
   useEffect(() => {
     api.load().then(
@@ -81,10 +87,8 @@ export default function App() {
     setRunKey((k) => k + 1);
   };
 
-  // On a phone the graph sits below the questions: bring it into view before it lights up.
-  const reveal = () => {
-    if (narrow) stage.current?.scrollIntoView({ block: "center", behavior: reducedMotion ? "auto" : "smooth" });
-  };
+  // On a phone, put the questions and the graph on screen together before the path lights up.
+  const reveal = () => { if (narrow) explorer.glide(controls.current); };
 
   const askModel = async (text: string) => {
     if (text.trim().length < 3) return;
@@ -114,6 +118,10 @@ export default function App() {
       reveal();
     }
   };
+
+  const chooseMode = (next: Mode) => { setMode(next); setPathIndex(0); setActive(null); };
+
+  useEffect(() => { Object.assign(explorer, { questions: replays.questions, suggest, setMode: chooseMode }); });
 
   const askLive = (event: React.FormEvent) => {
     event.preventDefault();
@@ -162,36 +170,33 @@ export default function App() {
   const needsLiveMode = !live && replays.questions.length === 0;
 
   return (
-    <>
+    <div className="k-window explorer" id="explorer">
       <header>
-        <h1>graphlight<span>:~$</span></h1>
-        <p>Ask a question. Watch the answer travel through a knowledge graph.</p>
-        <span className="badge" title={badge.title}>{badge.text}</span>
-        <button className="ghost" onClick={() => setDark(!dark)} aria-label="Switch colour theme">{dark ? "☀" : "☾"}</button>
+        guest@elsayed.engineer: ~/graphlight
       </header>
-
-      <main>
+      <div className="panes">
         <div className="side">
-          <div className="ask">
+          <div className="ask" ref={controls}>
             {live && (
               <form onSubmit={askLive}>
                 <label htmlFor="q" className="sr">Your question</label>
-                <input id="q" value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={500}
+                <input id="q" className="k-field" value={question} onChange={(e) => setQuestion(e.target.value)} maxLength={500}
                   placeholder="How is John McCarthy connected to Alonzo Church?" />
-                <button type="submit" className="primary" disabled={!!busy}>Ask</button>
+                <button type="submit" className="k-btn primary" disabled={!!busy}>Ask</button>
               </form>
             )}
             <div className="controls">
               <div className="segmented" role="radiogroup" aria-label="Retrieval mode">
                 {MODES.map(([value, label]) => (
                   <button key={value} role="radio" aria-checked={mode === value}
-                    onClick={() => { setMode(value); setPathIndex(0); setActive(null); }}>{label}</button>
+                    onClick={() => chooseMode(value)}>{label}</button>
                 ))}
               </div>
               <label><input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} /> Compare with vector</label>
+              <span className="k-chip" title={badge.title}>{badge.text}</span>
             </div>
             {replays.questions.length > 0 && (
-              <nav aria-label="Suggested questions" className={`suggested ${shown ? "short" : ""}`}>
+              <nav aria-label="Suggested questions" data-lenis-prevent={shown ? "" : undefined} className={`suggested ${shown ? "short" : ""}`}>
                 {replays.questions.map((q) => (
                   <button key={q.id} className={question === q.question ? "on" : ""} disabled={!!busy}
                     onClick={() => suggest(q.id)}>{q.question}</button>
@@ -219,12 +224,12 @@ export default function App() {
         </div>
 
         <div className="content">
-        <div className="stage" ref={stage}>
+        <div className="stage">
           <GraphCanvas data={data} path={path} step={step} evidenceIds={evidenceIds} selected={selectedEdge}
             dark={dark} reducedMotion={reducedMotion} onSelect={selectEdge} />
           <ul className="legend" aria-label="Entity types">
-            {Object.entries(TYPE_COLORS).filter(([type]) => data.entities.some((e) => e.type === type)).map(([type, color]) => (
-              <li key={type}><i style={{ background: color }} />{type.toLowerCase()}</li>
+            {Object.entries(TYPE_TOKENS).filter(([type]) => data.entities.some((e) => e.type === type)).map(([type, token]) => (
+              <li key={type}><i style={{ background: `var(${token})` }} />{type.toLowerCase()}</li>
             ))}
           </ul>
           {clicked && (
@@ -273,10 +278,10 @@ export default function App() {
           )}
         </div>
         </div>
-      </main>
-      <footer>
+      </div>
+      <p className="credit">
         Text from Wikipedia under CC BY-SA 4.0 (shortened, headings and reference sections removed); each passage links to the exact revision used.
-      </footer>
-    </>
+      </p>
+    </div>
   );
 }

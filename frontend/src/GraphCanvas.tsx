@@ -3,15 +3,21 @@ import { useEffect, useMemo, useRef } from "react";
 import Sigma from "sigma";
 import type { GraphData, Hop } from "./types";
 
-export const TYPE_COLORS: Record<string, string> = {
-  PERSON: "#8b7ff5", MACHINE: "#39d6e0", ORGANIZATION: "#6ee7b7", PLACE: "#a3b86c",
-  WORK: "#f59ecb", CONCEPT: "#ff6f9c", AWARD: "#f5c542", EVENT: "#8e8ea8",
+/** Every colour comes from the design kit's tokens, so the graph follows the theme. */
+export const TYPE_TOKENS: Record<string, string> = {
+  PERSON: "--violet", MACHINE: "--neon", ORGANIZATION: "--ok", PLACE: "--edge",
+  WORK: "--violet-dim", CONCEPT: "--bad", AWARD: "--warn", EVENT: "--muted",
 };
 
-const THEMES = {
-  dark: { label: "#e9e9f2", node: "#23233a", edge: "#4a4a78", faded: "#1b1b2d", lit: "#8b7ff5", pulse: "#39d6e0" },
-  light: { label: "#17172b", node: "#dcdcea", edge: "#a9a9c8", faded: "#ececf4", lit: "#5b4fd1", pulse: "#0b8f99" },
-};
+function readPalette() {
+  const style = getComputedStyle(document.documentElement);
+  const token = (name: string) => style.getPropertyValue(name).trim();
+  return {
+    label: token("--text"), plate: token("--card"), rest: token("--line"), edge: token("--violet-dim"),
+    lit: token("--violet"), pulse: token("--neon"), picked: token("--bad"),
+    types: Object.fromEntries(Object.entries(TYPE_TOKENS).map(([type, name]) => [type, token(name)])),
+  };
+}
 
 const PLATE = 18; // height of a name's background, px
 const NAMED_HUBS = 9; // how many names the opening view shows
@@ -32,6 +38,7 @@ export default function GraphCanvas(props: Props) {
   const container = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null);
   const sigma = useRef<Sigma | null>(null);
+  const palette = useRef(readPalette());
   const light = useRef<() => void>(() => {});
   const state = useRef(props);
   state.current = props;
@@ -43,7 +50,7 @@ export default function GraphCanvas(props: Props) {
       g.addNode(e.id, {
         label: e.name, x: e.x, y: e.y, hub: hubs.has(e.id),
         size: 3 + Math.min(9, Math.sqrt(e.degree) * 1.5),
-        color: TYPE_COLORS[e.type] ?? "#888",
+        entity: e.type,
       });
     }
     for (const r of data.relations) g.addEdgeWithKey(r.id, r.source, r.target, { size: 1, type: "arrow" });
@@ -68,7 +75,6 @@ export default function GraphCanvas(props: Props) {
       if (path.length) litNodes.add(path[0].from_id);
       focus = path.length > 0 || lit.size > 0;
     };
-    const theme = () => (state.current.dark ? THEMES.dark : THEMES.light);
     // Names go right, below, left or above their node, wherever they cover least.
     let obstacles: { x: number; y: number }[] = [];
     let plates: [number, number, number][] = [];
@@ -93,12 +99,12 @@ export default function GraphCanvas(props: Props) {
         context.font = `${settings.labelSize}px ${settings.labelFont}`;
         const [x, y, width] = place(node.x, node.y, node.size + 8, context.measureText(node.label).width + 8);
         context.globalAlpha = 0.82;
-        context.fillStyle = state.current.dark ? "#10101d" : "#ffffff";
+        context.fillStyle = palette.current.plate;
         context.beginPath();
         context.roundRect(x, y, width, PLATE, 5);
         context.fill();
         context.globalAlpha = 1;
-        context.fillStyle = theme().label;
+        context.fillStyle = palette.current.label;
         context.fillText(node.label, x + 4, y + 13);
       },
       // Sigma's default hover box is white, which hides light labels in the dark theme.
@@ -106,25 +112,26 @@ export default function GraphCanvas(props: Props) {
         if (!node.label) return;
         context.font = `${settings.labelSize}px ${settings.labelFont}`;
         const width = context.measureText(node.label).width;
-        context.fillStyle = state.current.dark ? "#10101d" : "#ffffff";
-        context.strokeStyle = theme().lit;
+        context.fillStyle = palette.current.plate;
+        context.strokeStyle = palette.current.lit;
         context.beginPath();
         context.roundRect(node.x + node.size + 2, node.y - 11, width + 12, 22, 6);
         context.fill();
         context.stroke();
-        context.fillStyle = theme().label;
+        context.fillStyle = palette.current.label;
         context.fillText(node.label, node.x + node.size + 8, node.y + 4);
       },
       nodeReducer: (node, attrs) => {
-        if (!focus) return { ...attrs, forceLabel: attrs.hub, label: attrs.hub ? attrs.label : "" };
+        const color = palette.current.types[attrs.entity];
+        if (!focus) return { ...attrs, color, forceLabel: attrs.hub, label: attrs.hub ? attrs.label : "" };
         return litNodes.has(node)
-          ? { ...attrs, size: attrs.size + 3, forceLabel: true, zIndex: 2 }
-          : { ...attrs, color: theme().node, label: "", zIndex: 0 };
+          ? { ...attrs, color, size: attrs.size + 3, forceLabel: true, zIndex: 2 }
+          : { ...attrs, color: palette.current.rest, label: "", zIndex: 0 };
       },
       edgeReducer: (edge, attrs) => {
-        if (!focus) return { ...attrs, color: theme().edge };
-        if (!lit.has(edge)) return { ...attrs, color: theme().faded };
-        const color = edge === state.current.selected ? "#ff6f9c" : theme().lit;
+        if (!focus) return { ...attrs, color: palette.current.edge };
+        if (!lit.has(edge)) return { ...attrs, color: palette.current.rest };
+        const color = edge === state.current.selected ? palette.current.picked : palette.current.lit;
         return { ...attrs, color, size: 3.5, zIndex: 2 };
       },
     });
@@ -132,6 +139,11 @@ export default function GraphCanvas(props: Props) {
       const at = (node: string) => renderer.graphToViewport(graph.getNodeAttributes(node) as { x: number; y: number });
       plates = [];
       obstacles = (focus ? [...litNodes] : graph.nodes()).map(at);
+      for (const node of litNodes) { // the discs themselves, not only their centres
+        const { x, y } = at(node);
+        const r = renderer.scaleSize(graph.getNodeAttribute(node, "size") + 3);
+        for (let a = 0; a < 8; a += 1) obstacles.push({ x: x + r * Math.cos(a * 0.785), y: y + r * Math.sin(a * 0.785) });
+      }
       for (const id of lit) {
         if (!graph.hasEdge(id)) continue;
         const [a, b] = graph.extremities(id).map(at);
@@ -140,6 +152,15 @@ export default function GraphCanvas(props: Props) {
     });
     renderer.on("clickEdge", ({ edge }) => state.current.onSelect(edge));
     renderer.on("clickStage", () => state.current.onSelect(null));
+    // The page scrolls over the graph. Zoom with ctrl or cmd and the wheel, a pinch, or the buttons.
+    const camera = renderer.getCamera();
+    const outer = box.parentElement!;
+    const wheel = (e: WheelEvent) => { camera.enabledZooming = e.ctrlKey || e.metaKey; };
+    const wheelDone = () => { camera.enabledZooming = true; };
+    const touch = (e: TouchEvent) => { renderer.getTouchCaptor().enabled = e.touches.length > 1; };
+    outer.addEventListener("wheel", wheel, { capture: true, passive: true });
+    outer.addEventListener("wheel", wheelDone, { passive: true });
+    outer.addEventListener("touchstart", touch, { capture: true, passive: true });
     light.current = recompute;
     recompute();
     renderer.refresh();
@@ -161,7 +182,7 @@ export default function GraphCanvas(props: Props) {
       context.clearRect(0, 0, width, height);
       if (!focus) return;
       const at = (node: string) => renderer.graphToViewport(graph.getNodeAttributes(node) as { x: number; y: number });
-      const colors = theme();
+      const colors = palette.current;
       for (const node of litNodes) {
         const { x, y } = at(node);
         const radius = renderer.scaleSize((graph.getNodeAttribute(node, "size") as number) + 3);
@@ -190,14 +211,20 @@ export default function GraphCanvas(props: Props) {
       });
     };
     frame = requestAnimationFrame(draw);
-    return () => { cancelAnimationFrame(frame); renderer.kill(); sigma.current = null; };
+    return () => {
+      outer.removeEventListener("wheel", wheel, { capture: true });
+      outer.removeEventListener("wheel", wheelDone);
+      outer.removeEventListener("touchstart", touch, { capture: true });
+      cancelAnimationFrame(frame); renderer.kill();
+      sigma.current = null;
+    };
   }, [graph]);
 
   useEffect(() => {
     const renderer = sigma.current;
     if (!renderer) return;
-    renderer.setSetting("labelColor", { color: (dark ? THEMES.dark : THEMES.light).label });
-    light.current(); // reducers read these sets, so they must be current before refresh
+    palette.current = readPalette();
+    light.current(); // reducers read these, so they must be current before refresh
     renderer.refresh();
   }, [dark, graph, step, props.selected, props.evidenceIds, path]);
 
@@ -225,11 +252,25 @@ export default function GraphCanvas(props: Props) {
     renderer.getCamera().animate(target, { duration: reducedMotion ? 0 : 700 });
   }, [path, props.evidenceIds, graph, reducedMotion]);
 
+  const zoom = (factor: number | null) => {
+    const camera = sigma.current?.getCamera();
+    if (!camera) return;
+    const ratio = factor === null ? 1 : camera.getBoundedRatio(camera.getState().ratio * factor);
+    camera.animate(factor === null ? { x: 0.5, y: 0.5, ratio } : { ratio }, { duration: reducedMotion ? 0 : 250 });
+  };
+
   return (
-    <div className="viewport" role="img"
-      aria-label={`Knowledge graph with ${data.entities.length} entities and ${data.relations.length} relations. The same path is listed as text below.`}>
-      <div ref={container} className="canvas" />
-      <canvas ref={overlay} className="glow" aria-hidden="true" />
+    <div className="viewport">
+      <div className="drawing" role="img"
+        aria-label={`Knowledge graph with ${data.entities.length} entities and ${data.relations.length} relations. The same path is listed as text below.`}>
+        <div ref={container} className="canvas" />
+        <canvas ref={overlay} className="glow" aria-hidden="true" />
+      </div>
+      <div className="zoom">
+        <button onClick={() => zoom(1 / 1.5)} aria-label="Zoom in">+</button>
+        <button onClick={() => zoom(1.5)} aria-label="Zoom out">−</button>
+        <button onClick={() => zoom(null)} aria-label="Show the whole graph">⤢</button>
+      </div>
     </div>
   );
 }

@@ -3,12 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Ask a question and watch the answer travel through a knowledge graph." />
-    <title>Graphlight · Graph RAG explorer</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='3' cy='12' r='2.5' fill='%23e8a317'/><circle cx='13' cy='4' r='2.5' fill='%23e8a317'/><path d='M3 12 13 4' stroke='%23e8a317' stroke-width='1.5'/></svg>" />
+    <meta name="description" content="Ask a question and watch the answer travel through a knowledge graph, with every hop linked to the sentence that supports it." />
+    <meta name="theme-color" content="#07070d" />
+    <title>Graphlight · Graph RAG explorer by Mahmoud El Sayed</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070d'/%3E%3Cpath d='M18 20L46 30L22 46' stroke='%23534ab7' stroke-width='2.5' fill='none'/%3E%3Ccircle cx='18' cy='20' r='6' fill='%238b7ff5'/%3E%3Ccircle cx='46' cy='30' r='6' fill='%238b7ff5'/%3E%3Ccircle cx='22' cy='46' r='6' fill='%238b7ff5'/%3E%3C/svg%3E" />
+    <!-- before anything is painted, so a light visitor never sees a dark flash -->
+    <script>try{if(localStorage.getItem("elsayed-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
   </head>
   <body>
-    <div id="root"></div>
+    <header class="k-hero">
+      <p class="k-pre"><k-glitch>// GRAPH RAG EXPLORER</k-glitch></p>
+      <h1><k-title>Graph<b>light</b></k-title></h1>
+      <div class="k-sub">
+        <k-typed lines="> follow the light, not the vibes|> no quote, no edge|> three hops from McCarthy to Church"></k-typed>
+        <p>Ask how two things are connected and watch the answer travel through a knowledge graph. Every hop links to the sentence that supports it.</p>
+      </div>
+      <div class="k-cta">
+        <a class="k-btn primary" id="play" href="#ask">Light a path ↓</a>
+        <a class="k-btn ghost" href="https://github.com/MahmoudElSayed100/graphlight">Read the code</a>
+        <button class="k-btn ghost" id="term"><span class="k-mouse">press <kbd class="k-key">T</kbd></span> open terminal</button>
+      </div>
+      <div class="k-meta">
+        <div><span class="k-wheel" aria-hidden="true"></span> scroll to explore the graph</div>
+        <div>input: question → output: path + proof</div>
+      </div>
+    </header>
+
+    <main class="k-main">
+      <section class="k-stage" id="ask">
+        <div class="k-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7l12 4M18 11 8 18" /><circle cx="5" cy="6" r="2" /><circle cx="19" cy="11" r="2" /><circle cx="7" cy="19" r="2" /></svg></div>
+        <p class="k-tag"><k-decode>01 / ASK</k-decode></p>
+        <h2><k-decode>Pick a question,</k-decode> <span class="dim"><k-decode>follow the light</k-decode></span></h2>
+        <div id="root"></div>
+      </section>
+
+      <section class="k-stage" id="how">
+        <div class="k-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6" /></svg></div>
+        <p class="k-tag"><k-decode>02 / HOW</k-decode></p>
+        <h2><k-decode>No quote,</k-decode> <span class="dim"><k-decode>no edge</k-decode></span></h2>
+        <div class="k-grid">
+          <div class="k-card" data-k-reveal><div class="k-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM9 12h6M9 16h6" /></svg></div><h3>Read</h3><p>Documents are cut into passages. Claude is asked for entities and relations as structured output.</p></div>
+          <div class="k-card" data-k-reveal><div class="k-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg></div><h3>Prove</h3><p>Each relation must quote its passage word for word. If the quote is not in the text, the edge is rejected.</p></div>
+          <div class="k-card" data-k-reveal><div class="k-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="m16 16 4 4" /></svg></div><h3>Search</h3><p>By similar passages, by paths of up to three hops, or by both. All three return the same kind of result.</p></div>
+          <div class="k-card" data-k-reveal><div class="k-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" /></svg></div><h3>Answer</h3><p>Every claim cites its evidence. A claim that cites something that does not exist is dropped.</p></div>
+        </div>
+        <div class="k-chips stack" data-k-reveal><span class="k-chip">Python</span><span class="k-chip">FastAPI</span><span class="k-chip">Neo4j</span><span class="k-chip">Claude</span><span class="k-chip">bge-small embeddings</span><span class="k-chip">React</span><span class="k-chip">sigma.js</span></div>
+      </section>
+
+      <section class="k-stage" id="why">
+        <div class="k-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M3 20h18" /></svg></div>
+        <p class="k-tag"><k-decode>03 / WHY</k-decode></p>
+        <h2><k-decode>Vector search</k-decode> <span class="dim"><k-decode>finds, but joining is harder</k-decode></span></h2>
+        <!-- figures from eval/results/vector_retrieval.md, k = 6 -->
+        <div class="k-card bars" data-k-reveal>
+          <h3>Questions where vector search found both facts, in its top 6 passages</h3>
+          <div class="bar"><span>One passage can hold both</span><i><b style="width: 70%"></b></i><strong>7 of 10</strong></div>
+          <div class="bar"><span>Two passages are needed</span><i><b style="width: 20%"></b></i><strong>1 of 5</strong></div>
+          <p>Measured on 40 Wikipedia articles. With 10 passages it becomes 9 of 10 and 4 of 5. Five questions is a very small group, so read it as a direction, not a proof. Joining facts is the gap that graph search aims at. <a href="https://github.com/MahmoudElSayed100/graphlight#evaluation">How it is evaluated</a></p>
+        </div>
+      </section>
+    </main>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
