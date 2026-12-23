@@ -4,7 +4,6 @@ import * as api from "./api";
 import { explorer } from "./explorer";
 import EvidenceList from "./EvidenceList";
 import GraphCanvas, { TYPE_TOKENS } from "./GraphCanvas";
-import { theme } from "./kit/kit.js";
 import type { AskResult, Evidence, GraphData, Mode, Replays } from "./types";
 
 const HOP_MS = 850;
@@ -36,15 +35,9 @@ export default function App() {
   const [pathIndex, setPathIndex] = useState(0);
   const [active, setActive] = useState<string | null>(null);
   const reducedMotion = useMedia("(prefers-reduced-motion: reduce)");
-  const [dark, setDark] = useState(() => theme.get() === "dark");
   const narrow = useMedia("(max-width: 860px)");
   const controls = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const change = () => setDark(theme.get() === "dark");
-    window.addEventListener("k-theme", change);
-    return () => window.removeEventListener("k-theme", change);
-  }, []);
 
   useEffect(() => {
     api.load().then(
@@ -226,7 +219,7 @@ export default function App() {
         <div className="content">
         <div className="stage">
           <GraphCanvas data={data} path={path} step={step} evidenceIds={evidenceIds} selected={selectedEdge}
-            dark={dark} reducedMotion={reducedMotion} onSelect={selectEdge} />
+            reducedMotion={reducedMotion} onSelect={selectEdge} />
           <ul className="legend" aria-label="Entity types">
             {Object.entries(TYPE_TOKENS).filter(([type]) => data.entities.some((e) => e.type === type)).map(([type, token]) => (
               <li key={type}><i style={{ background: `var(${token})` }} />{type.toLowerCase()}</li>

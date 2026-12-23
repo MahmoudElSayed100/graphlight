@@ -131,6 +131,7 @@ class Title extends Piece {
       const font = (s) => (p.font = `700 ${s}px "Space Grotesk", sans-serif`);
       const wide = (run) => run.reduce((sum, [t]) => sum + p.measureText(t).width, 0);
       const room = Math.min(this.clientWidth, 820);
+      if (!room) return; // hidden, or its styles are not here yet: the observer below calls again
       font(100);
       const fs = Math.min(96, (98 * room) / Math.max(...runs.map(wide)));
       font(fs);
@@ -176,37 +177,41 @@ class Title extends Piece {
       [mx, my] = [x - box.left, y - box.top];
     };
     const away = () => (mx = my = AWAY);
-    let width = innerWidth;
     life.on(window, "k-theme", recolour);
-    life.on(window, "resize", () => innerWidth !== width && ((width = innerWidth), build()));
     life.on(window, "pointermove", (e) => e.pointerType !== "touch" && reach(e.clientX, e.clientY));
     life.on(window, "touchmove", (e) => reach(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
     life.on(window, "touchend", away);
     life.on(root, "mouseleave", away);
-    document.fonts
-      .load('700 40px "Space Grotesk"')
-      .catch(() => {})
-      .then(() => {
-        if (this.life !== life) return;
-        build();
-        if (quiet) return;
-        life.loop(() => {
-          if (canvas.getBoundingClientRect().bottom < 0) return;
-          for (const p of dots) {
-            const [dx, dy] = [p.x - mx, p.y - my];
-            const d = Math.hypot(dx, dy);
-            if (d < 60 && d > 0.1) {
-              p.vx += (dx / d) * 2.6;
-              p.vy += (dy / d) * 2.6;
-            }
-            p.vx = (p.vx + (p.hx - p.x) * 0.04) * 0.87;
-            p.vy = (p.vy + (p.hy - p.y) * 0.04) * 0.87;
-            p.x += p.vx;
-            p.y += p.vy;
-          }
-          paint();
-        });
-      });
+    // Safari can run this before the stylesheet arrives. The title then has no width and no font, so it is
+    // built when it first gets a width, and again whenever that changes.
+    let width = 0;
+    const sized = new ResizeObserver(() => {
+      if (!this.clientWidth || this.clientWidth === width) return;
+      width = this.clientWidth;
+      document.fonts
+        .load('700 40px "Space Grotesk"')
+        .catch(() => {})
+        .then(() => this.life === life && build());
+    });
+    sized.observe(this);
+    life.add(() => sized.disconnect());
+    if (quiet) return;
+    life.loop(() => {
+      if (!dots.length || canvas.getBoundingClientRect().bottom < 0) return;
+      for (const p of dots) {
+        const [dx, dy] = [p.x - mx, p.y - my];
+        const d = Math.hypot(dx, dy);
+        if (d < 60 && d > 0.1) {
+          p.vx += (dx / d) * 2.6;
+          p.vy += (dy / d) * 2.6;
+        }
+        p.vx = (p.vx + (p.hx - p.x) * 0.04) * 0.87;
+        p.vy = (p.vy + (p.hy - p.y) * 0.04) * 0.87;
+        p.x += p.vx;
+        p.y += p.vy;
+      }
+      paint();
+    });
   }
 }
 
@@ -388,6 +393,7 @@ function network(life, sections) {
   };
   scroll();
   life.on(window, "scroll", scroll, { passive: true });
+  life.on(window, "resize", scroll);
   life.on(window, "pointermove", (e) => e.pointerType !== "touch" && ([mx, my] = [e.clientX, e.clientY]));
   life.on(root, "mouseleave", () => (mx = my = AWAY));
   life.loop((t) => draw(t, false));
@@ -759,6 +765,18 @@ export function mount({ project, sections = [], repo = "", commands = {}, quips 
   watch();
   grown.observe(document.body, { childList: true, subtree: true });
   life.add(() => (seen.disconnect(), grown.disconnect()));
+
+  // Safari can get here before the stylesheet does: read the colours and positions again once it has arrived
+  if (!token("--bg")) {
+    const wait = setInterval(() => {
+      if (!token("--bg")) return;
+      clearInterval(wait);
+      theme.restore();
+      window.dispatchEvent(new CustomEvent("k-theme", { detail: theme.get() }));
+      window.dispatchEvent(new Event("resize"));
+    }, 50);
+    life.add(() => clearInterval(wait));
+  }
 
   return { glide, openTerminal: term.show, closeTerminal: term.hide, theme, destroy: life.end };
 }

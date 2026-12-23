@@ -1,5 +1,5 @@
 import { MultiDirectedGraph } from "graphology";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Sigma from "sigma";
 import type { GraphData, Hop } from "./types";
 
@@ -28,13 +28,12 @@ interface Props {
   step: number;         // how many of them are lit
   evidenceIds: Set<string>;
   selected: string | null;
-  dark: boolean;
   reducedMotion: boolean;
   onSelect: (relationId: string | null) => void;
 }
 
 export default function GraphCanvas(props: Props) {
-  const { data, path, step, dark, reducedMotion } = props;
+  const { data, path, step, reducedMotion } = props;
   const container = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null);
   const sigma = useRef<Sigma | null>(null);
@@ -57,9 +56,26 @@ export default function GraphCanvas(props: Props) {
     return g;
   }, [data]);
 
+  // Safari can run this before the stylesheet arrives, and sigma refuses a container without a height.
+  // So the graph is drawn once its box has a size, and follows that size afterwards.
+  const [sized, setSized] = useState(false);
   useEffect(() => {
     const box = container.current;
     if (!box) return;
+    const watch = new ResizeObserver(() => {
+      if (!box.clientWidth || !box.clientHeight) return;
+      setSized(true);
+      sigma.current?.resize();
+      sigma.current?.scheduleRefresh();
+    });
+    watch.observe(box);
+    return () => watch.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const box = container.current;
+    if (!box || !sized) return;
+    palette.current = readPalette();
     // Sets derived from the current props; recomputed before every refresh.
     let lit = new Set<string>();
     let litNodes = new Set<string>();
@@ -165,7 +181,9 @@ export default function GraphCanvas(props: Props) {
     recompute();
     renderer.refresh();
     sigma.current = renderer;
-    void document.fonts.ready.then(() => sigma.current === renderer && renderer.refresh());
+    void document.fonts.load("12px 'JetBrains Mono'").catch(() => {}).then(() => sigma.current === renderer && renderer.refresh());
+    const recolour = () => { palette.current = readPalette(); renderer.refresh(); };
+    window.addEventListener("k-theme", recolour);
 
     // The light itself: halos on the lit nodes and a spark running along each lit hop.
     let frame = 0;
@@ -215,18 +233,17 @@ export default function GraphCanvas(props: Props) {
       outer.removeEventListener("wheel", wheel, { capture: true });
       outer.removeEventListener("wheel", wheelDone);
       outer.removeEventListener("touchstart", touch, { capture: true });
-      cancelAnimationFrame(frame); renderer.kill();
+      window.removeEventListener("k-theme", recolour); cancelAnimationFrame(frame); renderer.kill();
       sigma.current = null;
     };
-  }, [graph]);
+  }, [graph, sized]);
 
   useEffect(() => {
     const renderer = sigma.current;
     if (!renderer) return;
-    palette.current = readPalette();
     light.current(); // reducers read these, so they must be current before refresh
     renderer.refresh();
-  }, [dark, graph, step, props.selected, props.evidenceIds, path]);
+  }, [graph, sized, step, props.selected, props.evidenceIds, path]);
 
   // Frame the whole answer path once, so the animation happens in view.
   useEffect(() => {
@@ -250,7 +267,7 @@ export default function GraphCanvas(props: Props) {
       };
     }
     renderer.getCamera().animate(target, { duration: reducedMotion ? 0 : 700 });
-  }, [path, props.evidenceIds, graph, reducedMotion]);
+  }, [path, props.evidenceIds, graph, sized, reducedMotion]);
 
   const zoom = (factor: number | null) => {
     const camera = sigma.current?.getCamera();
