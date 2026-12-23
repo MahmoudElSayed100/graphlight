@@ -49,7 +49,7 @@ Single-hop questions are easy for vector search. Questions that need two facts f
 
 ```bash
 graphlight eval-retrieval      # the table above, no key
-graphlight ingest && graphlight eval    # the full comparison, needs a key
+pip install -e ".[eval]" && graphlight ingest && graphlight eval    # full comparison, needs a key
 ```
 
 **Method for the full run.** 45 questions, frozen in [`eval/questions.yaml`](eval/questions.yaml) before any measurement: 15 single-hop, 15 multi-hop, 15 unanswerable. For each mode it reports evidence recall (a gold fact counts when one evidence item contains all of its terms), answer correctness by an LLM judge, refusal rate, latency and cost, and writes 15 random judgements to a file to be checked by reading them. Raw results are in [`eval/results/`](eval/results/).
