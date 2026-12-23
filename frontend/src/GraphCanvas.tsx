@@ -4,9 +4,17 @@ import Sigma from "sigma";
 import type { GraphData, Hop } from "./types";
 
 export const TYPE_COLORS: Record<string, string> = {
-  PERSON: "#4c8df6", MACHINE: "#e0663a", ORGANIZATION: "#2fa98c", PLACE: "#8f9a3c",
-  WORK: "#a66bd6", CONCEPT: "#d65c8a", AWARD: "#c99a17", EVENT: "#7c86a0",
+  PERSON: "#8b7ff5", MACHINE: "#39d6e0", ORGANIZATION: "#6ee7b7", PLACE: "#a3b86c",
+  WORK: "#f59ecb", CONCEPT: "#ff6f9c", AWARD: "#f5c542", EVENT: "#8e8ea8",
 };
+
+const THEMES = {
+  dark: { label: "#e9e9f2", node: "#23233a", edge: "#4a4a78", faded: "#1b1b2d", lit: "#8b7ff5", pulse: "#39d6e0" },
+  light: { label: "#17172b", node: "#dcdcea", edge: "#a9a9c8", faded: "#ececf4", lit: "#5b4fd1", pulse: "#0b8f99" },
+};
+
+const PLATE = 18; // height of a name's background, px
+const NAMED_HUBS = 9; // how many names the opening view shows
 
 interface Props {
   data: GraphData;
@@ -22,6 +30,7 @@ interface Props {
 export default function GraphCanvas(props: Props) {
   const { data, path, step, dark, reducedMotion } = props;
   const container = useRef<HTMLDivElement>(null);
+  const overlay = useRef<HTMLCanvasElement>(null);
   const sigma = useRef<Sigma | null>(null);
   const light = useRef<() => void>(() => {});
   const state = useRef(props);
@@ -29,31 +38,28 @@ export default function GraphCanvas(props: Props) {
 
   const graph = useMemo(() => {
     const g = new MultiDirectedGraph();
+    const hubs = new Set([...data.entities].sort((a, b) => b.degree - a.degree).slice(0, NAMED_HUBS).map((e) => e.id));
     for (const e of data.entities) {
       g.addNode(e.id, {
-        label: e.name, x: e.x, y: e.y,
-        size: 2.5 + Math.min(9, Math.sqrt(e.degree) * 1.4),
+        label: e.name, x: e.x, y: e.y, hub: hubs.has(e.id),
+        size: 3 + Math.min(9, Math.sqrt(e.degree) * 1.5),
         color: TYPE_COLORS[e.type] ?? "#888",
       });
     }
-    for (const r of data.relations) {
-      g.addEdgeWithKey(r.id, r.source, r.target, {
-        label: r.type.replaceAll("_", " ").toLowerCase(), size: 1, type: "arrow",
-      });
-    }
+    for (const r of data.relations) g.addEdgeWithKey(r.id, r.source, r.target, { size: 1, type: "arrow" });
     return g;
   }, [data]);
 
   useEffect(() => {
-    if (!container.current) return;
-    // Sets derived from the current props; recomputed on every refresh.
+    const box = container.current;
+    if (!box) return;
+    // Sets derived from the current props; recomputed before every refresh.
     let lit = new Set<string>();
     let litNodes = new Set<string>();
     let focus = false;
     const recompute = () => {
       const { path, step, evidenceIds, selected } = state.current;
-      const shown = path.slice(0, step);
-      lit = new Set(path.length ? shown.map((h) => h.relation_id) : evidenceIds);
+      lit = new Set(path.length ? path.slice(0, step).map((h) => h.relation_id) : evidenceIds);
       litNodes = new Set();
       if (selected && graph.hasEdge(selected)) lit.add(selected);
       for (const id of lit) {
@@ -62,28 +68,75 @@ export default function GraphCanvas(props: Props) {
       if (path.length) litNodes.add(path[0].from_id);
       focus = path.length > 0 || lit.size > 0;
     };
-    const renderer = new Sigma(graph, container.current, {
+    const theme = () => (state.current.dark ? THEMES.dark : THEMES.light);
+    // Names go right, below, left or above their node, wherever they cover least.
+    let obstacles: { x: number; y: number }[] = [];
+    let plates: [number, number, number][] = [];
+    const place = (x: number, y: number, gap: number, width: number): [number, number, number] => {
+      const spots = [[x + gap, y - PLATE / 2], [x - width / 2, y + gap], [x - gap - width, y - PLATE / 2], [x - width / 2, y - gap - PLATE]];
+      const cost = ([px, py]: number[]) =>
+        obstacles.filter((o) => o.x > px - 6 && o.x < px + width + 6 && o.y > py - 6 && o.y < py + PLATE + 6).length
+        + 5 * plates.filter(([qx, qy, qw]) => qx < px + width && px < qx + qw && Math.abs(qy - py) < PLATE).length
+        + (px < 0 || py < 0 || px + width > box.clientWidth || py + PLATE > box.clientHeight ? 20 : 0);
+      const [px, py] = spots.reduce((best, spot) => (cost(spot) < cost(best) ? spot : best));
+      plates.push([px, py, width]);
+      return [px, py, width];
+    };
+    const renderer = new Sigma(graph, box, {
       enableEdgeEvents: true,
-      renderEdgeLabels: true,
       zIndex: true,
-      labelFont: "system-ui, sans-serif",
-      labelRenderedSizeThreshold: 7,
+      labelFont: "'JetBrains Mono', monospace",
+      labelSize: 12,
+      labelRenderedSizeThreshold: 8,
+      defaultDrawNodeLabel: (context, node, settings) => {
+        if (!node.label) return;
+        context.font = `${settings.labelSize}px ${settings.labelFont}`;
+        const [x, y, width] = place(node.x, node.y, node.size + 8, context.measureText(node.label).width + 8);
+        context.globalAlpha = 0.82;
+        context.fillStyle = state.current.dark ? "#10101d" : "#ffffff";
+        context.beginPath();
+        context.roundRect(x, y, width, PLATE, 5);
+        context.fill();
+        context.globalAlpha = 1;
+        context.fillStyle = theme().label;
+        context.fillText(node.label, x + 4, y + 13);
+      },
+      // Sigma's default hover box is white, which hides light labels in the dark theme.
+      defaultDrawNodeHover: (context, node, settings) => {
+        if (!node.label) return;
+        context.font = `${settings.labelSize}px ${settings.labelFont}`;
+        const width = context.measureText(node.label).width;
+        context.fillStyle = state.current.dark ? "#10101d" : "#ffffff";
+        context.strokeStyle = theme().lit;
+        context.beginPath();
+        context.roundRect(node.x + node.size + 2, node.y - 11, width + 12, 22, 6);
+        context.fill();
+        context.stroke();
+        context.fillStyle = theme().label;
+        context.fillText(node.label, node.x + node.size + 8, node.y + 4);
+      },
       nodeReducer: (node, attrs) => {
-        if (!focus) return attrs;
-        const dim = state.current.dark ? "#2a2f3a" : "#dfe2e7";
+        if (!focus) return { ...attrs, forceLabel: attrs.hub, label: attrs.hub ? attrs.label : "" };
         return litNodes.has(node)
           ? { ...attrs, size: attrs.size + 3, forceLabel: true, zIndex: 2 }
-          : { ...attrs, color: dim, label: "", zIndex: 0 };
+          : { ...attrs, color: theme().node, label: "", zIndex: 0 };
       },
       edgeReducer: (edge, attrs) => {
-        const base = state.current.dark ? "#3a4050" : "#cdd1d8";
-        if (!focus) return { ...attrs, color: base, label: "" };
-        if (lit.has(edge)) {
-          const color = edge === state.current.selected ? "#ff5d5d" : "#f0a30a";
-          return { ...attrs, color, size: 4, forceLabel: true, zIndex: 2 };
-        }
-        return { ...attrs, color: state.current.dark ? "#20242d" : "#eceef1", label: "" };
+        if (!focus) return { ...attrs, color: theme().edge };
+        if (!lit.has(edge)) return { ...attrs, color: theme().faded };
+        const color = edge === state.current.selected ? "#ff6f9c" : theme().lit;
+        return { ...attrs, color, size: 3.5, zIndex: 2 };
       },
+    });
+    renderer.on("beforeRender", () => {
+      const at = (node: string) => renderer.graphToViewport(graph.getNodeAttributes(node) as { x: number; y: number });
+      plates = [];
+      obstacles = (focus ? [...litNodes] : graph.nodes()).map(at);
+      for (const id of lit) {
+        if (!graph.hasEdge(id)) continue;
+        const [a, b] = graph.extremities(id).map(at);
+        for (let t = 0.1; t < 1; t += 0.1) obstacles.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+      }
     });
     renderer.on("clickEdge", ({ edge }) => state.current.onSelect(edge));
     renderer.on("clickStage", () => state.current.onSelect(null));
@@ -91,15 +144,59 @@ export default function GraphCanvas(props: Props) {
     recompute();
     renderer.refresh();
     sigma.current = renderer;
-    return () => { renderer.kill(); sigma.current = null; };
+    void document.fonts.ready.then(() => sigma.current === renderer && renderer.refresh());
+
+    // The light itself: halos on the lit nodes and a spark running along each lit hop.
+    let frame = 0;
+    const draw = (time: number) => {
+      frame = requestAnimationFrame(draw);
+      const canvas = overlay.current;
+      const context = canvas?.getContext("2d");
+      if (!canvas || !context) return;
+      const { width, height } = renderer.getDimensions();
+      const ratio = window.devicePixelRatio || 1;
+      if (canvas.width !== Math.round(width * ratio)) canvas.width = Math.round(width * ratio);
+      if (canvas.height !== Math.round(height * ratio)) canvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      context.clearRect(0, 0, width, height);
+      if (!focus) return;
+      const at = (node: string) => renderer.graphToViewport(graph.getNodeAttributes(node) as { x: number; y: number });
+      const colors = theme();
+      for (const node of litNodes) {
+        const { x, y } = at(node);
+        const radius = renderer.scaleSize((graph.getNodeAttribute(node, "size") as number) + 3);
+        context.beginPath();
+        context.arc(x, y, radius + 5, 0, Math.PI * 2);
+        context.strokeStyle = colors.lit;
+        context.globalAlpha = 0.45;
+        context.lineWidth = 2;
+        context.shadowColor = colors.lit;
+        context.shadowBlur = 16;
+        context.stroke();
+      }
+      if (state.current.reducedMotion) return;
+      context.globalAlpha = 1;
+      context.fillStyle = colors.pulse;
+      context.shadowColor = colors.pulse;
+      context.shadowBlur = 14;
+      const { path, step } = state.current;
+      path.slice(0, step).forEach((hop, i) => {
+        if (!graph.hasNode(hop.from_id) || !graph.hasNode(hop.to_id)) return;
+        const from = at(hop.from_id), to = at(hop.to_id);
+        const t = (time / 1300 + i * 0.33) % 1;
+        context.beginPath();
+        context.arc(from.x + (to.x - from.x) * t, from.y + (to.y - from.y) * t, 4, 0, Math.PI * 2);
+        context.fill();
+      });
+    };
+    frame = requestAnimationFrame(draw);
+    return () => { cancelAnimationFrame(frame); renderer.kill(); sigma.current = null; };
   }, [graph]);
 
   useEffect(() => {
     const renderer = sigma.current;
     if (!renderer) return;
-    const color = dark ? "#e8eaf0" : "#1b1e26";
-    renderer.setSetting("labelColor", { color });
-    renderer.setSetting("edgeLabelColor", { color });
+    renderer.setSetting("labelColor", { color: (dark ? THEMES.dark : THEMES.light).label });
     light.current(); // reducers read these sets, so they must be current before refresh
     renderer.refresh();
   }, [dark, graph, step, props.selected, props.evidenceIds, path]);
@@ -122,18 +219,17 @@ export default function GraphCanvas(props: Props) {
       target = {
         x: (Math.max(...xs) + Math.min(...xs)) / 2,
         y: (Math.max(...ys) + Math.min(...ys)) / 2,
-        ratio: Math.min(1.1, Math.max(0.12, span * 1.7)),
+        ratio: Math.min(1.1, Math.max(0.16, span * 1.8)),
       };
     }
     renderer.getCamera().animate(target, { duration: reducedMotion ? 0 : 700 });
   }, [path, props.evidenceIds, graph, reducedMotion]);
 
   return (
-    <div
-      ref={container}
-      className="canvas"
-      role="img"
-      aria-label={`Knowledge graph with ${data.entities.length} entities and ${data.relations.length} relations. The same path is listed as text below.`}
-    />
+    <div className="viewport" role="img"
+      aria-label={`Knowledge graph with ${data.entities.length} entities and ${data.relations.length} relations. The same path is listed as text below.`}>
+      <div ref={container} className="canvas" />
+      <canvas ref={overlay} className="glow" aria-hidden="true" />
+    </div>
   );
 }

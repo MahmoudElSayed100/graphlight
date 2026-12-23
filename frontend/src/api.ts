@@ -10,12 +10,17 @@ async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
   return response.json();
 }
 
-/** Live mode exists only when a server answers and says it has a key. */
+const NO_REPLAYS: Replays = { kind: "recorded", questions: [] };
+
+/**
+ * With a server, everything comes from its API, so the page never mixes a new graph with old
+ * files. Without one (the static demo) it reads the files built into the site.
+ */
 export async function load(): Promise<{ live: boolean; graph: GraphData; replays: Replays }> {
-  const live = await getJson<{ live: boolean }>("api/health").then((h) => h.live, () => false);
-  const replays = await getJson<Replays>("data/replays.json").catch(() => ({ kind: "recorded", questions: [] }) as Replays);
-  const graph = await getJson<GraphData>(live ? "api/graph" : "data/graph.json");
-  return { live, graph, replays };
+  const health = await getJson<{ live: boolean }>("api/health").catch(() => null);
+  const replays = await getJson<Replays>(health ? "api/replays" : "data/replays.json").catch(() => NO_REPLAYS);
+  const graph = await getJson<GraphData>(health ? "api/graph" : "data/graph.json");
+  return { live: health?.live ?? false, graph, replays };
 }
 
 export const fetchGraph = () => getJson<GraphData>("api/graph");
@@ -30,7 +35,7 @@ export const ask = (question: string, mode: Mode) =>
 export function upload(file: File) {
   const form = new FormData();
   form.append("file", file);
-  return getJson<{ title: string; entities: number; relations: number; rejected: number }>(
+  return getJson<{ title: string; entities: number; relations: number; rejected: number; failed_passages: number }>(
     "api/upload",
     { method: "POST", body: form },
   );

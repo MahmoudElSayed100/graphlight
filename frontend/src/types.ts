@@ -4,7 +4,7 @@ export interface Doc { id: string; title: string; source_url: string; license: s
 export interface Entity { id: string; name: string; type: string; aliases: string[]; x: number; y: number; degree: number }
 export interface Relation { id: string; source: string; target: string; type: string; chunk_id: string; quote: string }
 export interface GraphData {
-  provenance: "extracted" | "sample";
+  provenance: "extracted" | "scripted";
   documents: Doc[];
   entities: Entity[];
   relations: Relation[];
@@ -26,7 +26,7 @@ export interface AskResult {
   answer: { answerable: boolean; claims: { text: string; citations: string[] }[] } | null;
 }
 export interface Replays {
-  kind: "sample" | "recorded";
+  kind: "scripted" | "recorded";
   recorded_on?: string;
   model?: string;
   questions: { id: string; question: string; results: Record<Mode, AskResult> }[];
