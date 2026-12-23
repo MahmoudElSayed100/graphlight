@@ -1,0 +1,1387 @@
+{
+ "date": "2026-12-23",
+ "embedding_model": "BAAI/bge-small-en-v1.5",
+ "chunks": 311,
+ "rows": [
+  {
+   "id": "s01",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Analytical engine #9c23cb84406a",
+    "Analytical engine #ccd6c452cfec",
+    "Analytical engine #b1ece3eab1c1"
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Tommy Flowers #748096e319f9",
+    "Tommy Flowers #0123cddfdecb",
+    "Tommy Flowers #28c448950120"
+   ]
+  },
+  {
+   "id": "s03",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Turing Award #b62945935d19",
+    "Alan Turing #cb1e317732f5",
+    "Turing Award #0ebd88e6a226"
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Donald Knuth #975c36531732",
+    "Turing Award #b62945935d19",
+    "Alan Turing #cb1e317732f5"
+   ]
+  },
+  {
+   "id": "s05",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "John Backus #d83eed957fdf",
+    "John Backus #0f797510456b",
+    "John Backus #98355fcec2e0"
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Alan Turing #cb1e317732f5",
+    "Alan Turing #9f1ddc3f0318",
+    "Tommy Flowers #0123cddfdecb"
+   ]
+  },
+  {
+   "id": "s07",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Alonzo Church #6e2f1c5e7ef0",
+    "Alonzo Church #b91d12b5ed89",
+    "Alonzo Church #5114536d1742"
+   ]
+  },
+  {
+   "id": "s08",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Arthur Samuel (computer scientist) #6880ebc47dc6",
+    "Perceptron #c1f28a07beb0",
+    "Dartmouth workshop #2a3f7987c6d4"
+   ]
+  },
+  {
+   "id": "s09",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "John McCarthy (computer scientist) #e198114a07a1",
+    "John McCarthy (computer scientist) #c088bf53217a"
+   ]
+  },
+  {
+   "id": "s10",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Barbara Liskov #d86b2ed0be74",
+    "Barbara Liskov #933740e6b979",
+    "Turing Award #0ebd88e6a226"
+   ]
+  },
+  {
+   "id": "s11",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Norbert Wiener #f7140e3b95e3",
+    "Alan Turing #cb1e317732f5",
+    "Warren Sturgis McCulloch #401705784352"
+   ]
+  },
+  {
+   "id": "s12",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Douglas Engelbart #2e2828ac8a54",
+    "Douglas Engelbart #1792eff5d180",
+    "Douglas Engelbart #040bc9051e68"
+   ]
+  },
+  {
+   "id": "s13",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Grace Hopper #911348538f5c",
+    "Grace Hopper #c453d3e62ba4",
+    "Harvard Mark I #98cbc438bedd"
+   ]
+  },
+  {
+   "id": "s14",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Ada Lovelace #0d6325d4444e",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Donald Knuth #975c36531732"
+   ]
+  },
+  {
+   "id": "s15",
+   "type": "single",
+   "k": 3,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Colossus computer #766c4301280a",
+    "Colossus computer #45827109bd6f",
+    "Alan Turing #cb1e317732f5"
+   ]
+  },
+  {
+   "id": "m01",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Grace Hopper #911348538f5c",
+    "Harvard Mark I #c0e7cdfd9761",
+    "Harvard Mark I #98cbc438bedd"
+   ]
+  },
+  {
+   "id": "m02",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 0,
+   "retrieved": [
+    "Alan Turing #cb1e317732f5",
+    "Turing Award #b62945935d19",
+    "Alan Turing #49edbfa46084"
+   ]
+  },
+  {
+   "id": "m03",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Alonzo Church #43e9f3398f61",
+    "Alonzo Church #6e2f1c5e7ef0",
+    "John McCarthy (computer scientist) #e198114a07a1"
+   ]
+  },
+  {
+   "id": "m04",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 1,
+   "retrieved": [
+    "Barbara Liskov #d86b2ed0be74",
+    "Barbara Liskov #da22411052b1",
+    "Lisp (programming language) #54c33334c0e1"
+   ]
+  },
+  {
+   "id": "m05",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 1,
+   "retrieved": [
+    "Marvin Minsky #0e50f4dd9a4c",
+    "Marvin Minsky #b444b7e16046",
+    "Marvin Minsky #28881b94158b"
+   ]
+  },
+  {
+   "id": "m06",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 1,
+   "retrieved": [
+    "Tommy Flowers #748096e319f9",
+    "Tommy Flowers #0123cddfdecb",
+    "Tommy Flowers #ebe77fe3c015"
+   ]
+  },
+  {
+   "id": "m07",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "J. Presper Eckert #2c228a70c902",
+    "J. Presper Eckert #914fcf8a3854",
+    "John Mauchly #293ee9e80e1d"
+   ]
+  },
+  {
+   "id": "m08",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 1,
+   "retrieved": [
+    "Bletchley Park #0f1f7940aa73",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Bletchley Park #f5ef53811504"
+   ]
+  },
+  {
+   "id": "m09",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 1,
+   "retrieved": [
+    "Claude Shannon #84ba533919c9",
+    "Claude Shannon #c3e3be49697d",
+    "Alonzo Church #6e2f1c5e7ef0"
+   ]
+  },
+  {
+   "id": "m10",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 1,
+   "retrieved": [
+    "Alan Turing #cb1e317732f5",
+    "Turing Award #b62945935d19",
+    "Max Newman #f7511e844feb"
+   ]
+  },
+  {
+   "id": "m11",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Allen Newell #36c39acb469c",
+    "Turing Award #b62945935d19",
+    "Herbert A. Simon #9c466282e18c"
+   ]
+  },
+  {
+   "id": "m12",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 1,
+   "retrieved": [
+    "Dartmouth workshop #8857dfd86310",
+    "Alan Turing #cb1e317732f5",
+    "Dartmouth workshop #63fd62af84eb"
+   ]
+  },
+  {
+   "id": "m13",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Walter Pitts #331db5707411",
+    "Walter Pitts #ffef63e24f45",
+    "Walter Pitts #b8683db70c84"
+   ]
+  },
+  {
+   "id": "m14",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "EDVAC #a2965a7365c1",
+    "EDVAC #20d3d8b63f87",
+    "ENIAC #09dadfdc95e9"
+   ]
+  },
+  {
+   "id": "m15",
+   "type": "multi",
+   "k": 3,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Ada Lovelace #0d6325d4444e",
+    "Ada Lovelace #185f15c3a4f1",
+    "Ada Lovelace #c1c27b2e3a2c"
+   ]
+  },
+  {
+   "id": "s01",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Analytical engine #9c23cb84406a",
+    "Analytical engine #ccd6c452cfec",
+    "Analytical engine #b1ece3eab1c1",
+    "Analytical engine #c760f6cd96cf",
+    "Analytical engine #a23287e998f5",
+    "Ada Lovelace #0d6325d4444e"
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Tommy Flowers #748096e319f9",
+    "Tommy Flowers #0123cddfdecb",
+    "Tommy Flowers #28c448950120",
+    "Tommy Flowers #ed04f8177c1c",
+    "Tommy Flowers #91ebb042a531",
+    "Tommy Flowers #ebe77fe3c015"
+   ]
+  },
+  {
+   "id": "s03",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Turing Award #b62945935d19",
+    "Alan Turing #cb1e317732f5",
+    "Turing Award #0ebd88e6a226",
+    "Alan Turing #49edbfa46084",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Donald Knuth #975c36531732"
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Donald Knuth #975c36531732",
+    "Turing Award #b62945935d19",
+    "Alan Turing #cb1e317732f5",
+    "Donald Knuth #f37f52087de8",
+    "Donald Knuth #d02a880dbaa7",
+    "Turing Award #0ebd88e6a226"
+   ]
+  },
+  {
+   "id": "s05",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "John Backus #d83eed957fdf",
+    "John Backus #0f797510456b",
+    "John Backus #98355fcec2e0",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "John Backus #7037b1f7fa05",
+    "Lisp (programming language) #54c33334c0e1"
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Alan Turing #cb1e317732f5",
+    "Alan Turing #9f1ddc3f0318",
+    "Tommy Flowers #0123cddfdecb",
+    "Bletchley Park #0f1f7940aa73",
+    "Claude Shannon #1ce523d66b6f",
+    "Alan Turing #49edbfa46084"
+   ]
+  },
+  {
+   "id": "s07",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Alonzo Church #6e2f1c5e7ef0",
+    "Alonzo Church #b91d12b5ed89",
+    "Alonzo Church #5114536d1742",
+    "Alonzo Church #43e9f3398f61",
+    "Alonzo Church #eb73a89bbd2a",
+    "Alonzo Church #fa20acabb355"
+   ]
+  },
+  {
+   "id": "s08",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Arthur Samuel (computer scientist) #6880ebc47dc6",
+    "Perceptron #c1f28a07beb0",
+    "Dartmouth workshop #2a3f7987c6d4",
+    "Marvin Minsky #b444b7e16046",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Marvin Minsky #0e50f4dd9a4c"
+   ]
+  },
+  {
+   "id": "s09",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "John McCarthy (computer scientist) #e198114a07a1",
+    "John McCarthy (computer scientist) #c088bf53217a",
+    "Lisp (programming language) #cf8c38b95732",
+    "Lisp (programming language) #54c33334c0e1",
+    "Lisp (programming language) #4ce2e75b4122"
+   ]
+  },
+  {
+   "id": "s10",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Barbara Liskov #d86b2ed0be74",
+    "Barbara Liskov #933740e6b979",
+    "Turing Award #0ebd88e6a226",
+    "Barbara Liskov #da22411052b1",
+    "Barbara Liskov #96720931cf2e",
+    "Barbara Liskov #d74bc8772b81"
+   ]
+  },
+  {
+   "id": "s11",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Norbert Wiener #f7140e3b95e3",
+    "Alan Turing #cb1e317732f5",
+    "Warren Sturgis McCulloch #401705784352",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "John von Neumann #1f8e251124fd",
+    "Dartmouth workshop #8857dfd86310"
+   ]
+  },
+  {
+   "id": "s12",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Douglas Engelbart #2e2828ac8a54",
+    "Douglas Engelbart #1792eff5d180",
+    "Douglas Engelbart #040bc9051e68",
+    "Douglas Engelbart #7e49b172964a",
+    "Douglas Engelbart #26ba5e6794ba",
+    "J. Presper Eckert #914fcf8a3854"
+   ]
+  },
+  {
+   "id": "s13",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Grace Hopper #911348538f5c",
+    "Grace Hopper #c453d3e62ba4",
+    "Harvard Mark I #98cbc438bedd",
+    "Harvard Mark I #f6c5d61ff83a",
+    "Harvard Mark I #b8d83365300c",
+    "Grace Hopper #887f89b43c25"
+   ]
+  },
+  {
+   "id": "s14",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Ada Lovelace #0d6325d4444e",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Donald Knuth #975c36531732",
+    "Grace Hopper #911348538f5c",
+    "Ada Lovelace #185f15c3a4f1",
+    "Donald Knuth #74b0d4f1f979"
+   ]
+  },
+  {
+   "id": "s15",
+   "type": "single",
+   "k": 6,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Colossus computer #766c4301280a",
+    "Colossus computer #45827109bd6f",
+    "Alan Turing #cb1e317732f5",
+    "Enigma machine #57c8ceab3b7f",
+    "Harvard Mark I #98cbc438bedd",
+    "Enigma machine #7ff669c290c4"
+   ]
+  },
+  {
+   "id": "m01",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Grace Hopper #911348538f5c",
+    "Harvard Mark I #c0e7cdfd9761",
+    "Harvard Mark I #98cbc438bedd",
+    "Harvard Mark I #f6c5d61ff83a",
+    "Howard H. Aiken #f513997a61c6",
+    "Grace Hopper #c453d3e62ba4"
+   ]
+  },
+  {
+   "id": "m02",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 0,
+   "retrieved": [
+    "Alan Turing #cb1e317732f5",
+    "Turing Award #b62945935d19",
+    "Alan Turing #49edbfa46084",
+    "Ada Lovelace #0d6325d4444e",
+    "Allen Newell #36c39acb469c",
+    "Max Newman #f7511e844feb"
+   ]
+  },
+  {
+   "id": "m03",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Alonzo Church #43e9f3398f61",
+    "Alonzo Church #6e2f1c5e7ef0",
+    "John McCarthy (computer scientist) #e198114a07a1",
+    "Lisp (programming language) #54c33334c0e1",
+    "John McCarthy (computer scientist) #c088bf53217a",
+    "Alan Turing #cb1e317732f5"
+   ]
+  },
+  {
+   "id": "m04",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 1,
+   "retrieved": [
+    "Barbara Liskov #d86b2ed0be74",
+    "Barbara Liskov #da22411052b1",
+    "Lisp (programming language) #54c33334c0e1",
+    "Barbara Liskov #933740e6b979",
+    "Barbara Liskov #d74bc8772b81",
+    "Barbara Liskov #96720931cf2e"
+   ]
+  },
+  {
+   "id": "m05",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Marvin Minsky #0e50f4dd9a4c",
+    "Marvin Minsky #b444b7e16046",
+    "Marvin Minsky #28881b94158b",
+    "Perceptron #05a07b85b1c4",
+    "Frank Rosenblatt #9e8bae1400c5",
+    "Marvin Minsky #00112a7d032f"
+   ]
+  },
+  {
+   "id": "m06",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 1,
+   "retrieved": [
+    "Tommy Flowers #748096e319f9",
+    "Tommy Flowers #0123cddfdecb",
+    "Tommy Flowers #ebe77fe3c015",
+    "Tommy Flowers #91ebb042a531",
+    "Analytical engine #9c23cb84406a",
+    "Tommy Flowers #28c448950120"
+   ]
+  },
+  {
+   "id": "m07",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "J. Presper Eckert #2c228a70c902",
+    "J. Presper Eckert #914fcf8a3854",
+    "John Mauchly #293ee9e80e1d",
+    "John Mauchly #00e9ad33c69b",
+    "ENIAC #09dadfdc95e9",
+    "ENIAC #1b543b175f10"
+   ]
+  },
+  {
+   "id": "m08",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 1,
+   "retrieved": [
+    "Bletchley Park #0f1f7940aa73",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Bletchley Park #f5ef53811504",
+    "Bletchley Park #3fee2ea61582",
+    "Bletchley Park #c33663ec6686",
+    "John McCarthy (computer scientist) #c088bf53217a"
+   ]
+  },
+  {
+   "id": "m09",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 1,
+   "retrieved": [
+    "Claude Shannon #84ba533919c9",
+    "Claude Shannon #c3e3be49697d",
+    "Alonzo Church #6e2f1c5e7ef0",
+    "Claude Shannon #932918bac79f",
+    "Claude Shannon #2aab8b2bb0f5",
+    "Claude Shannon #e8e4e6dd2236"
+   ]
+  },
+  {
+   "id": "m10",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 1,
+   "retrieved": [
+    "Alan Turing #cb1e317732f5",
+    "Turing Award #b62945935d19",
+    "Max Newman #f7511e844feb",
+    "ENIAC #09dadfdc95e9",
+    "John McCarthy (computer scientist) #c088bf53217a",
+    "John McCarthy (computer scientist) #251b3a38b728"
+   ]
+  },
+  {
+   "id": "m11",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Allen Newell #36c39acb469c",
+    "Turing Award #b62945935d19",
+    "Herbert A. Simon #9c466282e18c",
+    "Allen Newell #ef700b5b77af",
+    "Alan Turing #cb1e317732f5",
+    "John McCarthy (computer scientist) #251b3a38b728"
+   ]
+  },
+  {
+   "id": "m12",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 1,
+   "retrieved": [
+    "Dartmouth workshop #8857dfd86310",
+    "Alan Turing #cb1e317732f5",
+    "Dartmouth workshop #63fd62af84eb",
+    "Dartmouth workshop #8c534100d6f0",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Bletchley Park #3fee2ea61582"
+   ]
+  },
+  {
+   "id": "m13",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Walter Pitts #331db5707411",
+    "Walter Pitts #ffef63e24f45",
+    "Walter Pitts #b8683db70c84",
+    "Walter Pitts #48b0a06ac95d",
+    "Walter Pitts #532e6c28d9ed",
+    "Perceptron #c1f28a07beb0"
+   ]
+  },
+  {
+   "id": "m14",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "EDVAC #a2965a7365c1",
+    "EDVAC #20d3d8b63f87",
+    "ENIAC #09dadfdc95e9",
+    "John Mauchly #035c17edf23d",
+    "ENIAC #9cbe5e8784aa",
+    "ENIAC #f620a460f933"
+   ]
+  },
+  {
+   "id": "m15",
+   "type": "multi",
+   "k": 6,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Ada Lovelace #0d6325d4444e",
+    "Ada Lovelace #185f15c3a4f1",
+    "Ada Lovelace #c1c27b2e3a2c",
+    "Ada Lovelace #a0cd0b604ef4",
+    "Ada Lovelace #b617948c3a2f",
+    "Colossus computer #c7d3d8b7208b"
+   ]
+  },
+  {
+   "id": "s01",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Analytical engine #9c23cb84406a",
+    "Analytical engine #ccd6c452cfec",
+    "Analytical engine #b1ece3eab1c1",
+    "Analytical engine #c760f6cd96cf",
+    "Analytical engine #a23287e998f5",
+    "Ada Lovelace #0d6325d4444e",
+    "Ada Lovelace #185f15c3a4f1",
+    "Analytical engine #151871463ca1",
+    "Analytical engine #d50f3aca47f4",
+    "Analytical engine #0fb660ee6828"
+   ]
+  },
+  {
+   "id": "s02",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Tommy Flowers #748096e319f9",
+    "Tommy Flowers #0123cddfdecb",
+    "Tommy Flowers #28c448950120",
+    "Tommy Flowers #ed04f8177c1c",
+    "Tommy Flowers #91ebb042a531",
+    "Tommy Flowers #ebe77fe3c015",
+    "Alan Turing #cb1e317732f5",
+    "Tommy Flowers #2ebec0aa62d6",
+    "Tommy Flowers #f98b935e76ef",
+    "Max Newman #81c92cfec42f"
+   ]
+  },
+  {
+   "id": "s03",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Turing Award #b62945935d19",
+    "Alan Turing #cb1e317732f5",
+    "Turing Award #0ebd88e6a226",
+    "Alan Turing #49edbfa46084",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Donald Knuth #975c36531732",
+    "Max Newman #53e8342dd731",
+    "Geoffrey Hinton #69c2ad2a5896",
+    "ENIAC #0b4e3231a409",
+    "Marvin Minsky #0e50f4dd9a4c"
+   ]
+  },
+  {
+   "id": "s04",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Donald Knuth #975c36531732",
+    "Turing Award #b62945935d19",
+    "Alan Turing #cb1e317732f5",
+    "Donald Knuth #f37f52087de8",
+    "Donald Knuth #d02a880dbaa7",
+    "Turing Award #0ebd88e6a226",
+    "Donald Knuth #74b0d4f1f979",
+    "Donald Knuth #4f92d66583cb",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Donald Knuth #3901ee65333f"
+   ]
+  },
+  {
+   "id": "s05",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "John Backus #d83eed957fdf",
+    "John Backus #0f797510456b",
+    "John Backus #98355fcec2e0",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "John Backus #7037b1f7fa05",
+    "Lisp (programming language) #54c33334c0e1",
+    "Douglas Engelbart #2e2828ac8a54",
+    "John McCarthy (computer scientist) #e198114a07a1",
+    "Colossus computer #766c4301280a",
+    "John McCarthy (computer scientist) #c088bf53217a"
+   ]
+  },
+  {
+   "id": "s06",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Alan Turing #cb1e317732f5",
+    "Alan Turing #9f1ddc3f0318",
+    "Tommy Flowers #0123cddfdecb",
+    "Bletchley Park #0f1f7940aa73",
+    "Claude Shannon #1ce523d66b6f",
+    "Alan Turing #49edbfa46084",
+    "Alan Turing #b8d4204948c5",
+    "Max Newman #f7511e844feb",
+    "Enigma machine #1530de367f90",
+    "Alan Turing #c8a0ee9e9de1"
+   ]
+  },
+  {
+   "id": "s07",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Alonzo Church #6e2f1c5e7ef0",
+    "Alonzo Church #b91d12b5ed89",
+    "Alonzo Church #5114536d1742",
+    "Alonzo Church #43e9f3398f61",
+    "Alonzo Church #eb73a89bbd2a",
+    "Alonzo Church #fa20acabb355",
+    "Howard H. Aiken #f513997a61c6",
+    "Turing Award #b62945935d19",
+    "Howard H. Aiken #36322952afaa",
+    "Marvin Minsky #0e50f4dd9a4c"
+   ]
+  },
+  {
+   "id": "s08",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Arthur Samuel (computer scientist) #6880ebc47dc6",
+    "Perceptron #c1f28a07beb0",
+    "Dartmouth workshop #2a3f7987c6d4",
+    "Marvin Minsky #b444b7e16046",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Marvin Minsky #0e50f4dd9a4c",
+    "John McCarthy (computer scientist) #c088bf53217a",
+    "Dartmouth workshop #8857dfd86310",
+    "Alan Turing #cb1e317732f5",
+    "Arthur Samuel (computer scientist) #ff79fa8916d6"
+   ]
+  },
+  {
+   "id": "s09",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "John McCarthy (computer scientist) #e198114a07a1",
+    "John McCarthy (computer scientist) #c088bf53217a",
+    "Lisp (programming language) #cf8c38b95732",
+    "Lisp (programming language) #54c33334c0e1",
+    "Lisp (programming language) #4ce2e75b4122",
+    "Lisp (programming language) #3805ac5c92e4",
+    "Lisp (programming language) #63c596824abe",
+    "Dartmouth workshop #2a3f7987c6d4",
+    "John Backus #0f797510456b"
+   ]
+  },
+  {
+   "id": "s10",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Barbara Liskov #d86b2ed0be74",
+    "Barbara Liskov #933740e6b979",
+    "Turing Award #0ebd88e6a226",
+    "Barbara Liskov #da22411052b1",
+    "Barbara Liskov #96720931cf2e",
+    "Barbara Liskov #d74bc8772b81",
+    "Lisp (programming language) #54c33334c0e1",
+    "Geoffrey Hinton #69c2ad2a5896",
+    "ENIAC #0b4e3231a409",
+    "Grace Hopper #6b331f98d011"
+   ]
+  },
+  {
+   "id": "s11",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Norbert Wiener #f7140e3b95e3",
+    "Alan Turing #cb1e317732f5",
+    "Warren Sturgis McCulloch #401705784352",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "John von Neumann #1f8e251124fd",
+    "Dartmouth workshop #8857dfd86310",
+    "Douglas Engelbart #2e2828ac8a54",
+    "John McCarthy (computer scientist) #c088bf53217a",
+    "Walter Pitts #331db5707411",
+    "Ada Lovelace #0d6325d4444e"
+   ]
+  },
+  {
+   "id": "s12",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Douglas Engelbart #2e2828ac8a54",
+    "Douglas Engelbart #1792eff5d180",
+    "Douglas Engelbart #040bc9051e68",
+    "Douglas Engelbart #7e49b172964a",
+    "Douglas Engelbart #26ba5e6794ba",
+    "J. Presper Eckert #914fcf8a3854",
+    "Analytical engine #9c23cb84406a",
+    "Perceptron #c1f28a07beb0",
+    "Douglas Engelbart #6a0a5ab7b194",
+    "Douglas Engelbart #71981c063a59"
+   ]
+  },
+  {
+   "id": "s13",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Grace Hopper #911348538f5c",
+    "Grace Hopper #c453d3e62ba4",
+    "Harvard Mark I #98cbc438bedd",
+    "Harvard Mark I #f6c5d61ff83a",
+    "Harvard Mark I #b8d83365300c",
+    "Grace Hopper #887f89b43c25",
+    "Grace Hopper #6b331f98d011",
+    "Grace Hopper #30ada84abd21",
+    "Harvard Mark I #71b6df7d7b35",
+    "Howard H. Aiken #f513997a61c6"
+   ]
+  },
+  {
+   "id": "s14",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Ada Lovelace #0d6325d4444e",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Donald Knuth #975c36531732",
+    "Grace Hopper #911348538f5c",
+    "Ada Lovelace #185f15c3a4f1",
+    "Donald Knuth #74b0d4f1f979",
+    "Charles Babbage #520752133c7f",
+    "Alan Turing #cb1e317732f5",
+    "Howard H. Aiken #f513997a61c6",
+    "Douglas Engelbart #2e2828ac8a54"
+   ]
+  },
+  {
+   "id": "s15",
+   "type": "single",
+   "k": 10,
+   "facts": 1,
+   "found": 1,
+   "retrieved": [
+    "Colossus computer #766c4301280a",
+    "Colossus computer #45827109bd6f",
+    "Alan Turing #cb1e317732f5",
+    "Enigma machine #57c8ceab3b7f",
+    "Harvard Mark I #98cbc438bedd",
+    "Enigma machine #7ff669c290c4",
+    "Max Newman #f7511e844feb",
+    "Colossus computer #9d18f48d8a80",
+    "Bletchley Park #0f1f7940aa73",
+    "Tommy Flowers #0123cddfdecb"
+   ]
+  },
+  {
+   "id": "m01",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Grace Hopper #911348538f5c",
+    "Harvard Mark I #c0e7cdfd9761",
+    "Harvard Mark I #98cbc438bedd",
+    "Harvard Mark I #f6c5d61ff83a",
+    "Howard H. Aiken #f513997a61c6",
+    "Grace Hopper #c453d3e62ba4",
+    "Analytical engine #9c23cb84406a",
+    "Grace Hopper #30ada84abd21",
+    "Harvard Mark I #b8d83365300c",
+    "Harvard Mark I #5667a10a9b68"
+   ]
+  },
+  {
+   "id": "m02",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 0,
+   "retrieved": [
+    "Alan Turing #cb1e317732f5",
+    "Turing Award #b62945935d19",
+    "Alan Turing #49edbfa46084",
+    "Ada Lovelace #0d6325d4444e",
+    "Allen Newell #36c39acb469c",
+    "Max Newman #f7511e844feb",
+    "John McCarthy (computer scientist) #c088bf53217a",
+    "Donald Knuth #975c36531732",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Walter Pitts #331db5707411"
+   ]
+  },
+  {
+   "id": "m03",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Alonzo Church #43e9f3398f61",
+    "Alonzo Church #6e2f1c5e7ef0",
+    "John McCarthy (computer scientist) #e198114a07a1",
+    "Lisp (programming language) #54c33334c0e1",
+    "John McCarthy (computer scientist) #c088bf53217a",
+    "Alan Turing #cb1e317732f5",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Max Newman #44a51dd3b950",
+    "Alonzo Church #fa20acabb355",
+    "Ada Lovelace #0d6325d4444e"
+   ]
+  },
+  {
+   "id": "m04",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Barbara Liskov #d86b2ed0be74",
+    "Barbara Liskov #da22411052b1",
+    "Lisp (programming language) #54c33334c0e1",
+    "Barbara Liskov #933740e6b979",
+    "Barbara Liskov #d74bc8772b81",
+    "Barbara Liskov #96720931cf2e",
+    "Lisp (programming language) #cf8c38b95732",
+    "John Backus #0f797510456b",
+    "Lisp (programming language) #4ce2e75b4122",
+    "John McCarthy (computer scientist) #251b3a38b728"
+   ]
+  },
+  {
+   "id": "m05",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Marvin Minsky #0e50f4dd9a4c",
+    "Marvin Minsky #b444b7e16046",
+    "Marvin Minsky #28881b94158b",
+    "Perceptron #05a07b85b1c4",
+    "Frank Rosenblatt #9e8bae1400c5",
+    "Marvin Minsky #00112a7d032f",
+    "Harvard Mark I #98cbc438bedd",
+    "Perceptron #c1f28a07beb0",
+    "Frank Rosenblatt #6c216bda6707",
+    "Marvin Minsky #a7232806412c"
+   ]
+  },
+  {
+   "id": "m06",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Tommy Flowers #748096e319f9",
+    "Tommy Flowers #0123cddfdecb",
+    "Tommy Flowers #ebe77fe3c015",
+    "Tommy Flowers #91ebb042a531",
+    "Analytical engine #9c23cb84406a",
+    "Tommy Flowers #28c448950120",
+    "Tommy Flowers #2ebec0aa62d6",
+    "Alan Turing #cb1e317732f5",
+    "Colossus computer #c7d3d8b7208b",
+    "Max Newman #81c92cfec42f"
+   ]
+  },
+  {
+   "id": "m07",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "J. Presper Eckert #2c228a70c902",
+    "J. Presper Eckert #914fcf8a3854",
+    "John Mauchly #293ee9e80e1d",
+    "John Mauchly #00e9ad33c69b",
+    "ENIAC #09dadfdc95e9",
+    "ENIAC #1b543b175f10",
+    "Douglas Engelbart #2e2828ac8a54",
+    "Grace Hopper #911348538f5c",
+    "Harvard Mark I #98cbc438bedd",
+    "John Mauchly #002823083803"
+   ]
+  },
+  {
+   "id": "m08",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Bletchley Park #0f1f7940aa73",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Bletchley Park #f5ef53811504",
+    "Bletchley Park #3fee2ea61582",
+    "Bletchley Park #c33663ec6686",
+    "John McCarthy (computer scientist) #c088bf53217a",
+    "Turing Award #b62945935d19",
+    "Bletchley Park #2bbb1796eacd",
+    "Bletchley Park #ecd02aab8e0c",
+    "Alan Turing #cb1e317732f5"
+   ]
+  },
+  {
+   "id": "m09",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Claude Shannon #84ba533919c9",
+    "Claude Shannon #c3e3be49697d",
+    "Alonzo Church #6e2f1c5e7ef0",
+    "Claude Shannon #932918bac79f",
+    "Claude Shannon #2aab8b2bb0f5",
+    "Claude Shannon #e8e4e6dd2236",
+    "Alonzo Church #b91d12b5ed89",
+    "Alonzo Church #5114536d1742",
+    "Claude Shannon #1ce523d66b6f",
+    "Alan Turing #cb1e317732f5"
+   ]
+  },
+  {
+   "id": "m10",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 1,
+   "retrieved": [
+    "Alan Turing #cb1e317732f5",
+    "Turing Award #b62945935d19",
+    "Max Newman #f7511e844feb",
+    "ENIAC #09dadfdc95e9",
+    "John McCarthy (computer scientist) #c088bf53217a",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Max Newman #81c92cfec42f",
+    "Marvin Minsky #0e50f4dd9a4c",
+    "Colossus computer #766c4301280a",
+    "Dartmouth workshop #8857dfd86310"
+   ]
+  },
+  {
+   "id": "m11",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Allen Newell #36c39acb469c",
+    "Turing Award #b62945935d19",
+    "Herbert A. Simon #9c466282e18c",
+    "Allen Newell #ef700b5b77af",
+    "Alan Turing #cb1e317732f5",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Geoffrey Hinton #4131b4995eaa",
+    "Allen Newell #c89d4a926140",
+    "John McCarthy (computer scientist) #c088bf53217a",
+    "Allen Newell #098ccbf874c9"
+   ]
+  },
+  {
+   "id": "m12",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Dartmouth workshop #8857dfd86310",
+    "Alan Turing #cb1e317732f5",
+    "Dartmouth workshop #63fd62af84eb",
+    "Dartmouth workshop #8c534100d6f0",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Bletchley Park #3fee2ea61582",
+    "Dartmouth workshop #4ddecf142ac2",
+    "Allen Newell #36c39acb469c",
+    "Claude Shannon #1ce523d66b6f",
+    "Dartmouth workshop #2a3f7987c6d4"
+   ]
+  },
+  {
+   "id": "m13",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Walter Pitts #331db5707411",
+    "Walter Pitts #ffef63e24f45",
+    "Walter Pitts #b8683db70c84",
+    "Walter Pitts #48b0a06ac95d",
+    "Walter Pitts #532e6c28d9ed",
+    "Perceptron #c1f28a07beb0",
+    "Warren Sturgis McCulloch #401705784352",
+    "Marvin Minsky #b444b7e16046",
+    "John McCarthy (computer scientist) #251b3a38b728",
+    "Frank Rosenblatt #9e8bae1400c5"
+   ]
+  },
+  {
+   "id": "m14",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "EDVAC #a2965a7365c1",
+    "EDVAC #20d3d8b63f87",
+    "ENIAC #09dadfdc95e9",
+    "John Mauchly #035c17edf23d",
+    "ENIAC #9cbe5e8784aa",
+    "ENIAC #f620a460f933",
+    "John Mauchly #00e9ad33c69b",
+    "John Mauchly #28548dcadadc",
+    "EDVAC #7c9f47fab7b7",
+    "ENIAC #1b543b175f10"
+   ]
+  },
+  {
+   "id": "m15",
+   "type": "multi",
+   "k": 10,
+   "facts": 2,
+   "found": 2,
+   "retrieved": [
+    "Ada Lovelace #0d6325d4444e",
+    "Ada Lovelace #185f15c3a4f1",
+    "Ada Lovelace #c1c27b2e3a2c",
+    "Ada Lovelace #a0cd0b604ef4",
+    "Ada Lovelace #b617948c3a2f",
+    "Colossus computer #c7d3d8b7208b",
+    "Ada Lovelace #e811e7c8646b",
+    "Analytical engine #9c23cb84406a",
+    "ENIAC #1b543b175f10",
+    "Howard H. Aiken #f513997a61c6"
+   ]
+  }
+ ]
+}

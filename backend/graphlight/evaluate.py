@@ -13,8 +13,10 @@ import yaml
 from .config import ROOT, Settings
 from .embed import make_embedder
 from .llm import LLM, cost_of
-from .models import AskResult
+from .models import AskResult, Evidence
 from .resolve import normalise
+from .retrieve import embed_query
+from .retrieve.vector import vector_evidence
 from .service import MODES, ask
 from .store import open_store
 
@@ -34,9 +36,9 @@ JUDGE_SCHEMA = {
 KINDS = ("single", "multi", "unanswerable")
 
 
-def fact_found(fact: list[list[str]], result: AskResult) -> bool:
+def fact_in(fact: list[list[str]], evidence: list[Evidence]) -> bool:
     """A fact is a list of alternatives; one evidence item must contain every term of one."""
-    for item in result.retrieval.evidence:
+    for item in evidence:
         text = f" {normalise(' '.join([item.doc_title, item.text, *(item.triple or ())]))} "
         if any(all(f" {normalise(term)} " in text for term in group) for group in fact):
             return True
@@ -47,7 +49,7 @@ def recall(question: dict, result: AskResult) -> float | None:
     facts = question.get("facts") or []
     if not facts:
         return None
-    return sum(fact_found(f, result) for f in facts) / len(facts)
+    return sum(fact_in(f, result.retrieval.evidence) for f in facts) / len(facts)
 
 
 def judge(llm: LLM, model: str, question: dict, answer_text: str) -> tuple[bool, str, float]:
@@ -192,3 +194,51 @@ def run(settings: Settings, llm: LLM, yes: bool) -> None:
         for r in sample
     ))
     print(table(summary))
+
+
+def run_retrieval(settings: Settings) -> None:
+    """Evidence recall of plain vector search. Needs no API key: nothing is generated.
+
+    Graph and hybrid retrieval are left out on purpose: the only graph available without a key
+    was written by hand by the same author as the questions, so measuring it would be rigged.
+    """
+    questions = [
+        q for q in yaml.safe_load((ROOT / "eval" / "questions.yaml").read_text()) if q.get("facts")
+    ]
+    store, embedder = open_store(settings), make_embedder(settings.embedding_model)
+    rows = []
+    for k in (3, 6, 10):
+        for question in questions:
+            vector = embed_query(embedder, question["question"])
+            evidence = vector_evidence(store, vector, k)
+            found = sum(fact_in(f, evidence) for f in question["facts"])
+            rows.append({
+                "id": question["id"], "type": question["type"], "k": k,
+                "facts": len(question["facts"]), "found": found,
+                "retrieved": [f"{e.doc_title} #{e.chunk_id}" for e in evidence],
+            })
+    lines = [
+        "| Passages retrieved (k) | Single-hop evidence recall | Multi-hop evidence recall | "
+        "Multi-hop questions with every fact |",
+        "|---|---|---|---|",
+    ]
+    for k in (3, 6, 10):
+        single = [r for r in rows if r["k"] == k and r["type"] == "single"]
+        multi = [r for r in rows if r["k"] == k and r["type"] == "multi"]
+
+        def mean(group):
+            return statistics.mean(r["found"] / r["facts"] for r in group)
+
+        complete = sum(r["found"] == r["facts"] for r in multi)
+        lines.append(
+            f"| {k} | {mean(single):.0%} | {mean(multi):.0%} | {complete} of {len(multi)} |"
+        )
+    out = ROOT / "eval" / "results"
+    out.mkdir(parents=True, exist_ok=True)
+    table_text = "\n".join(lines) + "\n"
+    (out / "vector_retrieval.md").write_text(table_text)
+    (out / "vector_retrieval.json").write_text(json.dumps(
+        {"date": date.today().isoformat(), "embedding_model": embedder.name,
+         "chunks": len(store.export().chunks), "rows": rows}, ensure_ascii=False, indent=1,
+    ) + "\n")
+    print(table_text)

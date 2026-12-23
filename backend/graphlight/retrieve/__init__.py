@@ -13,10 +13,14 @@ from .vector import vector_evidence
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
 
+def embed_query(embedder: Embedder, question: str) -> list[float]:
+    prefix = QUERY_PREFIX if "bge" in embedder.name else ""
+    return [float(x) for x in embedder.embed([prefix + question])[0]]
+
+
 def retrieve(store: GraphStore, embedder: Embedder, question: str, mode: Mode) -> RetrievalResult:
     started = time.perf_counter()
-    prefix = QUERY_PREFIX if "bge" in embedder.name else ""
-    vector = [float(x) for x in embedder.embed([prefix + question])[0]]
+    vector = embed_query(embedder, question)
     paths, linked, evidence = [], [], []
     if mode in ("graph", "hybrid"):
         evidence, paths, linked = graph_evidence(store, embedder, question, vector)
