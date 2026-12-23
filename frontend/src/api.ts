@@ -1,4 +1,4 @@
-import type { AskResult, GraphData, Mode, Recorded } from "./types";
+import type { AskResult, GraphData, Mode, Replays } from "./types";
 
 async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
   const response = await fetch(url, init);
@@ -11,11 +11,11 @@ async function getJson<T>(url: string, init?: RequestInit): Promise<T> {
 }
 
 /** Live mode exists only when a server answers and says it has a key. */
-export async function load(): Promise<{ live: boolean; graph: GraphData; runs: Recorded }> {
+export async function load(): Promise<{ live: boolean; graph: GraphData; replays: Replays }> {
   const live = await getJson<{ live: boolean }>("api/health").then((h) => h.live, () => false);
-  const runs = await getJson<Recorded>("data/runs.json").catch(() => ({ questions: [] }) as Recorded);
+  const replays = await getJson<Replays>("data/replays.json").catch(() => ({ kind: "recorded", questions: [] }) as Replays);
   const graph = await getJson<GraphData>(live ? "api/graph" : "data/graph.json");
-  return { live, graph, runs };
+  return { live, graph, replays };
 }
 
 export const fetchGraph = () => getJson<GraphData>("api/graph");

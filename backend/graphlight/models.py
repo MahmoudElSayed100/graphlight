@@ -11,8 +11,8 @@ EntityType = Literal[
 ]
 RelationType = Literal[
     "BORN_IN", "STUDIED_AT", "WORKED_AT", "MEMBER_OF", "FOUNDED", "INVENTED", "DEVELOPED",
-    "WROTE", "PROPOSED", "COLLABORATED_WITH", "STUDENT_OF", "INFLUENCED", "RECEIVED_AWARD",
-    "PART_OF", "NAMED_AFTER", "RELATED_TO",
+    "WROTE", "PROPOSED", "PROGRAMMED", "COLLABORATED_WITH", "STUDENT_OF", "INFLUENCED",
+    "RECEIVED_AWARD", "PART_OF", "NAMED_AFTER", "RELATED_TO",
 ]
 Mode = Literal["vector", "graph", "hybrid"]
 
@@ -67,6 +67,7 @@ class GraphData(BaseModel):
     entity_vectors: dict[str, list[float]] = Field(default_factory=dict)
     relation_vectors: dict[str, list[float]] = Field(default_factory=dict)
     embedding_model: str = ""
+    provenance: Literal["extracted", "sample"] = "extracted"  # "sample": written by hand
 
 
 class Evidence(BaseModel):
@@ -136,4 +137,4 @@ NOT_FOUND = "Not in these documents."
 
 class AskResult(BaseModel):
     retrieval: RetrievalResult
-    answer: Answer
+    answer: Answer | None  # None in sample replays of modes nobody wrote an answer for

@@ -1,0 +1,38 @@
+# SAMPLE ANSWERS, written by hand. Each claim names the relations that support it; the build
+# fails unless the real retrieval code finds those relations for the question.
+- question: How is Grace Hopper connected to Charles Babbage?
+  claims:
+    - ["Grace Hopper was one of the first programmers on the Harvard Mark I.", [[Grace Hopper, Harvard Mark I]]]
+    - ["The Mark I began with Howard Aiken's idea for a large calculating machine.", [[Howard Aiken, Harvard Mark I]]]
+    - ["Aiken was inspired by Charles Babbage's difference engine.", [[Charles Babbage, Howard Aiken]]]
+- question: How is Ada Lovelace connected to Howard Aiken?
+  claims:
+    - ["Ada Lovelace had a long working relationship with Charles Babbage.", [[Ada Lovelace, Charles Babbage]]]
+    - ["Babbage's difference engine later inspired Howard Aiken.", [[Charles Babbage, Howard Aiken]]]
+- question: How is John McCarthy connected to Alonzo Church?
+  claims:
+    - ["John McCarthy began developing Lisp in 1958.", [[John McCarthy, Lisp]]]
+    - ["Lisp's notation was influenced by the lambda calculus,", [[Lambda calculus, Lisp]]]
+    - ["which is Alonzo Church's best-known work.", [[Alonzo Church, Lambda calculus]]]
+- question: How is Claude Shannon connected to Alonzo Church?
+  claims:
+    - ["Claude Shannon came into contact with Alan Turing in 1943.", [[Claude Shannon, Alan Turing]]]
+    - ["Turing had been Alonzo Church's doctoral student.", [[Alan Turing, Alonzo Church]]]
+- question: How is Barbara Liskov connected to Lisp?
+  claims:
+    - ["At Stanford, Barbara Liskov worked with John McCarthy,", [[Barbara Liskov, John McCarthy]]]
+    - ["who began developing Lisp in 1958.", [[John McCarthy, Lisp]]]
+- question: How is Marvin Minsky connected to Frank Rosenblatt?
+  claims:
+    - ["Marvin Minsky co-wrote the book Perceptrons with Papert.", [[Marvin Minsky, Perceptrons (book)]]]
+    - ["The book attacked Frank Rosenblatt's work on perceptrons.", [[Perceptrons (book), Frank Rosenblatt]]]
+- question: How is Tommy Flowers connected to Max Newman?
+  claims:
+    - ["Tommy Flowers designed and built Colossus,", [[Tommy Flowers, Colossus]]]
+    - ["working from plans developed by Max Newman.", [[Max Newman, Colossus]]]
+- question: How is John McCarthy connected to Alan Turing?
+  claims:
+    - ["McCarthy received the 1971 Turing Award,", [[John McCarthy, Turing Award]]]
+    - ["which is named after Alan Turing.", [[Turing Award, Alan Turing]]]
+- question: What did Ada Lovelace think of Alan Turing?
+  claims: []

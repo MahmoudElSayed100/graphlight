@@ -24,6 +24,7 @@ def web_graph(data: GraphData) -> dict:
         degree[r.source] += 1
         degree[r.target] += 1
     return {
+        "provenance": data.provenance,
         "documents": [d.model_dump() for d in data.documents],
         "entities": [
             {**e.model_dump(), "x": pos[e.id][0], "y": pos[e.id][1], "degree": degree[e.id]}

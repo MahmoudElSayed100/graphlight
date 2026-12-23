@@ -16,6 +16,9 @@ header p { margin: 0; color: var(--mute); flex: 1; min-width: 200px; }
 .badge { font-size: 12px; padding: 3px 10px; border-radius: 99px; background: var(--accent-bg); }
 .badge.live { background: #1f8a5b; color: #fff; }
 .ghost { border: none; background: transparent; }
+.notice { margin: 0; padding: 8px 20px; background: var(--accent-bg); font-size: 13px; }
+h2 em { text-transform: none; letter-spacing: 0; }
+.refused .cite { font-style: normal; margin: 2px; }
 main { display: grid; grid-template-columns: 380px minmax(0, 1fr); grid-template-areas: "side stage" "side below"; gap: 16px; padding: 16px 20px; }
 aside { grid-area: side; min-width: 0; }
 .stage { grid-area: stage; position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }

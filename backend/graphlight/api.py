@@ -73,10 +73,12 @@ def create_app(settings: Settings | None = None, store=None, llm=None, embedder=
                 state["graph"] = web_graph(store.export())
             return state["graph"]
 
-    @app.get("/api/runs")
-    def runs():
-        path = settings.data_dir / "runs.json"
-        return json.loads(path.read_text()) if path.exists() else {"questions": []}
+    @app.get("/api/replays")
+    def replays():
+        path = settings.data_dir / "replays.json"
+        if path.exists():
+            return json.loads(path.read_text())
+        return {"kind": "recorded", "questions": []}
 
     @app.post("/api/ask")
     def ask_question(body: Question):

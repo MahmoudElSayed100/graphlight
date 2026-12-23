@@ -3,7 +3,7 @@ import AnswerCard from "./AnswerCard";
 import * as api from "./api";
 import EvidenceList from "./EvidenceList";
 import GraphCanvas, { TYPE_COLORS } from "./GraphCanvas";
-import type { AskResult, Evidence, GraphData, Mode, Recorded } from "./types";
+import type { AskResult, Evidence, GraphData, Mode, Replays } from "./types";
 
 const HOP_MS = 850;
 const MODES: [Mode, string][] = [["graph", "Graph"], ["hybrid", "Hybrid"], ["vector", "Vector"]];
@@ -21,7 +21,7 @@ function useMedia(query: string) {
 
 export default function App() {
   const [data, setData] = useState<GraphData | null>(null);
-  const [runs, setRuns] = useState<Recorded>({ questions: [] });
+  const [replays, setReplays] = useState<Replays>({ kind: "recorded", questions: [] });
   const [live, setLive] = useState(false);
   const [mode, setMode] = useState<Mode>("graph");
   const [compare, setCompare] = useState(true);
@@ -42,7 +42,7 @@ export default function App() {
 
   useEffect(() => {
     api.load().then(
-      ({ live, graph, runs }) => { setLive(live); setData(graph); setRuns(runs); },
+      ({ live, graph, replays }) => { setLive(live); setData(graph); setReplays(replays); },
       () => setError("Could not load the graph."),
     );
   }, []);
@@ -76,11 +76,11 @@ export default function App() {
     setRunKey((k) => k + 1);
   };
 
-  const askRecorded = (id: string) => {
-    const run = runs.questions.find((q) => q.id === id)!;
-    setQuestion(run.question);
+  const askReplays = (id: string) => {
+    const item = replays.questions.find((q) => q.id === id)!;
+    setQuestion(item.question);
     setError("");
-    show(run.results);
+    show(item.results);
   };
 
   const askLive = async (event: React.FormEvent) => {
@@ -132,18 +132,30 @@ export default function App() {
   const clicked = active?.startsWith("edge:") ? data.relations.find((r) => r.id === active.slice(5)) : undefined;
   const clickedDoc = clicked && data.documents.find((d) => d.id === data.chunks[clicked.chunk_id].doc_id);
   const selectedEdge = clicked?.id ?? activeEvidence?.relation_id ?? null;
-  const needsLiveMode = !live && runs.questions.length === 0;
+  const sampleReplays = replays.kind === "sample" && !live;
+  const sampleGraph = data.provenance === "sample";
+  const badge = live
+    ? `Live mode${sampleGraph ? " · sample graph" : ""}`
+    : sampleGraph
+      ? "Sample data"
+      : `Recorded runs${replays.recorded_on ? ` · ${replays.recorded_on} · ${replays.model}` : ""}`;
+  const needsLiveMode = !live && replays.questions.length === 0;
 
   return (
     <>
       <header>
         <h1><span aria-hidden="true">●—●</span> Graphlight</h1>
         <p>Ask a question and watch the answer travel through a knowledge graph.</p>
-        <span className={`badge ${live ? "live" : ""}`}>
-          {live ? "Live mode" : `Recorded runs${runs.recorded_on ? ` · ${runs.recorded_on} · ${runs.model}` : ""}`}
-        </span>
+        <span className={`badge ${live ? "live" : ""}`}>{badge}</span>
         <button className="ghost" onClick={() => setTheme(!dark)} aria-label="Switch colour theme">{dark ? "☀" : "☾"}</button>
       </header>
+
+      {sampleGraph && (
+        <p className="notice">
+          <b>Sample data.</b> The graph{sampleReplays ? " and answers were" : " was"} written by hand from real Wikipedia
+          sentences; no language model produced {sampleReplays ? "them" : "it"}. Paths and passages come from the real retrieval code.
+        </p>
+      )}
 
       <main>
         <aside>
@@ -165,16 +177,16 @@ export default function App() {
             <label><input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} /> Compare with vector</label>
           </div>
 
-          {runs.questions.length > 0 && (
+          {replays.questions.length > 0 && (
             <nav aria-label="Suggested questions" className="suggested">
-              {runs.questions.map((q) => (
-                <button key={q.id} className={question === q.question ? "on" : ""} onClick={() => askRecorded(q.id)}>
+              {replays.questions.map((q) => (
+                <button key={q.id} className={question === q.question ? "on" : ""} onClick={() => askReplays(q.id)}>
                   {q.question}
                 </button>
               ))}
             </nav>
           )}
-          {needsLiveMode && <p>No recorded runs yet. Start the server with an API key to ask questions.</p>}
+          {needsLiveMode && <p>Nothing to replay yet. Start the server with an API key to ask questions.</p>}
           {live && (
             <label className="upload">
               Add your own PDF, TXT or Markdown
@@ -185,9 +197,9 @@ export default function App() {
           <p role="status" className="status">{busy || error}</p>
 
           <div aria-live="polite">
-            {shown && <AnswerCard result={shown} active={active} onCite={setActive} />}
+            {shown && <AnswerCard result={shown} sample={sampleReplays} active={active} onCite={setActive} />}
             {shown && compare && mode !== "vector" && results.vector && (
-              <AnswerCard result={results.vector} active={null}
+              <AnswerCard result={results.vector} sample={sampleReplays} active={null}
                 onCite={(id) => { setMode("vector"); setActive(id); }} />
             )}
           </div>

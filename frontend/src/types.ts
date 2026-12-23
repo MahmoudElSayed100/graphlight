@@ -4,6 +4,7 @@ export interface Doc { id: string; title: string; source_url: string; license: s
 export interface Entity { id: string; name: string; type: string; aliases: string[]; x: number; y: number; degree: number }
 export interface Relation { id: string; source: string; target: string; type: string; chunk_id: string; quote: string }
 export interface GraphData {
+  provenance: "extracted" | "sample";
   documents: Doc[];
   entities: Entity[];
   relations: Relation[];
@@ -22,9 +23,10 @@ export interface Evidence {
 export interface Hop { relation_id: string; from_id: string; to_id: string }
 export interface AskResult {
   retrieval: { mode: Mode; evidence: Evidence[]; paths: { hops: Hop[] }[]; linked_entities: string[] };
-  answer: { answerable: boolean; claims: { text: string; citations: string[] }[] };
+  answer: { answerable: boolean; claims: { text: string; citations: string[] }[] } | null;
 }
-export interface Recorded {
+export interface Replays {
+  kind: "sample" | "recorded";
   recorded_on?: string;
   model?: string;
   questions: { id: string; question: string; results: Record<Mode, AskResult> }[];

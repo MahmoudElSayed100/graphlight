@@ -59,6 +59,7 @@ def cmd_ingest(args, settings):
         settings.bulk_model, settings.reasoning_model, progress=progress,
     )
     SnapshotStore(path=settings.snapshot_path).save(data)
+    (settings.data_dir / "replays.json").unlink(missing_ok=True)  # they belong to the old graph
     raw = settings.data_dir / "raw"
     raw.mkdir(parents=True, exist_ok=True)
     (raw / "rejected_relations.jsonl").write_text(
@@ -77,6 +78,18 @@ def cmd_ingest(args, settings):
     }
     (raw / "ingest_stats.json").write_text(json.dumps(stats, indent=2) + "\n")
     print(json.dumps(stats, indent=2))
+
+
+def cmd_build_sample(args, settings):
+    from .sample import build
+
+    build(settings, make_embedder(settings.embedding_model))
+
+
+def cmd_eval_retrieval(args, settings):
+    from .evaluate import run_retrieval
+
+    run_retrieval(settings)
 
 
 def cmd_load_neo4j(args, settings):
@@ -117,10 +130,12 @@ def cmd_record(args, settings):
         recorded.append({"id": f"q{i}", "question": question, "results": results})
         print(f"recorded {i}/{len(questions)}: {question}")
     out = {
-        "recorded_on": date.today().isoformat(), "model": settings.reasoning_model,
+        "kind": "recorded",
+        "recorded_on": date.today().isoformat(),
+        "model": settings.reasoning_model,
         "questions": recorded,
     }
-    (settings.data_dir / "runs.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+    (settings.data_dir / "replays.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
 
 
 def cmd_export_web(args, settings):
@@ -129,7 +144,7 @@ def cmd_export_web(args, settings):
     target.mkdir(parents=True, exist_ok=True)
     data = GraphData.model_validate_json(settings.snapshot_path.read_text())
     (target / "graph.json").write_text(json.dumps(web_graph(data), ensure_ascii=False))
-    (target / "runs.json").write_text((settings.data_dir / "runs.json").read_text())
+    (target / "replays.json").write_text((settings.data_dir / "replays.json").read_text())
     print(f"wrote {target}")
 
 
@@ -160,6 +175,8 @@ def main(argv: list[str] | None = None) -> None:
 
     add("fetch-corpus", cmd_fetch, "download the Wikipedia articles")
     add("ingest", cmd_ingest, "build the graph from the corpus (paid)", yes=True)
+    add("build-sample", cmd_build_sample, "rebuild the hand-written sample graph and replays")
+    add("eval-retrieval", cmd_eval_retrieval, "measure vector evidence recall (no key needed)")
     add("load-neo4j", cmd_load_neo4j, "copy the snapshot into Neo4j")
     p = add("ask", cmd_ask, "ask one question (paid)")
     p.add_argument("question")

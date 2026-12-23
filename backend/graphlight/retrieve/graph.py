@@ -51,7 +51,14 @@ def link_entities(store: GraphStore, question: str, vector: list[float]) -> list
         for eid, score in store.search_entities(vector, 3):
             if score > 0.6 and eid not in linked:
                 linked.append(eid)
-    return linked[:MAX_LINKED]
+    def position(eid: str) -> int:
+        """Where the question first mentions the entity, so paths read in the question's order."""
+        names = [entities[eid].name, *entities[eid].aliases]
+        words = {w for n in names for w in normalise(n).split()}
+        found = [text.find(f" {w} ") for w in words if f" {w} " in text]
+        return min(found, default=len(text))
+
+    return sorted(linked[:MAX_LINKED], key=position)
 
 
 def _other(relation: Relation, node: str) -> str:
