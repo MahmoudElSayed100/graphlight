@@ -1,1182 +1,8 @@
 {
- "kind": "sample",
+ "kind": "scripted",
  "questions": [
   {
    "id": "q1",
-   "question": "How is Grace Hopper connected to Charles Babbage?",
-   "results": {
-    "graph": {
-     "retrieval": {
-      "mode": "graph",
-      "question": "How is Grace Hopper connected to Charles Babbage?",
-      "evidence": [
-       {
-        "id": "E1",
-        "kind": "relation",
-        "chunk_id": "911348538f5c",
-        "doc_id": "d97e6939133a",
-        "doc_title": "Grace Hopper",
-        "text": "She was also one of the first programmers on the Harvard Mark I computer.",
-        "relation_id": "a37bc77b0708",
-        "triple": [
-         "Grace Hopper",
-         "PROGRAMMED",
-         "Harvard Mark I"
-        ],
-        "score": 0.6040447950363159
-       },
-       {
-        "id": "E2",
-        "kind": "relation",
-        "chunk_id": "f6c5d61ff83a",
-        "doc_id": "0a0679d80872",
-        "doc_title": "Harvard Mark I",
-        "text": "The origins of the Harvard Mark I can be traced back to 1935, when Howard Aiken conceived of building a powerful, large-scale calculating machine",
-        "relation_id": "6193ead96f58",
-        "triple": [
-         "Howard Aiken",
-         "PROPOSED",
-         "Harvard Mark I"
-        ],
-        "score": 0.35497546195983887
-       },
-       {
-        "id": "E3",
-        "kind": "relation",
-        "chunk_id": "f513997a61c6",
-        "doc_id": "7be41af25ca2",
-        "doc_title": "Howard H. Aiken",
-        "text": "Inspired by Charles Babbage's difference engine, he envisioned an electro-mechanical computing device",
-        "relation_id": "311765f6859e",
-        "triple": [
-         "Charles Babbage",
-         "INFLUENCED",
-         "Howard Aiken"
-        ],
-        "score": 0.6205334663391113
-       },
-       {
-        "id": "E4",
-        "kind": "relation",
-        "chunk_id": "911348538f5c",
-        "doc_id": "d97e6939133a",
-        "doc_title": "Grace Hopper",
-        "text": "In 1949, she joined the Eckert–Mauchly Computer Corporation",
-        "relation_id": "b5de9cf7ab6d",
-        "triple": [
-         "Grace Hopper",
-         "WORKED_AT",
-         "Eckert–Mauchly Computer Corporation"
-        ],
-        "score": 0.6950694918632507
-       },
-       {
-        "id": "E5",
-        "kind": "relation",
-        "chunk_id": "185f15c3a4f1",
-        "doc_id": "a69a9f8a4684",
-        "doc_title": "Ada Lovelace",
-        "text": "At age 18, Lovelace's mathematical talents led her to a long working relationship and friendship with fellow British mathematician Charles Babbage.",
-        "relation_id": "cd68ed8aee4b",
-        "triple": [
-         "Ada Lovelace",
-         "COLLABORATED_WITH",
-         "Charles Babbage"
-        ],
-        "score": 0.5912985801696777
-       },
-       {
-        "id": "E6",
-        "kind": "relation",
-        "chunk_id": "520752133c7f",
-        "doc_id": "873e4b9ad591",
-        "doc_title": "Charles Babbage",
-        "text": "He is credited with inventing the first mechanical computer, the difference engine",
-        "relation_id": "25a6f25aa8ea",
-        "triple": [
-         "Charles Babbage",
-         "INVENTED",
-         "Difference Engine"
-        ],
-        "score": 0.5828648805618286
-       },
-       {
-        "id": "E7",
-        "kind": "relation",
-        "chunk_id": "9c23cb84406a",
-        "doc_id": "2065cde7ba08",
-        "doc_title": "Analytical engine",
-        "text": "The analytical engine was a proposed mechanical general-purpose digital computer designed by the English mathematician and computer pioneer Charles Babbage.",
-        "relation_id": "8ea178f91e1b",
-        "triple": [
-         "Charles Babbage",
-         "PROPOSED",
-         "Analytical Engine"
-        ],
-        "score": 0.5532099008560181
-       },
-       {
-        "id": "E8",
-        "kind": "relation",
-        "chunk_id": "00e9ad33c69b",
-        "doc_id": "6b85292a6d76",
-        "doc_title": "John Mauchly",
-        "text": "Together, Mauchly and Eckert started the first computer company, the Eckert–Mauchly Computer Corporation (EMCC)",
-        "relation_id": "7d717ddb1ec2",
-        "triple": [
-         "John Mauchly",
-         "FOUNDED",
-         "Eckert–Mauchly Computer Corporation"
-        ],
-        "score": 0.4026544392108917
-       }
-      ],
-      "paths": [
-       {
-        "hops": [
-         {
-          "relation_id": "a37bc77b0708",
-          "from_id": "4643da7c58ae",
-          "to_id": "147b61bc5c9f"
-         },
-         {
-          "relation_id": "6193ead96f58",
-          "from_id": "147b61bc5c9f",
-          "to_id": "9aa97b4acd0c"
-         },
-         {
-          "relation_id": "311765f6859e",
-          "from_id": "9aa97b4acd0c",
-          "to_id": "296dd36f76fe"
-         }
-        ],
-        "score": 0.4665
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "b5de9cf7ab6d",
-          "from_id": "4643da7c58ae",
-          "to_id": "db51465cd291"
-         }
-        ],
-        "score": 0.6951
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "cd68ed8aee4b",
-          "from_id": "296dd36f76fe",
-          "to_id": "f68fd193f70a"
-         }
-        ],
-        "score": 0.5913
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "25a6f25aa8ea",
-          "from_id": "296dd36f76fe",
-          "to_id": "5ace0f91a2f3"
-         }
-        ],
-        "score": 0.5829
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "8ea178f91e1b",
-          "from_id": "296dd36f76fe",
-          "to_id": "99c4b9ec6fda"
-         }
-        ],
-        "score": 0.5532
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "b5de9cf7ab6d",
-          "from_id": "4643da7c58ae",
-          "to_id": "db51465cd291"
-         },
-         {
-          "relation_id": "7d717ddb1ec2",
-          "from_id": "db51465cd291",
-          "to_id": "aee88be9bea1"
-         }
-        ],
-        "score": 0.5189
-       }
-      ],
-      "linked_entities": [
-       "4643da7c58ae",
-       "296dd36f76fe"
-      ],
-      "latency_ms": 0
-     },
-     "answer": {
-      "answerable": true,
-      "claims": [
-       {
-        "text": "Grace Hopper was one of the first programmers on the Harvard Mark I.",
-        "citations": [
-         "E1"
-        ]
-       },
-       {
-        "text": "The Mark I began with Howard Aiken's idea for a large calculating machine.",
-        "citations": [
-         "E2"
-        ]
-       },
-       {
-        "text": "Aiken was inspired by Charles Babbage's difference engine.",
-        "citations": [
-         "E3"
-        ]
-       }
-      ]
-     }
-    },
-    "hybrid": {
-     "retrieval": {
-      "mode": "hybrid",
-      "question": "How is Grace Hopper connected to Charles Babbage?",
-      "evidence": [
-       {
-        "id": "E1",
-        "kind": "relation",
-        "chunk_id": "911348538f5c",
-        "doc_id": "d97e6939133a",
-        "doc_title": "Grace Hopper",
-        "text": "She was also one of the first programmers on the Harvard Mark I computer.",
-        "relation_id": "a37bc77b0708",
-        "triple": [
-         "Grace Hopper",
-         "PROGRAMMED",
-         "Harvard Mark I"
-        ],
-        "score": 0.6040447950363159
-       },
-       {
-        "id": "E2",
-        "kind": "relation",
-        "chunk_id": "f6c5d61ff83a",
-        "doc_id": "0a0679d80872",
-        "doc_title": "Harvard Mark I",
-        "text": "The origins of the Harvard Mark I can be traced back to 1935, when Howard Aiken conceived of building a powerful, large-scale calculating machine",
-        "relation_id": "6193ead96f58",
-        "triple": [
-         "Howard Aiken",
-         "PROPOSED",
-         "Harvard Mark I"
-        ],
-        "score": 0.35497546195983887
-       },
-       {
-        "id": "E3",
-        "kind": "relation",
-        "chunk_id": "f513997a61c6",
-        "doc_id": "7be41af25ca2",
-        "doc_title": "Howard H. Aiken",
-        "text": "Inspired by Charles Babbage's difference engine, he envisioned an electro-mechanical computing device",
-        "relation_id": "311765f6859e",
-        "triple": [
-         "Charles Babbage",
-         "INFLUENCED",
-         "Howard Aiken"
-        ],
-        "score": 0.6205334663391113
-       },
-       {
-        "id": "E4",
-        "kind": "relation",
-        "chunk_id": "911348538f5c",
-        "doc_id": "d97e6939133a",
-        "doc_title": "Grace Hopper",
-        "text": "In 1949, she joined the Eckert–Mauchly Computer Corporation",
-        "relation_id": "b5de9cf7ab6d",
-        "triple": [
-         "Grace Hopper",
-         "WORKED_AT",
-         "Eckert–Mauchly Computer Corporation"
-        ],
-        "score": 0.6950694918632507
-       },
-       {
-        "id": "E5",
-        "kind": "relation",
-        "chunk_id": "185f15c3a4f1",
-        "doc_id": "a69a9f8a4684",
-        "doc_title": "Ada Lovelace",
-        "text": "At age 18, Lovelace's mathematical talents led her to a long working relationship and friendship with fellow British mathematician Charles Babbage.",
-        "relation_id": "cd68ed8aee4b",
-        "triple": [
-         "Ada Lovelace",
-         "COLLABORATED_WITH",
-         "Charles Babbage"
-        ],
-        "score": 0.5912985801696777
-       },
-       {
-        "id": "E6",
-        "kind": "relation",
-        "chunk_id": "520752133c7f",
-        "doc_id": "873e4b9ad591",
-        "doc_title": "Charles Babbage",
-        "text": "He is credited with inventing the first mechanical computer, the difference engine",
-        "relation_id": "25a6f25aa8ea",
-        "triple": [
-         "Charles Babbage",
-         "INVENTED",
-         "Difference Engine"
-        ],
-        "score": 0.5828648805618286
-       },
-       {
-        "id": "E7",
-        "kind": "relation",
-        "chunk_id": "9c23cb84406a",
-        "doc_id": "2065cde7ba08",
-        "doc_title": "Analytical engine",
-        "text": "The analytical engine was a proposed mechanical general-purpose digital computer designed by the English mathematician and computer pioneer Charles Babbage.",
-        "relation_id": "8ea178f91e1b",
-        "triple": [
-         "Charles Babbage",
-         "PROPOSED",
-         "Analytical Engine"
-        ],
-        "score": 0.5532099008560181
-       },
-       {
-        "id": "E8",
-        "kind": "relation",
-        "chunk_id": "00e9ad33c69b",
-        "doc_id": "6b85292a6d76",
-        "doc_title": "John Mauchly",
-        "text": "Together, Mauchly and Eckert started the first computer company, the Eckert–Mauchly Computer Corporation (EMCC)",
-        "relation_id": "7d717ddb1ec2",
-        "triple": [
-         "John Mauchly",
-         "FOUNDED",
-         "Eckert–Mauchly Computer Corporation"
-        ],
-        "score": 0.4026544392108917
-       },
-       {
-        "id": "E9",
-        "kind": "chunk",
-        "chunk_id": "911348538f5c",
-        "doc_id": "d97e6939133a",
-        "doc_title": "Grace Hopper",
-        "text": "Grace Brewster Hopper (née Murray; December 9, 1906 – January 1, 1992) was an American computer scientist, mathematician, and United States Navy rear admiral. She was a pioneer of computer programming. Hopper was the first to devise the theory of machine-independent programming languages, and used this theory to develop the FLOW-MATIC programming language, which was a major influence on COBOL, an early high-level programming language still in use today. She was also one of the first programmers on the Harvard Mark I computer. She is credited with writing the first computer manual, \"A Manual of Operation for the Automatic Sequence Controlled Calculator\", and is often credited with creating the first compiler. Before joining the Navy, Hopper earned a Ph.D. in mathematics from Yale University and was a professor of mathematics at Vassar College. She left her position at Vassar to join the United States Navy Reserve during World War II. Hopper began her computing career in 1944 as a member of the Harvard Mark I team, led by Howard H. Aiken. In 1949, she joined the Eckert–Mauchly Computer Corporation and was part of the team that developed the UNIVAC I computer. At Eckert–Mauchly she managed the development of one of the first COBOL compilers.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.6553843021392822
-       },
-       {
-        "id": "E10",
-        "kind": "chunk",
-        "chunk_id": "520752133c7f",
-        "doc_id": "873e4b9ad591",
-        "doc_title": "Charles Babbage",
-        "text": "Charles Babbage (; 26 December 1791 – 18 October 1871) was an English polymath. A mathematician, philosopher, inventor and mechanical engineer, Babbage originated the concept of a digital programmable computer. Babbage is considered by some to merit the title of \"father of the computer\". He is credited with inventing the first mechanical computer, the difference engine, that eventually led to more complex electronic designs, though all the essential ideas of modern computers are to be found in his analytical engine, programmed using a principle openly borrowed from the Jacquard loom. As part of his computer work, he also designed the first computer printers. He had a broad range of interests in addition to his work on computers, covered in his 1832 book Economy of Manufactures and Machinery. He was an important figure in the social scene in London, and is credited with importing the \"scientific soirée\" from France with his well-attended Saturday evening soirées. His varied work in other fields has led him to be described as \"pre-eminent\" among the many polymaths of his century. Babbage, who died before the complete successful engineering of many of his designs, including his Difference Engine and Analytical Engine, remained a prominent figure in the ideating of computing. Parts of his incomplete mechanisms are on display in the Science Museum in London.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.6043976545333862
-       },
-       {
-        "id": "E11",
-        "kind": "chunk",
-        "chunk_id": "337041251cde",
-        "doc_id": "873e4b9ad591",
-        "doc_title": "Charles Babbage",
-        "text": "Babbage then joined the 30-student Holmwood Academy, in Baker Street, Enfield, Middlesex, under the Reverend Stephen Freeman. The academy had a library that prompted Babbage's love of mathematics. He studied with two more private tutors after leaving the academy. The first was a clergyman near Cambridge; through him Babbage encountered Charles Simeon and his evangelical followers, but the tuition was not what he needed. He was brought home, to study at the Totnes school: this was at age 16 or 17. The second was an Oxford tutor, under whom Babbage reached a level in Classics sufficient to be accepted by the University of Cambridge. Babbage arrived at Trinity College, Cambridge, in October 1810. He was already self-taught in some parts of contemporary mathematics; he had read Robert Woodhouse, Joseph Louis Lagrange, and Maria Gaetana Agnesi. As a result, he was disappointed in the standard mathematical instruction available at the university. Babbage, John Herschel, George Peacock, and several other friends formed the Analytical Society in 1812; they were also close to Edward Ryan. As a student, Babbage was also a member of other societies such as The Ghost Club, concerned with investigating supernatural phenomena, and the Extractors Club, dedicated to liberating its members from the madhouse, should any be committed to one. In 1812, Babbage transferred to Peterhouse, Cambridge.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.5897222757339478
-       }
-      ],
-      "paths": [
-       {
-        "hops": [
-         {
-          "relation_id": "a37bc77b0708",
-          "from_id": "4643da7c58ae",
-          "to_id": "147b61bc5c9f"
-         },
-         {
-          "relation_id": "6193ead96f58",
-          "from_id": "147b61bc5c9f",
-          "to_id": "9aa97b4acd0c"
-         },
-         {
-          "relation_id": "311765f6859e",
-          "from_id": "9aa97b4acd0c",
-          "to_id": "296dd36f76fe"
-         }
-        ],
-        "score": 0.4665
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "b5de9cf7ab6d",
-          "from_id": "4643da7c58ae",
-          "to_id": "db51465cd291"
-         }
-        ],
-        "score": 0.6951
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "cd68ed8aee4b",
-          "from_id": "296dd36f76fe",
-          "to_id": "f68fd193f70a"
-         }
-        ],
-        "score": 0.5913
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "25a6f25aa8ea",
-          "from_id": "296dd36f76fe",
-          "to_id": "5ace0f91a2f3"
-         }
-        ],
-        "score": 0.5829
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "8ea178f91e1b",
-          "from_id": "296dd36f76fe",
-          "to_id": "99c4b9ec6fda"
-         }
-        ],
-        "score": 0.5532
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "b5de9cf7ab6d",
-          "from_id": "4643da7c58ae",
-          "to_id": "db51465cd291"
-         },
-         {
-          "relation_id": "7d717ddb1ec2",
-          "from_id": "db51465cd291",
-          "to_id": "aee88be9bea1"
-         }
-        ],
-        "score": 0.5189
-       }
-      ],
-      "linked_entities": [
-       "4643da7c58ae",
-       "296dd36f76fe"
-      ],
-      "latency_ms": 0
-     },
-     "answer": {
-      "answerable": true,
-      "claims": [
-       {
-        "text": "Grace Hopper was one of the first programmers on the Harvard Mark I.",
-        "citations": [
-         "E1"
-        ]
-       },
-       {
-        "text": "The Mark I began with Howard Aiken's idea for a large calculating machine.",
-        "citations": [
-         "E2"
-        ]
-       },
-       {
-        "text": "Aiken was inspired by Charles Babbage's difference engine.",
-        "citations": [
-         "E3"
-        ]
-       }
-      ]
-     }
-    },
-    "vector": {
-     "retrieval": {
-      "mode": "vector",
-      "question": "How is Grace Hopper connected to Charles Babbage?",
-      "evidence": [
-       {
-        "id": "E1",
-        "kind": "chunk",
-        "chunk_id": "911348538f5c",
-        "doc_id": "d97e6939133a",
-        "doc_title": "Grace Hopper",
-        "text": "Grace Brewster Hopper (née Murray; December 9, 1906 – January 1, 1992) was an American computer scientist, mathematician, and United States Navy rear admiral. She was a pioneer of computer programming. Hopper was the first to devise the theory of machine-independent programming languages, and used this theory to develop the FLOW-MATIC programming language, which was a major influence on COBOL, an early high-level programming language still in use today. She was also one of the first programmers on the Harvard Mark I computer. She is credited with writing the first computer manual, \"A Manual of Operation for the Automatic Sequence Controlled Calculator\", and is often credited with creating the first compiler. Before joining the Navy, Hopper earned a Ph.D. in mathematics from Yale University and was a professor of mathematics at Vassar College. She left her position at Vassar to join the United States Navy Reserve during World War II. Hopper began her computing career in 1944 as a member of the Harvard Mark I team, led by Howard H. Aiken. In 1949, she joined the Eckert–Mauchly Computer Corporation and was part of the team that developed the UNIVAC I computer. At Eckert–Mauchly she managed the development of one of the first COBOL compilers.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.6553843021392822
-       },
-       {
-        "id": "E2",
-        "kind": "chunk",
-        "chunk_id": "520752133c7f",
-        "doc_id": "873e4b9ad591",
-        "doc_title": "Charles Babbage",
-        "text": "Charles Babbage (; 26 December 1791 – 18 October 1871) was an English polymath. A mathematician, philosopher, inventor and mechanical engineer, Babbage originated the concept of a digital programmable computer. Babbage is considered by some to merit the title of \"father of the computer\". He is credited with inventing the first mechanical computer, the difference engine, that eventually led to more complex electronic designs, though all the essential ideas of modern computers are to be found in his analytical engine, programmed using a principle openly borrowed from the Jacquard loom. As part of his computer work, he also designed the first computer printers. He had a broad range of interests in addition to his work on computers, covered in his 1832 book Economy of Manufactures and Machinery. He was an important figure in the social scene in London, and is credited with importing the \"scientific soirée\" from France with his well-attended Saturday evening soirées. His varied work in other fields has led him to be described as \"pre-eminent\" among the many polymaths of his century. Babbage, who died before the complete successful engineering of many of his designs, including his Difference Engine and Analytical Engine, remained a prominent figure in the ideating of computing. Parts of his incomplete mechanisms are on display in the Science Museum in London.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.6043976545333862
-       },
-       {
-        "id": "E3",
-        "kind": "chunk",
-        "chunk_id": "337041251cde",
-        "doc_id": "873e4b9ad591",
-        "doc_title": "Charles Babbage",
-        "text": "Babbage then joined the 30-student Holmwood Academy, in Baker Street, Enfield, Middlesex, under the Reverend Stephen Freeman. The academy had a library that prompted Babbage's love of mathematics. He studied with two more private tutors after leaving the academy. The first was a clergyman near Cambridge; through him Babbage encountered Charles Simeon and his evangelical followers, but the tuition was not what he needed. He was brought home, to study at the Totnes school: this was at age 16 or 17. The second was an Oxford tutor, under whom Babbage reached a level in Classics sufficient to be accepted by the University of Cambridge. Babbage arrived at Trinity College, Cambridge, in October 1810. He was already self-taught in some parts of contemporary mathematics; he had read Robert Woodhouse, Joseph Louis Lagrange, and Maria Gaetana Agnesi. As a result, he was disappointed in the standard mathematical instruction available at the university. Babbage, John Herschel, George Peacock, and several other friends formed the Analytical Society in 1812; they were also close to Edward Ryan. As a student, Babbage was also a member of other societies such as The Ghost Club, concerned with investigating supernatural phenomena, and the Extractors Club, dedicated to liberating its members from the madhouse, should any be committed to one. In 1812, Babbage transferred to Peterhouse, Cambridge.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.5897222757339478
-       },
-       {
-        "id": "E4",
-        "kind": "chunk",
-        "chunk_id": "887f89b43c25",
-        "doc_id": "d97e6939133a",
-        "doc_title": "Grace Hopper",
-        "text": "At a celebration held in Boston on the USS Constitution to commemorate her retirement, Hopper was awarded the Defense Distinguished Service Medal, the highest non-combat decoration awarded by the Department of Defense.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.5814030170440674
-       },
-       {
-        "id": "E5",
-        "kind": "chunk",
-        "chunk_id": "30ada84abd21",
-        "doc_id": "d97e6939133a",
-        "doc_title": "Grace Hopper",
-        "text": "In 2024, the Institute of Electrical and Electronics Engineers (IEEE) dedicated a plaque at the University of Pennsylvania in honor of invention the A-0 compiler, that functioned as a linker/loader, by Grace Hopper during her time as a lecturer in the School of Engineering. Grace Brewster Murray was born in New York City. She was the eldest of three children. Her parents, Walter Fletcher Murray and Mary Campbell Van Horne, were of Scottish and Dutch descent, and attended West End Collegiate Church. Her great-grandfather, Alexander Wilson Russell, an admiral in the US Navy, fought in the Battle of Mobile Bay during the Civil War. Grace was very curious as a child; this was a lifelong trait. At the age of seven, she decided to determine how an alarm clock worked and dismantled seven alarm clocks before her mother realized what she was doing (she was then limited to only one clock). Later in life, she was known for keeping a clock that ran backward; she explained, \"Humans are allergic to change. They love to say, 'We've always done it this way.' I try to fight that. That's why I have a clock on my wall that runs counterclockwise.\" For her preparatory school education, she attended the Hartridge School in Plainfield, New Jersey.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.5757128000259399
-       },
-       {
-        "id": "E6",
-        "kind": "chunk",
-        "chunk_id": "68c0fda558d3",
-        "doc_id": "873e4b9ad591",
-        "doc_title": "Charles Babbage",
-        "text": "In 1991, a functioning difference engine was constructed from the original plans. Built to tolerances achievable in the 19th century, the success of the finished engine indicated that Babbage's machine would have worked. Babbage's birthplace is disputed, but according to the Oxford Dictionary of National Biography he was most likely born at 44 Crosby Row, Walworth Road, London, England. A blue plaque on the junction of Larcom Street and Walworth Road commemorates the event. His date of birth was given in his obituary in The Times as 26 December 1792; but then a nephew wrote to say that Babbage was born one year earlier, in 1791. The parish register of St. Mary's, Newington, London, shows that Babbage was baptised on 6 January 1792, supporting a birth year of 1791. Babbage was one of four children of Benjamin Babbage and Betsy Plumleigh Teape. His father was a banking partner of William Praed in founding Praed's & Co. of Fleet Street, London, in 1801. In 1808, the Babbage family moved into the old Rowdens house in East Teignmouth. Around the age of eight, Babbage was sent to a country school in Alphington near Exeter to recover from a life-threatening fever. For a short time, he attended King Edward VI Grammar School in Totnes, South Devon, but his health forced him back to private tutors for a time.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.5724804401397705
-       }
-      ],
-      "paths": [],
-      "linked_entities": [],
-      "latency_ms": 0
-     },
-     "answer": null
-    }
-   }
-  },
-  {
-   "id": "q2",
-   "question": "How is Ada Lovelace connected to Howard Aiken?",
-   "results": {
-    "graph": {
-     "retrieval": {
-      "mode": "graph",
-      "question": "How is Ada Lovelace connected to Howard Aiken?",
-      "evidence": [
-       {
-        "id": "E1",
-        "kind": "relation",
-        "chunk_id": "185f15c3a4f1",
-        "doc_id": "a69a9f8a4684",
-        "doc_title": "Ada Lovelace",
-        "text": "At age 18, Lovelace's mathematical talents led her to a long working relationship and friendship with fellow British mathematician Charles Babbage.",
-        "relation_id": "cd68ed8aee4b",
-        "triple": [
-         "Ada Lovelace",
-         "COLLABORATED_WITH",
-         "Charles Babbage"
-        ],
-        "score": 0.6927095651626587
-       },
-       {
-        "id": "E2",
-        "kind": "relation",
-        "chunk_id": "f513997a61c6",
-        "doc_id": "7be41af25ca2",
-        "doc_title": "Howard H. Aiken",
-        "text": "Inspired by Charles Babbage's difference engine, he envisioned an electro-mechanical computing device",
-        "relation_id": "311765f6859e",
-        "triple": [
-         "Charles Babbage",
-         "INFLUENCED",
-         "Howard Aiken"
-        ],
-        "score": 0.5623888373374939
-       },
-       {
-        "id": "E3",
-        "kind": "relation",
-        "chunk_id": "f6c5d61ff83a",
-        "doc_id": "0a0679d80872",
-        "doc_title": "Harvard Mark I",
-        "text": "The origins of the Harvard Mark I can be traced back to 1935, when Howard Aiken conceived of building a powerful, large-scale calculating machine",
-        "relation_id": "6193ead96f58",
-        "triple": [
-         "Howard Aiken",
-         "PROPOSED",
-         "Harvard Mark I"
-        ],
-        "score": 0.5060141086578369
-       },
-       {
-        "id": "E4",
-        "kind": "relation",
-        "chunk_id": "9c23cb84406a",
-        "doc_id": "2065cde7ba08",
-        "doc_title": "Analytical engine",
-        "text": "The analytical engine was a proposed mechanical general-purpose digital computer designed by the English mathematician and computer pioneer Charles Babbage.",
-        "relation_id": "8ea178f91e1b",
-        "triple": [
-         "Charles Babbage",
-         "PROPOSED",
-         "Analytical Engine"
-        ],
-        "score": 0.3796539306640625
-       },
-       {
-        "id": "E5",
-        "kind": "relation",
-        "chunk_id": "520752133c7f",
-        "doc_id": "873e4b9ad591",
-        "doc_title": "Charles Babbage",
-        "text": "He is credited with inventing the first mechanical computer, the difference engine",
-        "relation_id": "25a6f25aa8ea",
-        "triple": [
-         "Charles Babbage",
-         "INVENTED",
-         "Difference Engine"
-        ],
-        "score": 0.35064074397087097
-       },
-       {
-        "id": "E6",
-        "kind": "relation",
-        "chunk_id": "911348538f5c",
-        "doc_id": "d97e6939133a",
-        "doc_title": "Grace Hopper",
-        "text": "She was also one of the first programmers on the Harvard Mark I computer.",
-        "relation_id": "a37bc77b0708",
-        "triple": [
-         "Grace Hopper",
-         "PROGRAMMED",
-         "Harvard Mark I"
-        ],
-        "score": 0.34552791714668274
-       },
-       {
-        "id": "E7",
-        "kind": "relation",
-        "chunk_id": "911348538f5c",
-        "doc_id": "d97e6939133a",
-        "doc_title": "Grace Hopper",
-        "text": "In 1949, she joined the Eckert–Mauchly Computer Corporation",
-        "relation_id": "b5de9cf7ab6d",
-        "triple": [
-         "Grace Hopper",
-         "WORKED_AT",
-         "Eckert–Mauchly Computer Corporation"
-        ],
-        "score": 0.347936749458313
-       }
-      ],
-      "paths": [
-       {
-        "hops": [
-         {
-          "relation_id": "cd68ed8aee4b",
-          "from_id": "f68fd193f70a",
-          "to_id": "296dd36f76fe"
-         },
-         {
-          "relation_id": "311765f6859e",
-          "from_id": "296dd36f76fe",
-          "to_id": "9aa97b4acd0c"
-         }
-        ],
-        "score": 0.5975
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "cd68ed8aee4b",
-          "from_id": "f68fd193f70a",
-          "to_id": "296dd36f76fe"
-         },
-         {
-          "relation_id": "311765f6859e",
-          "from_id": "296dd36f76fe",
-          "to_id": "9aa97b4acd0c"
-         },
-         {
-          "relation_id": "6193ead96f58",
-          "from_id": "9aa97b4acd0c",
-          "to_id": "147b61bc5c9f"
-         }
-        ],
-        "score": 0.527
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "cd68ed8aee4b",
-          "from_id": "f68fd193f70a",
-          "to_id": "296dd36f76fe"
-         },
-         {
-          "relation_id": "8ea178f91e1b",
-          "from_id": "296dd36f76fe",
-          "to_id": "99c4b9ec6fda"
-         }
-        ],
-        "score": 0.5062
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "cd68ed8aee4b",
-          "from_id": "f68fd193f70a",
-          "to_id": "296dd36f76fe"
-         },
-         {
-          "relation_id": "25a6f25aa8ea",
-          "from_id": "296dd36f76fe",
-          "to_id": "5ace0f91a2f3"
-         }
-        ],
-        "score": 0.4917
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "6193ead96f58",
-          "from_id": "9aa97b4acd0c",
-          "to_id": "147b61bc5c9f"
-         },
-         {
-          "relation_id": "a37bc77b0708",
-          "from_id": "147b61bc5c9f",
-          "to_id": "4643da7c58ae"
-         }
-        ],
-        "score": 0.3958
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "6193ead96f58",
-          "from_id": "9aa97b4acd0c",
-          "to_id": "147b61bc5c9f"
-         },
-         {
-          "relation_id": "a37bc77b0708",
-          "from_id": "147b61bc5c9f",
-          "to_id": "4643da7c58ae"
-         },
-         {
-          "relation_id": "b5de9cf7ab6d",
-          "from_id": "4643da7c58ae",
-          "to_id": "db51465cd291"
-         }
-        ],
-        "score": 0.3398
-       }
-      ],
-      "linked_entities": [
-       "f68fd193f70a",
-       "9aa97b4acd0c"
-      ],
-      "latency_ms": 0
-     },
-     "answer": {
-      "answerable": true,
-      "claims": [
-       {
-        "text": "Ada Lovelace had a long working relationship with Charles Babbage.",
-        "citations": [
-         "E1"
-        ]
-       },
-       {
-        "text": "Babbage's difference engine later inspired Howard Aiken.",
-        "citations": [
-         "E2"
-        ]
-       }
-      ]
-     }
-    },
-    "hybrid": {
-     "retrieval": {
-      "mode": "hybrid",
-      "question": "How is Ada Lovelace connected to Howard Aiken?",
-      "evidence": [
-       {
-        "id": "E1",
-        "kind": "relation",
-        "chunk_id": "185f15c3a4f1",
-        "doc_id": "a69a9f8a4684",
-        "doc_title": "Ada Lovelace",
-        "text": "At age 18, Lovelace's mathematical talents led her to a long working relationship and friendship with fellow British mathematician Charles Babbage.",
-        "relation_id": "cd68ed8aee4b",
-        "triple": [
-         "Ada Lovelace",
-         "COLLABORATED_WITH",
-         "Charles Babbage"
-        ],
-        "score": 0.6927095651626587
-       },
-       {
-        "id": "E2",
-        "kind": "relation",
-        "chunk_id": "f513997a61c6",
-        "doc_id": "7be41af25ca2",
-        "doc_title": "Howard H. Aiken",
-        "text": "Inspired by Charles Babbage's difference engine, he envisioned an electro-mechanical computing device",
-        "relation_id": "311765f6859e",
-        "triple": [
-         "Charles Babbage",
-         "INFLUENCED",
-         "Howard Aiken"
-        ],
-        "score": 0.5623888373374939
-       },
-       {
-        "id": "E3",
-        "kind": "relation",
-        "chunk_id": "f6c5d61ff83a",
-        "doc_id": "0a0679d80872",
-        "doc_title": "Harvard Mark I",
-        "text": "The origins of the Harvard Mark I can be traced back to 1935, when Howard Aiken conceived of building a powerful, large-scale calculating machine",
-        "relation_id": "6193ead96f58",
-        "triple": [
-         "Howard Aiken",
-         "PROPOSED",
-         "Harvard Mark I"
-        ],
-        "score": 0.5060141086578369
-       },
-       {
-        "id": "E4",
-        "kind": "relation",
-        "chunk_id": "9c23cb84406a",
-        "doc_id": "2065cde7ba08",
-        "doc_title": "Analytical engine",
-        "text": "The analytical engine was a proposed mechanical general-purpose digital computer designed by the English mathematician and computer pioneer Charles Babbage.",
-        "relation_id": "8ea178f91e1b",
-        "triple": [
-         "Charles Babbage",
-         "PROPOSED",
-         "Analytical Engine"
-        ],
-        "score": 0.3796539306640625
-       },
-       {
-        "id": "E5",
-        "kind": "relation",
-        "chunk_id": "520752133c7f",
-        "doc_id": "873e4b9ad591",
-        "doc_title": "Charles Babbage",
-        "text": "He is credited with inventing the first mechanical computer, the difference engine",
-        "relation_id": "25a6f25aa8ea",
-        "triple": [
-         "Charles Babbage",
-         "INVENTED",
-         "Difference Engine"
-        ],
-        "score": 0.35064074397087097
-       },
-       {
-        "id": "E6",
-        "kind": "relation",
-        "chunk_id": "911348538f5c",
-        "doc_id": "d97e6939133a",
-        "doc_title": "Grace Hopper",
-        "text": "She was also one of the first programmers on the Harvard Mark I computer.",
-        "relation_id": "a37bc77b0708",
-        "triple": [
-         "Grace Hopper",
-         "PROGRAMMED",
-         "Harvard Mark I"
-        ],
-        "score": 0.34552791714668274
-       },
-       {
-        "id": "E7",
-        "kind": "relation",
-        "chunk_id": "911348538f5c",
-        "doc_id": "d97e6939133a",
-        "doc_title": "Grace Hopper",
-        "text": "In 1949, she joined the Eckert–Mauchly Computer Corporation",
-        "relation_id": "b5de9cf7ab6d",
-        "triple": [
-         "Grace Hopper",
-         "WORKED_AT",
-         "Eckert–Mauchly Computer Corporation"
-        ],
-        "score": 0.347936749458313
-       },
-       {
-        "id": "E8",
-        "kind": "chunk",
-        "chunk_id": "0d6325d4444e",
-        "doc_id": "a69a9f8a4684",
-        "doc_title": "Ada Lovelace",
-        "text": "Augusta Ada King, Countess of Lovelace (née Byron; 10 December 1815 – 27 November 1852), also known as Ada Lovelace, was an English mathematician and writer chiefly known for work on Charles Babbage's proposed mechanical general-purpose computer, the analytical engine. She was the first to recognise the machine had applications beyond pure calculation. Lovelace is often considered the first computer programmer. Lovelace was the only legitimate child of poet Lord Byron and reformer Anne Isabella Milbanke. Lord Byron separated from his wife a month after Ada was born, and died when she was eight. Although often ill in childhood, Lovelace pursued her studies assiduously. She married William King in 1835. King was a baron, and was created Viscount Ockham and 1st Earl of Lovelace in 1838. The name Lovelace was chosen because Ada was descended from the extinct Baron Lovelaces. The title given to her husband thus made Ada the Countess of Lovelace. Lovelace's educational and social exploits brought her into contact with scientists such as Andrew Crosse, Charles Babbage, David Brewster, Charles Wheatstone and Michael Faraday, and the author Charles Dickens, contacts which she used to further her education. Lovelace described her approach as \"poetical science\" and herself as an \"Analyst (& Metaphysician)\".",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.6712851524353027
-       },
-       {
-        "id": "E9",
-        "kind": "chunk",
-        "chunk_id": "36322952afaa",
-        "doc_id": "7be41af25ca2",
-        "doc_title": "Howard H. Aiken",
-        "text": "This became a starting ground to future computer scientists, many of whom did doctoral dissertations under Aiken. Howard Aiken married three times: to Louise Mancill in June 1937, then later to Agnes Montgomery, and lastly to Mary McFarland. He had two children; one with his first wife, and one with his second. One of his Daughters names is Elizabeth Aiken. Whom which he had with Agnes. Currently Elizabeth has married and adopted the married name of Chandler from her husband Willard Chandler. They had a daughter Rebecca Chandler who married and adopted the last name Schulte from her husband Dean Schulte and they had a child Schuyler Schulte. Howard Aiken was also a Commander in the United States Navy Reserve. After he retired at age 60 to Fort Lauderdale, Florida, Aiken continued his contributions to technology. He founded Howard Aiken Industries Incorporated, which was a consulting firm that helped failing businesses recover. During his years in Florida, he joined the University of Miami as a Distinguished Professor of Information. In addition, Aiken became a consultant for companies such as Lockheed Martin and Monsanto. On the morning of March 14, 1973, Aiken died in his sleep during a consulting trip to St. Louis, Missouri. His widow, Mary, died in 2013.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.6305152177810669
-       },
-       {
-        "id": "E10",
-        "kind": "chunk",
-        "chunk_id": "f513997a61c6",
-        "doc_id": "7be41af25ca2",
-        "doc_title": "Howard H. Aiken",
-        "text": "Howard Hathaway Aiken (March 8, 1900 – March 14, 1973) was an American physicist and a pioneer in computing. He was the original conceptual designer behind IBM's Harvard Mark I, the United States' first programmable computer. Aiken was born on 8 March 1900, in Hoboken, New Jersey, to Daniel Aiken, who came from a wealthy and established Indiana family, and Margaret Emily Mierisch, whose parents were German immigrants. He grew up in Indianapolis where he graduated from Arsenal Technical High School in 1919. Aiken studied at the University of Wisconsin–Madison where he received his B.S. in electrical engineering in 1923. He later obtained his M.A. and Ph.D. degrees in physics from Harvard University in 1937 and 1939, respectively. While working on space-charge conduction in vacuum tubes during that time, he encountered differential equations that he could only solve numerically. Inspired by Charles Babbage's difference engine, he envisioned an electro-mechanical computing device that could do much of the tedious work for him. This computer was originally called the ASCC (Automatic Sequence Controlled Calculator) and later renamed Harvard Mark I. With engineering, construction, and funding from IBM, the machine was completed and installed at Harvard in February 1944. Richard Milton Bloch, Robert Campbell and Grace Hopper joined the project later as programmers.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.616204023361206
-       }
-      ],
-      "paths": [
-       {
-        "hops": [
-         {
-          "relation_id": "cd68ed8aee4b",
-          "from_id": "f68fd193f70a",
-          "to_id": "296dd36f76fe"
-         },
-         {
-          "relation_id": "311765f6859e",
-          "from_id": "296dd36f76fe",
-          "to_id": "9aa97b4acd0c"
-         }
-        ],
-        "score": 0.5975
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "cd68ed8aee4b",
-          "from_id": "f68fd193f70a",
-          "to_id": "296dd36f76fe"
-         },
-         {
-          "relation_id": "311765f6859e",
-          "from_id": "296dd36f76fe",
-          "to_id": "9aa97b4acd0c"
-         },
-         {
-          "relation_id": "6193ead96f58",
-          "from_id": "9aa97b4acd0c",
-          "to_id": "147b61bc5c9f"
-         }
-        ],
-        "score": 0.527
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "cd68ed8aee4b",
-          "from_id": "f68fd193f70a",
-          "to_id": "296dd36f76fe"
-         },
-         {
-          "relation_id": "8ea178f91e1b",
-          "from_id": "296dd36f76fe",
-          "to_id": "99c4b9ec6fda"
-         }
-        ],
-        "score": 0.5062
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "cd68ed8aee4b",
-          "from_id": "f68fd193f70a",
-          "to_id": "296dd36f76fe"
-         },
-         {
-          "relation_id": "25a6f25aa8ea",
-          "from_id": "296dd36f76fe",
-          "to_id": "5ace0f91a2f3"
-         }
-        ],
-        "score": 0.4917
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "6193ead96f58",
-          "from_id": "9aa97b4acd0c",
-          "to_id": "147b61bc5c9f"
-         },
-         {
-          "relation_id": "a37bc77b0708",
-          "from_id": "147b61bc5c9f",
-          "to_id": "4643da7c58ae"
-         }
-        ],
-        "score": 0.3958
-       },
-       {
-        "hops": [
-         {
-          "relation_id": "6193ead96f58",
-          "from_id": "9aa97b4acd0c",
-          "to_id": "147b61bc5c9f"
-         },
-         {
-          "relation_id": "a37bc77b0708",
-          "from_id": "147b61bc5c9f",
-          "to_id": "4643da7c58ae"
-         },
-         {
-          "relation_id": "b5de9cf7ab6d",
-          "from_id": "4643da7c58ae",
-          "to_id": "db51465cd291"
-         }
-        ],
-        "score": 0.3398
-       }
-      ],
-      "linked_entities": [
-       "f68fd193f70a",
-       "9aa97b4acd0c"
-      ],
-      "latency_ms": 0
-     },
-     "answer": {
-      "answerable": true,
-      "claims": [
-       {
-        "text": "Ada Lovelace had a long working relationship with Charles Babbage.",
-        "citations": [
-         "E1"
-        ]
-       },
-       {
-        "text": "Babbage's difference engine later inspired Howard Aiken.",
-        "citations": [
-         "E2"
-        ]
-       }
-      ]
-     }
-    },
-    "vector": {
-     "retrieval": {
-      "mode": "vector",
-      "question": "How is Ada Lovelace connected to Howard Aiken?",
-      "evidence": [
-       {
-        "id": "E1",
-        "kind": "chunk",
-        "chunk_id": "0d6325d4444e",
-        "doc_id": "a69a9f8a4684",
-        "doc_title": "Ada Lovelace",
-        "text": "Augusta Ada King, Countess of Lovelace (née Byron; 10 December 1815 – 27 November 1852), also known as Ada Lovelace, was an English mathematician and writer chiefly known for work on Charles Babbage's proposed mechanical general-purpose computer, the analytical engine. She was the first to recognise the machine had applications beyond pure calculation. Lovelace is often considered the first computer programmer. Lovelace was the only legitimate child of poet Lord Byron and reformer Anne Isabella Milbanke. Lord Byron separated from his wife a month after Ada was born, and died when she was eight. Although often ill in childhood, Lovelace pursued her studies assiduously. She married William King in 1835. King was a baron, and was created Viscount Ockham and 1st Earl of Lovelace in 1838. The name Lovelace was chosen because Ada was descended from the extinct Baron Lovelaces. The title given to her husband thus made Ada the Countess of Lovelace. Lovelace's educational and social exploits brought her into contact with scientists such as Andrew Crosse, Charles Babbage, David Brewster, Charles Wheatstone and Michael Faraday, and the author Charles Dickens, contacts which she used to further her education. Lovelace described her approach as \"poetical science\" and herself as an \"Analyst (& Metaphysician)\".",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.6712851524353027
-       },
-       {
-        "id": "E2",
-        "kind": "chunk",
-        "chunk_id": "36322952afaa",
-        "doc_id": "7be41af25ca2",
-        "doc_title": "Howard H. Aiken",
-        "text": "This became a starting ground to future computer scientists, many of whom did doctoral dissertations under Aiken. Howard Aiken married three times: to Louise Mancill in June 1937, then later to Agnes Montgomery, and lastly to Mary McFarland. He had two children; one with his first wife, and one with his second. One of his Daughters names is Elizabeth Aiken. Whom which he had with Agnes. Currently Elizabeth has married and adopted the married name of Chandler from her husband Willard Chandler. They had a daughter Rebecca Chandler who married and adopted the last name Schulte from her husband Dean Schulte and they had a child Schuyler Schulte. Howard Aiken was also a Commander in the United States Navy Reserve. After he retired at age 60 to Fort Lauderdale, Florida, Aiken continued his contributions to technology. He founded Howard Aiken Industries Incorporated, which was a consulting firm that helped failing businesses recover. During his years in Florida, he joined the University of Miami as a Distinguished Professor of Information. In addition, Aiken became a consultant for companies such as Lockheed Martin and Monsanto. On the morning of March 14, 1973, Aiken died in his sleep during a consulting trip to St. Louis, Missouri. His widow, Mary, died in 2013.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.6305152177810669
-       },
-       {
-        "id": "E3",
-        "kind": "chunk",
-        "chunk_id": "f513997a61c6",
-        "doc_id": "7be41af25ca2",
-        "doc_title": "Howard H. Aiken",
-        "text": "Howard Hathaway Aiken (March 8, 1900 – March 14, 1973) was an American physicist and a pioneer in computing. He was the original conceptual designer behind IBM's Harvard Mark I, the United States' first programmable computer. Aiken was born on 8 March 1900, in Hoboken, New Jersey, to Daniel Aiken, who came from a wealthy and established Indiana family, and Margaret Emily Mierisch, whose parents were German immigrants. He grew up in Indianapolis where he graduated from Arsenal Technical High School in 1919. Aiken studied at the University of Wisconsin–Madison where he received his B.S. in electrical engineering in 1923. He later obtained his M.A. and Ph.D. degrees in physics from Harvard University in 1937 and 1939, respectively. While working on space-charge conduction in vacuum tubes during that time, he encountered differential equations that he could only solve numerically. Inspired by Charles Babbage's difference engine, he envisioned an electro-mechanical computing device that could do much of the tedious work for him. This computer was originally called the ASCC (Automatic Sequence Controlled Calculator) and later renamed Harvard Mark I. With engineering, construction, and funding from IBM, the machine was completed and installed at Harvard in February 1944. Richard Milton Bloch, Robert Campbell and Grace Hopper joined the project later as programmers.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.616204023361206
-       },
-       {
-        "id": "E4",
-        "kind": "chunk",
-        "chunk_id": "a0cd0b604ef4",
-        "doc_id": "a69a9f8a4684",
-        "doc_title": "Ada Lovelace",
-        "text": "Lovelace was the first to point out the possibility of encoding information besides mere arithmetical figures, such as music, and manipulating it with such a machine. Her mindset of \"poetical science\" led her to ask questions about the analytical engine, examining how individuals and society relate to technology as a collaborative tool. Ada is widely commemorated, including in the names of a programming language, roads, buildings and institutes, as well as programmes, lectures and courses. There are plaques, statues, paintings, literary and non-fiction works about her. Lord Byron expected his child to be a \"glorious boy\" and was disappointed when Lady Byron gave birth to a girl. The child was named after Byron's half-sister, Augusta Leigh, and was called \"Ada\" by Byron himself. On 16 January 1816, at Lord Byron's command, Lady Byron left for her parents' home at Kirkby Mallory, taking their five-week-old daughter with her. Although English law at the time granted full custody of children to the father in cases of separation, Lord Byron made no attempt to claim his parental rights, but did request that his sister keep him informed of Ada's welfare. On 21 April, Lord Byron signed the deed of separation, although very reluctantly, and left England for good a few days later.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.598706066608429
-       },
-       {
-        "id": "E5",
-        "kind": "chunk",
-        "chunk_id": "b617948c3a2f",
-        "doc_id": "a69a9f8a4684",
-        "doc_title": "Ada Lovelace",
-        "text": "Ada Byron had an affair with a tutor in early 1833. She tried to elope with him after she was caught, but the tutor's relatives recognised her and contacted her mother. Lady Byron and her friends covered the incident up to prevent a public scandal. Lovelace never met her younger half-sister, Allegra, the daughter of Lord Byron and Claire Clairmont. Allegra died in 1822 at the age of five. Lovelace did have some contact with Elizabeth Medora Leigh, the daughter of Byron's half-sister Augusta Leigh, who purposely avoided Lovelace as much as possible when introduced at court. Lovelace became close friends with her tutor Mary Somerville, who introduced her to Charles Babbage in 1833. She had a strong respect and affection for Somerville, and they corresponded for many years. Other acquaintances included the scientists Andrew Crosse, Sir David Brewster, Charles Wheatstone, Michael Faraday and the author Charles Dickens. She was presented at Court at the age of seventeen \"and became a popular belle of the season\" in part because of her \"brilliant mind\". By 1834 Ada was a regular at Court and started attending various events.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.5935806035995483
-       },
-       {
-        "id": "E6",
-        "kind": "chunk",
-        "chunk_id": "010f72dc65d1",
-        "doc_id": "a69a9f8a4684",
-        "doc_title": "Ada Lovelace",
-        "text": "Aside from an acrimonious separation, Lady Byron continued throughout her life to make allegations about her husband's immoral behaviour. This set of events made Lovelace infamous in Victorian society. Ada did not have a relationship with her father. He died in April 1824 when she was eight years old. Her mother was the only significant parental figure in her life. Lovelace was not shown the family portrait of her father until her 20th birthday. Lovelace did not have a close relationship with her mother. She was often left in the care of her maternal grandmother Judith, Hon. Lady Milbanke, who doted on her. However, because of societal attitudes of the time—which favoured the husband in any separation, with the welfare of any child acting as mitigation—Lady Byron had to present herself as a loving mother to the rest of society. This included writing anxious letters to Lady Milbanke about her daughter's welfare, with a cover note saying to retain the letters in case she had to use them to show maternal concern. In one letter to Lady Milbanke, she referred to her daughter as \"it\": \"I talk to it for your satisfaction, not my own, and shall be very glad when you have it under your own.\" Lady Byron had her teenage daughter watched by close friends for any sign of moral deviation.",
-        "relation_id": null,
-        "triple": null,
-        "score": 0.5830681324005127
-       }
-      ],
-      "paths": [],
-      "linked_entities": [],
-      "latency_ms": 0
-     },
-     "answer": null
-    }
-   }
-  },
-  {
-   "id": "q3",
    "question": "How is John McCarthy connected to Alonzo Church?",
    "results": {
     "graph": {
@@ -1849,6 +675,1180 @@
    }
   },
   {
+   "id": "q2",
+   "question": "How is Grace Hopper connected to Charles Babbage?",
+   "results": {
+    "graph": {
+     "retrieval": {
+      "mode": "graph",
+      "question": "How is Grace Hopper connected to Charles Babbage?",
+      "evidence": [
+       {
+        "id": "E1",
+        "kind": "relation",
+        "chunk_id": "911348538f5c",
+        "doc_id": "d97e6939133a",
+        "doc_title": "Grace Hopper",
+        "text": "She was also one of the first programmers on the Harvard Mark I computer.",
+        "relation_id": "a37bc77b0708",
+        "triple": [
+         "Grace Hopper",
+         "PROGRAMMED",
+         "Harvard Mark I"
+        ],
+        "score": 0.6040447950363159
+       },
+       {
+        "id": "E2",
+        "kind": "relation",
+        "chunk_id": "f6c5d61ff83a",
+        "doc_id": "0a0679d80872",
+        "doc_title": "Harvard Mark I",
+        "text": "The origins of the Harvard Mark I can be traced back to 1935, when Howard Aiken conceived of building a powerful, large-scale calculating machine",
+        "relation_id": "6193ead96f58",
+        "triple": [
+         "Howard Aiken",
+         "PROPOSED",
+         "Harvard Mark I"
+        ],
+        "score": 0.35497546195983887
+       },
+       {
+        "id": "E3",
+        "kind": "relation",
+        "chunk_id": "f513997a61c6",
+        "doc_id": "7be41af25ca2",
+        "doc_title": "Howard H. Aiken",
+        "text": "Inspired by Charles Babbage's difference engine, he envisioned an electro-mechanical computing device",
+        "relation_id": "311765f6859e",
+        "triple": [
+         "Charles Babbage",
+         "INFLUENCED",
+         "Howard Aiken"
+        ],
+        "score": 0.6205334663391113
+       },
+       {
+        "id": "E4",
+        "kind": "relation",
+        "chunk_id": "911348538f5c",
+        "doc_id": "d97e6939133a",
+        "doc_title": "Grace Hopper",
+        "text": "In 1949, she joined the Eckert–Mauchly Computer Corporation",
+        "relation_id": "b5de9cf7ab6d",
+        "triple": [
+         "Grace Hopper",
+         "WORKED_AT",
+         "Eckert–Mauchly Computer Corporation"
+        ],
+        "score": 0.6950694918632507
+       },
+       {
+        "id": "E5",
+        "kind": "relation",
+        "chunk_id": "185f15c3a4f1",
+        "doc_id": "a69a9f8a4684",
+        "doc_title": "Ada Lovelace",
+        "text": "At age 18, Lovelace's mathematical talents led her to a long working relationship and friendship with fellow British mathematician Charles Babbage.",
+        "relation_id": "cd68ed8aee4b",
+        "triple": [
+         "Ada Lovelace",
+         "COLLABORATED_WITH",
+         "Charles Babbage"
+        ],
+        "score": 0.5912985801696777
+       },
+       {
+        "id": "E6",
+        "kind": "relation",
+        "chunk_id": "520752133c7f",
+        "doc_id": "873e4b9ad591",
+        "doc_title": "Charles Babbage",
+        "text": "He is credited with inventing the first mechanical computer, the difference engine",
+        "relation_id": "25a6f25aa8ea",
+        "triple": [
+         "Charles Babbage",
+         "INVENTED",
+         "Difference Engine"
+        ],
+        "score": 0.5828648805618286
+       },
+       {
+        "id": "E7",
+        "kind": "relation",
+        "chunk_id": "9c23cb84406a",
+        "doc_id": "2065cde7ba08",
+        "doc_title": "Analytical engine",
+        "text": "The analytical engine was a proposed mechanical general-purpose digital computer designed by the English mathematician and computer pioneer Charles Babbage.",
+        "relation_id": "8ea178f91e1b",
+        "triple": [
+         "Charles Babbage",
+         "PROPOSED",
+         "Analytical Engine"
+        ],
+        "score": 0.5532099008560181
+       },
+       {
+        "id": "E8",
+        "kind": "relation",
+        "chunk_id": "00e9ad33c69b",
+        "doc_id": "6b85292a6d76",
+        "doc_title": "John Mauchly",
+        "text": "Together, Mauchly and Eckert started the first computer company, the Eckert–Mauchly Computer Corporation (EMCC)",
+        "relation_id": "7d717ddb1ec2",
+        "triple": [
+         "John Mauchly",
+         "FOUNDED",
+         "Eckert–Mauchly Computer Corporation"
+        ],
+        "score": 0.4026544392108917
+       }
+      ],
+      "paths": [
+       {
+        "hops": [
+         {
+          "relation_id": "a37bc77b0708",
+          "from_id": "4643da7c58ae",
+          "to_id": "147b61bc5c9f"
+         },
+         {
+          "relation_id": "6193ead96f58",
+          "from_id": "147b61bc5c9f",
+          "to_id": "9aa97b4acd0c"
+         },
+         {
+          "relation_id": "311765f6859e",
+          "from_id": "9aa97b4acd0c",
+          "to_id": "296dd36f76fe"
+         }
+        ],
+        "score": 0.4665
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "b5de9cf7ab6d",
+          "from_id": "4643da7c58ae",
+          "to_id": "db51465cd291"
+         }
+        ],
+        "score": 0.6951
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "cd68ed8aee4b",
+          "from_id": "296dd36f76fe",
+          "to_id": "f68fd193f70a"
+         }
+        ],
+        "score": 0.5913
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "25a6f25aa8ea",
+          "from_id": "296dd36f76fe",
+          "to_id": "5ace0f91a2f3"
+         }
+        ],
+        "score": 0.5829
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "8ea178f91e1b",
+          "from_id": "296dd36f76fe",
+          "to_id": "99c4b9ec6fda"
+         }
+        ],
+        "score": 0.5532
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "b5de9cf7ab6d",
+          "from_id": "4643da7c58ae",
+          "to_id": "db51465cd291"
+         },
+         {
+          "relation_id": "7d717ddb1ec2",
+          "from_id": "db51465cd291",
+          "to_id": "aee88be9bea1"
+         }
+        ],
+        "score": 0.5189
+       }
+      ],
+      "linked_entities": [
+       "4643da7c58ae",
+       "296dd36f76fe"
+      ],
+      "latency_ms": 0
+     },
+     "answer": {
+      "answerable": true,
+      "claims": [
+       {
+        "text": "Grace Hopper was one of the first programmers on the Harvard Mark I.",
+        "citations": [
+         "E1"
+        ]
+       },
+       {
+        "text": "The Mark I began with Howard Aiken's idea for a large calculating machine.",
+        "citations": [
+         "E2"
+        ]
+       },
+       {
+        "text": "Aiken was inspired by Charles Babbage's difference engine.",
+        "citations": [
+         "E3"
+        ]
+       }
+      ]
+     }
+    },
+    "hybrid": {
+     "retrieval": {
+      "mode": "hybrid",
+      "question": "How is Grace Hopper connected to Charles Babbage?",
+      "evidence": [
+       {
+        "id": "E1",
+        "kind": "relation",
+        "chunk_id": "911348538f5c",
+        "doc_id": "d97e6939133a",
+        "doc_title": "Grace Hopper",
+        "text": "She was also one of the first programmers on the Harvard Mark I computer.",
+        "relation_id": "a37bc77b0708",
+        "triple": [
+         "Grace Hopper",
+         "PROGRAMMED",
+         "Harvard Mark I"
+        ],
+        "score": 0.6040447950363159
+       },
+       {
+        "id": "E2",
+        "kind": "relation",
+        "chunk_id": "f6c5d61ff83a",
+        "doc_id": "0a0679d80872",
+        "doc_title": "Harvard Mark I",
+        "text": "The origins of the Harvard Mark I can be traced back to 1935, when Howard Aiken conceived of building a powerful, large-scale calculating machine",
+        "relation_id": "6193ead96f58",
+        "triple": [
+         "Howard Aiken",
+         "PROPOSED",
+         "Harvard Mark I"
+        ],
+        "score": 0.35497546195983887
+       },
+       {
+        "id": "E3",
+        "kind": "relation",
+        "chunk_id": "f513997a61c6",
+        "doc_id": "7be41af25ca2",
+        "doc_title": "Howard H. Aiken",
+        "text": "Inspired by Charles Babbage's difference engine, he envisioned an electro-mechanical computing device",
+        "relation_id": "311765f6859e",
+        "triple": [
+         "Charles Babbage",
+         "INFLUENCED",
+         "Howard Aiken"
+        ],
+        "score": 0.6205334663391113
+       },
+       {
+        "id": "E4",
+        "kind": "relation",
+        "chunk_id": "911348538f5c",
+        "doc_id": "d97e6939133a",
+        "doc_title": "Grace Hopper",
+        "text": "In 1949, she joined the Eckert–Mauchly Computer Corporation",
+        "relation_id": "b5de9cf7ab6d",
+        "triple": [
+         "Grace Hopper",
+         "WORKED_AT",
+         "Eckert–Mauchly Computer Corporation"
+        ],
+        "score": 0.6950694918632507
+       },
+       {
+        "id": "E5",
+        "kind": "relation",
+        "chunk_id": "185f15c3a4f1",
+        "doc_id": "a69a9f8a4684",
+        "doc_title": "Ada Lovelace",
+        "text": "At age 18, Lovelace's mathematical talents led her to a long working relationship and friendship with fellow British mathematician Charles Babbage.",
+        "relation_id": "cd68ed8aee4b",
+        "triple": [
+         "Ada Lovelace",
+         "COLLABORATED_WITH",
+         "Charles Babbage"
+        ],
+        "score": 0.5912985801696777
+       },
+       {
+        "id": "E6",
+        "kind": "relation",
+        "chunk_id": "520752133c7f",
+        "doc_id": "873e4b9ad591",
+        "doc_title": "Charles Babbage",
+        "text": "He is credited with inventing the first mechanical computer, the difference engine",
+        "relation_id": "25a6f25aa8ea",
+        "triple": [
+         "Charles Babbage",
+         "INVENTED",
+         "Difference Engine"
+        ],
+        "score": 0.5828648805618286
+       },
+       {
+        "id": "E7",
+        "kind": "relation",
+        "chunk_id": "9c23cb84406a",
+        "doc_id": "2065cde7ba08",
+        "doc_title": "Analytical engine",
+        "text": "The analytical engine was a proposed mechanical general-purpose digital computer designed by the English mathematician and computer pioneer Charles Babbage.",
+        "relation_id": "8ea178f91e1b",
+        "triple": [
+         "Charles Babbage",
+         "PROPOSED",
+         "Analytical Engine"
+        ],
+        "score": 0.5532099008560181
+       },
+       {
+        "id": "E8",
+        "kind": "relation",
+        "chunk_id": "00e9ad33c69b",
+        "doc_id": "6b85292a6d76",
+        "doc_title": "John Mauchly",
+        "text": "Together, Mauchly and Eckert started the first computer company, the Eckert–Mauchly Computer Corporation (EMCC)",
+        "relation_id": "7d717ddb1ec2",
+        "triple": [
+         "John Mauchly",
+         "FOUNDED",
+         "Eckert–Mauchly Computer Corporation"
+        ],
+        "score": 0.4026544392108917
+       },
+       {
+        "id": "E9",
+        "kind": "chunk",
+        "chunk_id": "911348538f5c",
+        "doc_id": "d97e6939133a",
+        "doc_title": "Grace Hopper",
+        "text": "Grace Brewster Hopper (née Murray; December 9, 1906 – January 1, 1992) was an American computer scientist, mathematician, and United States Navy rear admiral. She was a pioneer of computer programming. Hopper was the first to devise the theory of machine-independent programming languages, and used this theory to develop the FLOW-MATIC programming language, which was a major influence on COBOL, an early high-level programming language still in use today. She was also one of the first programmers on the Harvard Mark I computer. She is credited with writing the first computer manual, \"A Manual of Operation for the Automatic Sequence Controlled Calculator\", and is often credited with creating the first compiler. Before joining the Navy, Hopper earned a Ph.D. in mathematics from Yale University and was a professor of mathematics at Vassar College. She left her position at Vassar to join the United States Navy Reserve during World War II. Hopper began her computing career in 1944 as a member of the Harvard Mark I team, led by Howard H. Aiken. In 1949, she joined the Eckert–Mauchly Computer Corporation and was part of the team that developed the UNIVAC I computer. At Eckert–Mauchly she managed the development of one of the first COBOL compilers.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.6553843021392822
+       },
+       {
+        "id": "E10",
+        "kind": "chunk",
+        "chunk_id": "520752133c7f",
+        "doc_id": "873e4b9ad591",
+        "doc_title": "Charles Babbage",
+        "text": "Charles Babbage (; 26 December 1791 – 18 October 1871) was an English polymath. A mathematician, philosopher, inventor and mechanical engineer, Babbage originated the concept of a digital programmable computer. Babbage is considered by some to merit the title of \"father of the computer\". He is credited with inventing the first mechanical computer, the difference engine, that eventually led to more complex electronic designs, though all the essential ideas of modern computers are to be found in his analytical engine, programmed using a principle openly borrowed from the Jacquard loom. As part of his computer work, he also designed the first computer printers. He had a broad range of interests in addition to his work on computers, covered in his 1832 book Economy of Manufactures and Machinery. He was an important figure in the social scene in London, and is credited with importing the \"scientific soirée\" from France with his well-attended Saturday evening soirées. His varied work in other fields has led him to be described as \"pre-eminent\" among the many polymaths of his century. Babbage, who died before the complete successful engineering of many of his designs, including his Difference Engine and Analytical Engine, remained a prominent figure in the ideating of computing. Parts of his incomplete mechanisms are on display in the Science Museum in London.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.6043976545333862
+       },
+       {
+        "id": "E11",
+        "kind": "chunk",
+        "chunk_id": "337041251cde",
+        "doc_id": "873e4b9ad591",
+        "doc_title": "Charles Babbage",
+        "text": "Babbage then joined the 30-student Holmwood Academy, in Baker Street, Enfield, Middlesex, under the Reverend Stephen Freeman. The academy had a library that prompted Babbage's love of mathematics. He studied with two more private tutors after leaving the academy. The first was a clergyman near Cambridge; through him Babbage encountered Charles Simeon and his evangelical followers, but the tuition was not what he needed. He was brought home, to study at the Totnes school: this was at age 16 or 17. The second was an Oxford tutor, under whom Babbage reached a level in Classics sufficient to be accepted by the University of Cambridge. Babbage arrived at Trinity College, Cambridge, in October 1810. He was already self-taught in some parts of contemporary mathematics; he had read Robert Woodhouse, Joseph Louis Lagrange, and Maria Gaetana Agnesi. As a result, he was disappointed in the standard mathematical instruction available at the university. Babbage, John Herschel, George Peacock, and several other friends formed the Analytical Society in 1812; they were also close to Edward Ryan. As a student, Babbage was also a member of other societies such as The Ghost Club, concerned with investigating supernatural phenomena, and the Extractors Club, dedicated to liberating its members from the madhouse, should any be committed to one. In 1812, Babbage transferred to Peterhouse, Cambridge.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.5897222757339478
+       }
+      ],
+      "paths": [
+       {
+        "hops": [
+         {
+          "relation_id": "a37bc77b0708",
+          "from_id": "4643da7c58ae",
+          "to_id": "147b61bc5c9f"
+         },
+         {
+          "relation_id": "6193ead96f58",
+          "from_id": "147b61bc5c9f",
+          "to_id": "9aa97b4acd0c"
+         },
+         {
+          "relation_id": "311765f6859e",
+          "from_id": "9aa97b4acd0c",
+          "to_id": "296dd36f76fe"
+         }
+        ],
+        "score": 0.4665
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "b5de9cf7ab6d",
+          "from_id": "4643da7c58ae",
+          "to_id": "db51465cd291"
+         }
+        ],
+        "score": 0.6951
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "cd68ed8aee4b",
+          "from_id": "296dd36f76fe",
+          "to_id": "f68fd193f70a"
+         }
+        ],
+        "score": 0.5913
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "25a6f25aa8ea",
+          "from_id": "296dd36f76fe",
+          "to_id": "5ace0f91a2f3"
+         }
+        ],
+        "score": 0.5829
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "8ea178f91e1b",
+          "from_id": "296dd36f76fe",
+          "to_id": "99c4b9ec6fda"
+         }
+        ],
+        "score": 0.5532
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "b5de9cf7ab6d",
+          "from_id": "4643da7c58ae",
+          "to_id": "db51465cd291"
+         },
+         {
+          "relation_id": "7d717ddb1ec2",
+          "from_id": "db51465cd291",
+          "to_id": "aee88be9bea1"
+         }
+        ],
+        "score": 0.5189
+       }
+      ],
+      "linked_entities": [
+       "4643da7c58ae",
+       "296dd36f76fe"
+      ],
+      "latency_ms": 0
+     },
+     "answer": {
+      "answerable": true,
+      "claims": [
+       {
+        "text": "Grace Hopper was one of the first programmers on the Harvard Mark I.",
+        "citations": [
+         "E1"
+        ]
+       },
+       {
+        "text": "The Mark I began with Howard Aiken's idea for a large calculating machine.",
+        "citations": [
+         "E2"
+        ]
+       },
+       {
+        "text": "Aiken was inspired by Charles Babbage's difference engine.",
+        "citations": [
+         "E3"
+        ]
+       }
+      ]
+     }
+    },
+    "vector": {
+     "retrieval": {
+      "mode": "vector",
+      "question": "How is Grace Hopper connected to Charles Babbage?",
+      "evidence": [
+       {
+        "id": "E1",
+        "kind": "chunk",
+        "chunk_id": "911348538f5c",
+        "doc_id": "d97e6939133a",
+        "doc_title": "Grace Hopper",
+        "text": "Grace Brewster Hopper (née Murray; December 9, 1906 – January 1, 1992) was an American computer scientist, mathematician, and United States Navy rear admiral. She was a pioneer of computer programming. Hopper was the first to devise the theory of machine-independent programming languages, and used this theory to develop the FLOW-MATIC programming language, which was a major influence on COBOL, an early high-level programming language still in use today. She was also one of the first programmers on the Harvard Mark I computer. She is credited with writing the first computer manual, \"A Manual of Operation for the Automatic Sequence Controlled Calculator\", and is often credited with creating the first compiler. Before joining the Navy, Hopper earned a Ph.D. in mathematics from Yale University and was a professor of mathematics at Vassar College. She left her position at Vassar to join the United States Navy Reserve during World War II. Hopper began her computing career in 1944 as a member of the Harvard Mark I team, led by Howard H. Aiken. In 1949, she joined the Eckert–Mauchly Computer Corporation and was part of the team that developed the UNIVAC I computer. At Eckert–Mauchly she managed the development of one of the first COBOL compilers.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.6553843021392822
+       },
+       {
+        "id": "E2",
+        "kind": "chunk",
+        "chunk_id": "520752133c7f",
+        "doc_id": "873e4b9ad591",
+        "doc_title": "Charles Babbage",
+        "text": "Charles Babbage (; 26 December 1791 – 18 October 1871) was an English polymath. A mathematician, philosopher, inventor and mechanical engineer, Babbage originated the concept of a digital programmable computer. Babbage is considered by some to merit the title of \"father of the computer\". He is credited with inventing the first mechanical computer, the difference engine, that eventually led to more complex electronic designs, though all the essential ideas of modern computers are to be found in his analytical engine, programmed using a principle openly borrowed from the Jacquard loom. As part of his computer work, he also designed the first computer printers. He had a broad range of interests in addition to his work on computers, covered in his 1832 book Economy of Manufactures and Machinery. He was an important figure in the social scene in London, and is credited with importing the \"scientific soirée\" from France with his well-attended Saturday evening soirées. His varied work in other fields has led him to be described as \"pre-eminent\" among the many polymaths of his century. Babbage, who died before the complete successful engineering of many of his designs, including his Difference Engine and Analytical Engine, remained a prominent figure in the ideating of computing. Parts of his incomplete mechanisms are on display in the Science Museum in London.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.6043976545333862
+       },
+       {
+        "id": "E3",
+        "kind": "chunk",
+        "chunk_id": "337041251cde",
+        "doc_id": "873e4b9ad591",
+        "doc_title": "Charles Babbage",
+        "text": "Babbage then joined the 30-student Holmwood Academy, in Baker Street, Enfield, Middlesex, under the Reverend Stephen Freeman. The academy had a library that prompted Babbage's love of mathematics. He studied with two more private tutors after leaving the academy. The first was a clergyman near Cambridge; through him Babbage encountered Charles Simeon and his evangelical followers, but the tuition was not what he needed. He was brought home, to study at the Totnes school: this was at age 16 or 17. The second was an Oxford tutor, under whom Babbage reached a level in Classics sufficient to be accepted by the University of Cambridge. Babbage arrived at Trinity College, Cambridge, in October 1810. He was already self-taught in some parts of contemporary mathematics; he had read Robert Woodhouse, Joseph Louis Lagrange, and Maria Gaetana Agnesi. As a result, he was disappointed in the standard mathematical instruction available at the university. Babbage, John Herschel, George Peacock, and several other friends formed the Analytical Society in 1812; they were also close to Edward Ryan. As a student, Babbage was also a member of other societies such as The Ghost Club, concerned with investigating supernatural phenomena, and the Extractors Club, dedicated to liberating its members from the madhouse, should any be committed to one. In 1812, Babbage transferred to Peterhouse, Cambridge.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.5897222757339478
+       },
+       {
+        "id": "E4",
+        "kind": "chunk",
+        "chunk_id": "887f89b43c25",
+        "doc_id": "d97e6939133a",
+        "doc_title": "Grace Hopper",
+        "text": "At a celebration held in Boston on the USS Constitution to commemorate her retirement, Hopper was awarded the Defense Distinguished Service Medal, the highest non-combat decoration awarded by the Department of Defense.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.5814030170440674
+       },
+       {
+        "id": "E5",
+        "kind": "chunk",
+        "chunk_id": "30ada84abd21",
+        "doc_id": "d97e6939133a",
+        "doc_title": "Grace Hopper",
+        "text": "In 2024, the Institute of Electrical and Electronics Engineers (IEEE) dedicated a plaque at the University of Pennsylvania in honor of invention the A-0 compiler, that functioned as a linker/loader, by Grace Hopper during her time as a lecturer in the School of Engineering. Grace Brewster Murray was born in New York City. She was the eldest of three children. Her parents, Walter Fletcher Murray and Mary Campbell Van Horne, were of Scottish and Dutch descent, and attended West End Collegiate Church. Her great-grandfather, Alexander Wilson Russell, an admiral in the US Navy, fought in the Battle of Mobile Bay during the Civil War. Grace was very curious as a child; this was a lifelong trait. At the age of seven, she decided to determine how an alarm clock worked and dismantled seven alarm clocks before her mother realized what she was doing (she was then limited to only one clock). Later in life, she was known for keeping a clock that ran backward; she explained, \"Humans are allergic to change. They love to say, 'We've always done it this way.' I try to fight that. That's why I have a clock on my wall that runs counterclockwise.\" For her preparatory school education, she attended the Hartridge School in Plainfield, New Jersey.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.5757128000259399
+       },
+       {
+        "id": "E6",
+        "kind": "chunk",
+        "chunk_id": "68c0fda558d3",
+        "doc_id": "873e4b9ad591",
+        "doc_title": "Charles Babbage",
+        "text": "In 1991, a functioning difference engine was constructed from the original plans. Built to tolerances achievable in the 19th century, the success of the finished engine indicated that Babbage's machine would have worked. Babbage's birthplace is disputed, but according to the Oxford Dictionary of National Biography he was most likely born at 44 Crosby Row, Walworth Road, London, England. A blue plaque on the junction of Larcom Street and Walworth Road commemorates the event. His date of birth was given in his obituary in The Times as 26 December 1792; but then a nephew wrote to say that Babbage was born one year earlier, in 1791. The parish register of St. Mary's, Newington, London, shows that Babbage was baptised on 6 January 1792, supporting a birth year of 1791. Babbage was one of four children of Benjamin Babbage and Betsy Plumleigh Teape. His father was a banking partner of William Praed in founding Praed's & Co. of Fleet Street, London, in 1801. In 1808, the Babbage family moved into the old Rowdens house in East Teignmouth. Around the age of eight, Babbage was sent to a country school in Alphington near Exeter to recover from a life-threatening fever. For a short time, he attended King Edward VI Grammar School in Totnes, South Devon, but his health forced him back to private tutors for a time.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.5724804401397705
+       }
+      ],
+      "paths": [],
+      "linked_entities": [],
+      "latency_ms": 0
+     },
+     "answer": null
+    }
+   }
+  },
+  {
+   "id": "q3",
+   "question": "How is Ada Lovelace connected to Howard Aiken?",
+   "results": {
+    "graph": {
+     "retrieval": {
+      "mode": "graph",
+      "question": "How is Ada Lovelace connected to Howard Aiken?",
+      "evidence": [
+       {
+        "id": "E1",
+        "kind": "relation",
+        "chunk_id": "185f15c3a4f1",
+        "doc_id": "a69a9f8a4684",
+        "doc_title": "Ada Lovelace",
+        "text": "At age 18, Lovelace's mathematical talents led her to a long working relationship and friendship with fellow British mathematician Charles Babbage.",
+        "relation_id": "cd68ed8aee4b",
+        "triple": [
+         "Ada Lovelace",
+         "COLLABORATED_WITH",
+         "Charles Babbage"
+        ],
+        "score": 0.6927095651626587
+       },
+       {
+        "id": "E2",
+        "kind": "relation",
+        "chunk_id": "f513997a61c6",
+        "doc_id": "7be41af25ca2",
+        "doc_title": "Howard H. Aiken",
+        "text": "Inspired by Charles Babbage's difference engine, he envisioned an electro-mechanical computing device",
+        "relation_id": "311765f6859e",
+        "triple": [
+         "Charles Babbage",
+         "INFLUENCED",
+         "Howard Aiken"
+        ],
+        "score": 0.5623888373374939
+       },
+       {
+        "id": "E3",
+        "kind": "relation",
+        "chunk_id": "f6c5d61ff83a",
+        "doc_id": "0a0679d80872",
+        "doc_title": "Harvard Mark I",
+        "text": "The origins of the Harvard Mark I can be traced back to 1935, when Howard Aiken conceived of building a powerful, large-scale calculating machine",
+        "relation_id": "6193ead96f58",
+        "triple": [
+         "Howard Aiken",
+         "PROPOSED",
+         "Harvard Mark I"
+        ],
+        "score": 0.5060141086578369
+       },
+       {
+        "id": "E4",
+        "kind": "relation",
+        "chunk_id": "9c23cb84406a",
+        "doc_id": "2065cde7ba08",
+        "doc_title": "Analytical engine",
+        "text": "The analytical engine was a proposed mechanical general-purpose digital computer designed by the English mathematician and computer pioneer Charles Babbage.",
+        "relation_id": "8ea178f91e1b",
+        "triple": [
+         "Charles Babbage",
+         "PROPOSED",
+         "Analytical Engine"
+        ],
+        "score": 0.3796539306640625
+       },
+       {
+        "id": "E5",
+        "kind": "relation",
+        "chunk_id": "520752133c7f",
+        "doc_id": "873e4b9ad591",
+        "doc_title": "Charles Babbage",
+        "text": "He is credited with inventing the first mechanical computer, the difference engine",
+        "relation_id": "25a6f25aa8ea",
+        "triple": [
+         "Charles Babbage",
+         "INVENTED",
+         "Difference Engine"
+        ],
+        "score": 0.35064074397087097
+       },
+       {
+        "id": "E6",
+        "kind": "relation",
+        "chunk_id": "911348538f5c",
+        "doc_id": "d97e6939133a",
+        "doc_title": "Grace Hopper",
+        "text": "She was also one of the first programmers on the Harvard Mark I computer.",
+        "relation_id": "a37bc77b0708",
+        "triple": [
+         "Grace Hopper",
+         "PROGRAMMED",
+         "Harvard Mark I"
+        ],
+        "score": 0.34552791714668274
+       },
+       {
+        "id": "E7",
+        "kind": "relation",
+        "chunk_id": "911348538f5c",
+        "doc_id": "d97e6939133a",
+        "doc_title": "Grace Hopper",
+        "text": "In 1949, she joined the Eckert–Mauchly Computer Corporation",
+        "relation_id": "b5de9cf7ab6d",
+        "triple": [
+         "Grace Hopper",
+         "WORKED_AT",
+         "Eckert–Mauchly Computer Corporation"
+        ],
+        "score": 0.347936749458313
+       }
+      ],
+      "paths": [
+       {
+        "hops": [
+         {
+          "relation_id": "cd68ed8aee4b",
+          "from_id": "f68fd193f70a",
+          "to_id": "296dd36f76fe"
+         },
+         {
+          "relation_id": "311765f6859e",
+          "from_id": "296dd36f76fe",
+          "to_id": "9aa97b4acd0c"
+         }
+        ],
+        "score": 0.5975
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "cd68ed8aee4b",
+          "from_id": "f68fd193f70a",
+          "to_id": "296dd36f76fe"
+         },
+         {
+          "relation_id": "311765f6859e",
+          "from_id": "296dd36f76fe",
+          "to_id": "9aa97b4acd0c"
+         },
+         {
+          "relation_id": "6193ead96f58",
+          "from_id": "9aa97b4acd0c",
+          "to_id": "147b61bc5c9f"
+         }
+        ],
+        "score": 0.527
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "cd68ed8aee4b",
+          "from_id": "f68fd193f70a",
+          "to_id": "296dd36f76fe"
+         },
+         {
+          "relation_id": "8ea178f91e1b",
+          "from_id": "296dd36f76fe",
+          "to_id": "99c4b9ec6fda"
+         }
+        ],
+        "score": 0.5062
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "cd68ed8aee4b",
+          "from_id": "f68fd193f70a",
+          "to_id": "296dd36f76fe"
+         },
+         {
+          "relation_id": "25a6f25aa8ea",
+          "from_id": "296dd36f76fe",
+          "to_id": "5ace0f91a2f3"
+         }
+        ],
+        "score": 0.4917
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "6193ead96f58",
+          "from_id": "9aa97b4acd0c",
+          "to_id": "147b61bc5c9f"
+         },
+         {
+          "relation_id": "a37bc77b0708",
+          "from_id": "147b61bc5c9f",
+          "to_id": "4643da7c58ae"
+         }
+        ],
+        "score": 0.3958
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "6193ead96f58",
+          "from_id": "9aa97b4acd0c",
+          "to_id": "147b61bc5c9f"
+         },
+         {
+          "relation_id": "a37bc77b0708",
+          "from_id": "147b61bc5c9f",
+          "to_id": "4643da7c58ae"
+         },
+         {
+          "relation_id": "b5de9cf7ab6d",
+          "from_id": "4643da7c58ae",
+          "to_id": "db51465cd291"
+         }
+        ],
+        "score": 0.3398
+       }
+      ],
+      "linked_entities": [
+       "f68fd193f70a",
+       "9aa97b4acd0c"
+      ],
+      "latency_ms": 0
+     },
+     "answer": {
+      "answerable": true,
+      "claims": [
+       {
+        "text": "Ada Lovelace had a long working relationship with Charles Babbage.",
+        "citations": [
+         "E1"
+        ]
+       },
+       {
+        "text": "Babbage's difference engine later inspired Howard Aiken.",
+        "citations": [
+         "E2"
+        ]
+       }
+      ]
+     }
+    },
+    "hybrid": {
+     "retrieval": {
+      "mode": "hybrid",
+      "question": "How is Ada Lovelace connected to Howard Aiken?",
+      "evidence": [
+       {
+        "id": "E1",
+        "kind": "relation",
+        "chunk_id": "185f15c3a4f1",
+        "doc_id": "a69a9f8a4684",
+        "doc_title": "Ada Lovelace",
+        "text": "At age 18, Lovelace's mathematical talents led her to a long working relationship and friendship with fellow British mathematician Charles Babbage.",
+        "relation_id": "cd68ed8aee4b",
+        "triple": [
+         "Ada Lovelace",
+         "COLLABORATED_WITH",
+         "Charles Babbage"
+        ],
+        "score": 0.6927095651626587
+       },
+       {
+        "id": "E2",
+        "kind": "relation",
+        "chunk_id": "f513997a61c6",
+        "doc_id": "7be41af25ca2",
+        "doc_title": "Howard H. Aiken",
+        "text": "Inspired by Charles Babbage's difference engine, he envisioned an electro-mechanical computing device",
+        "relation_id": "311765f6859e",
+        "triple": [
+         "Charles Babbage",
+         "INFLUENCED",
+         "Howard Aiken"
+        ],
+        "score": 0.5623888373374939
+       },
+       {
+        "id": "E3",
+        "kind": "relation",
+        "chunk_id": "f6c5d61ff83a",
+        "doc_id": "0a0679d80872",
+        "doc_title": "Harvard Mark I",
+        "text": "The origins of the Harvard Mark I can be traced back to 1935, when Howard Aiken conceived of building a powerful, large-scale calculating machine",
+        "relation_id": "6193ead96f58",
+        "triple": [
+         "Howard Aiken",
+         "PROPOSED",
+         "Harvard Mark I"
+        ],
+        "score": 0.5060141086578369
+       },
+       {
+        "id": "E4",
+        "kind": "relation",
+        "chunk_id": "9c23cb84406a",
+        "doc_id": "2065cde7ba08",
+        "doc_title": "Analytical engine",
+        "text": "The analytical engine was a proposed mechanical general-purpose digital computer designed by the English mathematician and computer pioneer Charles Babbage.",
+        "relation_id": "8ea178f91e1b",
+        "triple": [
+         "Charles Babbage",
+         "PROPOSED",
+         "Analytical Engine"
+        ],
+        "score": 0.3796539306640625
+       },
+       {
+        "id": "E5",
+        "kind": "relation",
+        "chunk_id": "520752133c7f",
+        "doc_id": "873e4b9ad591",
+        "doc_title": "Charles Babbage",
+        "text": "He is credited with inventing the first mechanical computer, the difference engine",
+        "relation_id": "25a6f25aa8ea",
+        "triple": [
+         "Charles Babbage",
+         "INVENTED",
+         "Difference Engine"
+        ],
+        "score": 0.35064074397087097
+       },
+       {
+        "id": "E6",
+        "kind": "relation",
+        "chunk_id": "911348538f5c",
+        "doc_id": "d97e6939133a",
+        "doc_title": "Grace Hopper",
+        "text": "She was also one of the first programmers on the Harvard Mark I computer.",
+        "relation_id": "a37bc77b0708",
+        "triple": [
+         "Grace Hopper",
+         "PROGRAMMED",
+         "Harvard Mark I"
+        ],
+        "score": 0.34552791714668274
+       },
+       {
+        "id": "E7",
+        "kind": "relation",
+        "chunk_id": "911348538f5c",
+        "doc_id": "d97e6939133a",
+        "doc_title": "Grace Hopper",
+        "text": "In 1949, she joined the Eckert–Mauchly Computer Corporation",
+        "relation_id": "b5de9cf7ab6d",
+        "triple": [
+         "Grace Hopper",
+         "WORKED_AT",
+         "Eckert–Mauchly Computer Corporation"
+        ],
+        "score": 0.347936749458313
+       },
+       {
+        "id": "E8",
+        "kind": "chunk",
+        "chunk_id": "0d6325d4444e",
+        "doc_id": "a69a9f8a4684",
+        "doc_title": "Ada Lovelace",
+        "text": "Augusta Ada King, Countess of Lovelace (née Byron; 10 December 1815 – 27 November 1852), also known as Ada Lovelace, was an English mathematician and writer chiefly known for work on Charles Babbage's proposed mechanical general-purpose computer, the analytical engine. She was the first to recognise the machine had applications beyond pure calculation. Lovelace is often considered the first computer programmer. Lovelace was the only legitimate child of poet Lord Byron and reformer Anne Isabella Milbanke. Lord Byron separated from his wife a month after Ada was born, and died when she was eight. Although often ill in childhood, Lovelace pursued her studies assiduously. She married William King in 1835. King was a baron, and was created Viscount Ockham and 1st Earl of Lovelace in 1838. The name Lovelace was chosen because Ada was descended from the extinct Baron Lovelaces. The title given to her husband thus made Ada the Countess of Lovelace. Lovelace's educational and social exploits brought her into contact with scientists such as Andrew Crosse, Charles Babbage, David Brewster, Charles Wheatstone and Michael Faraday, and the author Charles Dickens, contacts which she used to further her education. Lovelace described her approach as \"poetical science\" and herself as an \"Analyst (& Metaphysician)\".",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.6712851524353027
+       },
+       {
+        "id": "E9",
+        "kind": "chunk",
+        "chunk_id": "36322952afaa",
+        "doc_id": "7be41af25ca2",
+        "doc_title": "Howard H. Aiken",
+        "text": "This became a starting ground to future computer scientists, many of whom did doctoral dissertations under Aiken. Howard Aiken married three times: to Louise Mancill in June 1937, then later to Agnes Montgomery, and lastly to Mary McFarland. He had two children; one with his first wife, and one with his second. One of his Daughters names is Elizabeth Aiken. Whom which he had with Agnes. Currently Elizabeth has married and adopted the married name of Chandler from her husband Willard Chandler. They had a daughter Rebecca Chandler who married and adopted the last name Schulte from her husband Dean Schulte and they had a child Schuyler Schulte. Howard Aiken was also a Commander in the United States Navy Reserve. After he retired at age 60 to Fort Lauderdale, Florida, Aiken continued his contributions to technology. He founded Howard Aiken Industries Incorporated, which was a consulting firm that helped failing businesses recover. During his years in Florida, he joined the University of Miami as a Distinguished Professor of Information. In addition, Aiken became a consultant for companies such as Lockheed Martin and Monsanto. On the morning of March 14, 1973, Aiken died in his sleep during a consulting trip to St. Louis, Missouri. His widow, Mary, died in 2013.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.6305152177810669
+       },
+       {
+        "id": "E10",
+        "kind": "chunk",
+        "chunk_id": "f513997a61c6",
+        "doc_id": "7be41af25ca2",
+        "doc_title": "Howard H. Aiken",
+        "text": "Howard Hathaway Aiken (March 8, 1900 – March 14, 1973) was an American physicist and a pioneer in computing. He was the original conceptual designer behind IBM's Harvard Mark I, the United States' first programmable computer. Aiken was born on 8 March 1900, in Hoboken, New Jersey, to Daniel Aiken, who came from a wealthy and established Indiana family, and Margaret Emily Mierisch, whose parents were German immigrants. He grew up in Indianapolis where he graduated from Arsenal Technical High School in 1919. Aiken studied at the University of Wisconsin–Madison where he received his B.S. in electrical engineering in 1923. He later obtained his M.A. and Ph.D. degrees in physics from Harvard University in 1937 and 1939, respectively. While working on space-charge conduction in vacuum tubes during that time, he encountered differential equations that he could only solve numerically. Inspired by Charles Babbage's difference engine, he envisioned an electro-mechanical computing device that could do much of the tedious work for him. This computer was originally called the ASCC (Automatic Sequence Controlled Calculator) and later renamed Harvard Mark I. With engineering, construction, and funding from IBM, the machine was completed and installed at Harvard in February 1944. Richard Milton Bloch, Robert Campbell and Grace Hopper joined the project later as programmers.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.616204023361206
+       }
+      ],
+      "paths": [
+       {
+        "hops": [
+         {
+          "relation_id": "cd68ed8aee4b",
+          "from_id": "f68fd193f70a",
+          "to_id": "296dd36f76fe"
+         },
+         {
+          "relation_id": "311765f6859e",
+          "from_id": "296dd36f76fe",
+          "to_id": "9aa97b4acd0c"
+         }
+        ],
+        "score": 0.5975
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "cd68ed8aee4b",
+          "from_id": "f68fd193f70a",
+          "to_id": "296dd36f76fe"
+         },
+         {
+          "relation_id": "311765f6859e",
+          "from_id": "296dd36f76fe",
+          "to_id": "9aa97b4acd0c"
+         },
+         {
+          "relation_id": "6193ead96f58",
+          "from_id": "9aa97b4acd0c",
+          "to_id": "147b61bc5c9f"
+         }
+        ],
+        "score": 0.527
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "cd68ed8aee4b",
+          "from_id": "f68fd193f70a",
+          "to_id": "296dd36f76fe"
+         },
+         {
+          "relation_id": "8ea178f91e1b",
+          "from_id": "296dd36f76fe",
+          "to_id": "99c4b9ec6fda"
+         }
+        ],
+        "score": 0.5062
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "cd68ed8aee4b",
+          "from_id": "f68fd193f70a",
+          "to_id": "296dd36f76fe"
+         },
+         {
+          "relation_id": "25a6f25aa8ea",
+          "from_id": "296dd36f76fe",
+          "to_id": "5ace0f91a2f3"
+         }
+        ],
+        "score": 0.4917
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "6193ead96f58",
+          "from_id": "9aa97b4acd0c",
+          "to_id": "147b61bc5c9f"
+         },
+         {
+          "relation_id": "a37bc77b0708",
+          "from_id": "147b61bc5c9f",
+          "to_id": "4643da7c58ae"
+         }
+        ],
+        "score": 0.3958
+       },
+       {
+        "hops": [
+         {
+          "relation_id": "6193ead96f58",
+          "from_id": "9aa97b4acd0c",
+          "to_id": "147b61bc5c9f"
+         },
+         {
+          "relation_id": "a37bc77b0708",
+          "from_id": "147b61bc5c9f",
+          "to_id": "4643da7c58ae"
+         },
+         {
+          "relation_id": "b5de9cf7ab6d",
+          "from_id": "4643da7c58ae",
+          "to_id": "db51465cd291"
+         }
+        ],
+        "score": 0.3398
+       }
+      ],
+      "linked_entities": [
+       "f68fd193f70a",
+       "9aa97b4acd0c"
+      ],
+      "latency_ms": 0
+     },
+     "answer": {
+      "answerable": true,
+      "claims": [
+       {
+        "text": "Ada Lovelace had a long working relationship with Charles Babbage.",
+        "citations": [
+         "E1"
+        ]
+       },
+       {
+        "text": "Babbage's difference engine later inspired Howard Aiken.",
+        "citations": [
+         "E2"
+        ]
+       }
+      ]
+     }
+    },
+    "vector": {
+     "retrieval": {
+      "mode": "vector",
+      "question": "How is Ada Lovelace connected to Howard Aiken?",
+      "evidence": [
+       {
+        "id": "E1",
+        "kind": "chunk",
+        "chunk_id": "0d6325d4444e",
+        "doc_id": "a69a9f8a4684",
+        "doc_title": "Ada Lovelace",
+        "text": "Augusta Ada King, Countess of Lovelace (née Byron; 10 December 1815 – 27 November 1852), also known as Ada Lovelace, was an English mathematician and writer chiefly known for work on Charles Babbage's proposed mechanical general-purpose computer, the analytical engine. She was the first to recognise the machine had applications beyond pure calculation. Lovelace is often considered the first computer programmer. Lovelace was the only legitimate child of poet Lord Byron and reformer Anne Isabella Milbanke. Lord Byron separated from his wife a month after Ada was born, and died when she was eight. Although often ill in childhood, Lovelace pursued her studies assiduously. She married William King in 1835. King was a baron, and was created Viscount Ockham and 1st Earl of Lovelace in 1838. The name Lovelace was chosen because Ada was descended from the extinct Baron Lovelaces. The title given to her husband thus made Ada the Countess of Lovelace. Lovelace's educational and social exploits brought her into contact with scientists such as Andrew Crosse, Charles Babbage, David Brewster, Charles Wheatstone and Michael Faraday, and the author Charles Dickens, contacts which she used to further her education. Lovelace described her approach as \"poetical science\" and herself as an \"Analyst (& Metaphysician)\".",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.6712851524353027
+       },
+       {
+        "id": "E2",
+        "kind": "chunk",
+        "chunk_id": "36322952afaa",
+        "doc_id": "7be41af25ca2",
+        "doc_title": "Howard H. Aiken",
+        "text": "This became a starting ground to future computer scientists, many of whom did doctoral dissertations under Aiken. Howard Aiken married three times: to Louise Mancill in June 1937, then later to Agnes Montgomery, and lastly to Mary McFarland. He had two children; one with his first wife, and one with his second. One of his Daughters names is Elizabeth Aiken. Whom which he had with Agnes. Currently Elizabeth has married and adopted the married name of Chandler from her husband Willard Chandler. They had a daughter Rebecca Chandler who married and adopted the last name Schulte from her husband Dean Schulte and they had a child Schuyler Schulte. Howard Aiken was also a Commander in the United States Navy Reserve. After he retired at age 60 to Fort Lauderdale, Florida, Aiken continued his contributions to technology. He founded Howard Aiken Industries Incorporated, which was a consulting firm that helped failing businesses recover. During his years in Florida, he joined the University of Miami as a Distinguished Professor of Information. In addition, Aiken became a consultant for companies such as Lockheed Martin and Monsanto. On the morning of March 14, 1973, Aiken died in his sleep during a consulting trip to St. Louis, Missouri. His widow, Mary, died in 2013.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.6305152177810669
+       },
+       {
+        "id": "E3",
+        "kind": "chunk",
+        "chunk_id": "f513997a61c6",
+        "doc_id": "7be41af25ca2",
+        "doc_title": "Howard H. Aiken",
+        "text": "Howard Hathaway Aiken (March 8, 1900 – March 14, 1973) was an American physicist and a pioneer in computing. He was the original conceptual designer behind IBM's Harvard Mark I, the United States' first programmable computer. Aiken was born on 8 March 1900, in Hoboken, New Jersey, to Daniel Aiken, who came from a wealthy and established Indiana family, and Margaret Emily Mierisch, whose parents were German immigrants. He grew up in Indianapolis where he graduated from Arsenal Technical High School in 1919. Aiken studied at the University of Wisconsin–Madison where he received his B.S. in electrical engineering in 1923. He later obtained his M.A. and Ph.D. degrees in physics from Harvard University in 1937 and 1939, respectively. While working on space-charge conduction in vacuum tubes during that time, he encountered differential equations that he could only solve numerically. Inspired by Charles Babbage's difference engine, he envisioned an electro-mechanical computing device that could do much of the tedious work for him. This computer was originally called the ASCC (Automatic Sequence Controlled Calculator) and later renamed Harvard Mark I. With engineering, construction, and funding from IBM, the machine was completed and installed at Harvard in February 1944. Richard Milton Bloch, Robert Campbell and Grace Hopper joined the project later as programmers.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.616204023361206
+       },
+       {
+        "id": "E4",
+        "kind": "chunk",
+        "chunk_id": "a0cd0b604ef4",
+        "doc_id": "a69a9f8a4684",
+        "doc_title": "Ada Lovelace",
+        "text": "Lovelace was the first to point out the possibility of encoding information besides mere arithmetical figures, such as music, and manipulating it with such a machine. Her mindset of \"poetical science\" led her to ask questions about the analytical engine, examining how individuals and society relate to technology as a collaborative tool. Ada is widely commemorated, including in the names of a programming language, roads, buildings and institutes, as well as programmes, lectures and courses. There are plaques, statues, paintings, literary and non-fiction works about her. Lord Byron expected his child to be a \"glorious boy\" and was disappointed when Lady Byron gave birth to a girl. The child was named after Byron's half-sister, Augusta Leigh, and was called \"Ada\" by Byron himself. On 16 January 1816, at Lord Byron's command, Lady Byron left for her parents' home at Kirkby Mallory, taking their five-week-old daughter with her. Although English law at the time granted full custody of children to the father in cases of separation, Lord Byron made no attempt to claim his parental rights, but did request that his sister keep him informed of Ada's welfare. On 21 April, Lord Byron signed the deed of separation, although very reluctantly, and left England for good a few days later.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.598706066608429
+       },
+       {
+        "id": "E5",
+        "kind": "chunk",
+        "chunk_id": "b617948c3a2f",
+        "doc_id": "a69a9f8a4684",
+        "doc_title": "Ada Lovelace",
+        "text": "Ada Byron had an affair with a tutor in early 1833. She tried to elope with him after she was caught, but the tutor's relatives recognised her and contacted her mother. Lady Byron and her friends covered the incident up to prevent a public scandal. Lovelace never met her younger half-sister, Allegra, the daughter of Lord Byron and Claire Clairmont. Allegra died in 1822 at the age of five. Lovelace did have some contact with Elizabeth Medora Leigh, the daughter of Byron's half-sister Augusta Leigh, who purposely avoided Lovelace as much as possible when introduced at court. Lovelace became close friends with her tutor Mary Somerville, who introduced her to Charles Babbage in 1833. She had a strong respect and affection for Somerville, and they corresponded for many years. Other acquaintances included the scientists Andrew Crosse, Sir David Brewster, Charles Wheatstone, Michael Faraday and the author Charles Dickens. She was presented at Court at the age of seventeen \"and became a popular belle of the season\" in part because of her \"brilliant mind\". By 1834 Ada was a regular at Court and started attending various events.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.5935806035995483
+       },
+       {
+        "id": "E6",
+        "kind": "chunk",
+        "chunk_id": "010f72dc65d1",
+        "doc_id": "a69a9f8a4684",
+        "doc_title": "Ada Lovelace",
+        "text": "Aside from an acrimonious separation, Lady Byron continued throughout her life to make allegations about her husband's immoral behaviour. This set of events made Lovelace infamous in Victorian society. Ada did not have a relationship with her father. He died in April 1824 when she was eight years old. Her mother was the only significant parental figure in her life. Lovelace was not shown the family portrait of her father until her 20th birthday. Lovelace did not have a close relationship with her mother. She was often left in the care of her maternal grandmother Judith, Hon. Lady Milbanke, who doted on her. However, because of societal attitudes of the time—which favoured the husband in any separation, with the welfare of any child acting as mitigation—Lady Byron had to present herself as a loving mother to the rest of society. This included writing anxious letters to Lady Milbanke about her daughter's welfare, with a cover note saying to retain the letters in case she had to use them to show maternal concern. In one letter to Lady Milbanke, she referred to her daughter as \"it\": \"I talk to it for your satisfaction, not my own, and shall be very glad when you have it under your own.\" Lady Byron had her teenage daughter watched by close friends for any sign of moral deviation.",
+        "relation_id": null,
+        "triple": null,
+        "score": 0.5830681324005127
+       }
+      ],
+      "paths": [],
+      "linked_entities": [],
+      "latency_ms": 0
+     },
+     "answer": null
+    }
+   }
+  },
+  {
    "id": "q4",
    "question": "How is Claude Shannon connected to Alonzo Church?",
    "results": {
@@ -1908,14 +1908,14 @@
         "chunk_id": "84ba533919c9",
         "doc_id": "910aa6b1c4c1",
         "doc_title": "Claude Shannon",
-        "text": "known as the \"father of information theory",
+        "text": "known as the \"father of information theory\" and is generally credited with laying the foundations of the Information Age",
         "relation_id": "540c325ac2b4",
         "triple": [
          "Claude Shannon",
          "DEVELOPED",
          "Information theory"
         ],
-        "score": 0.6187859773635864
+        "score": 0.6151836514472961
        },
        {
         "id": "E5",
@@ -1997,7 +1997,7 @@
           "to_id": "20d8a8e13744"
          }
         ],
-        "score": 0.6188
+        "score": 0.6152
        },
        {
         "hops": [
@@ -2120,14 +2120,14 @@
         "chunk_id": "84ba533919c9",
         "doc_id": "910aa6b1c4c1",
         "doc_title": "Claude Shannon",
-        "text": "known as the \"father of information theory",
+        "text": "known as the \"father of information theory\" and is generally credited with laying the foundations of the Information Age",
         "relation_id": "540c325ac2b4",
         "triple": [
          "Claude Shannon",
          "DEVELOPED",
          "Information theory"
         ],
-        "score": 0.6187859773635864
+        "score": 0.6151836514472961
        },
        {
         "id": "E5",
@@ -2242,7 +2242,7 @@
           "to_id": "20d8a8e13744"
          }
         ],
-        "score": 0.6188
+        "score": 0.6152
        },
        {
         "hops": [

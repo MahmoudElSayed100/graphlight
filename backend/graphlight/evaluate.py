@@ -12,7 +12,7 @@ import yaml
 
 from .config import ROOT, Settings
 from .embed import make_embedder
-from .llm import LLM, cost_of
+from .llm import LLM, LLMError, SpendCapExceeded, cost_of
 from .models import AskResult, Evidence
 from .resolve import normalise
 from .retrieve import embed_query
@@ -138,6 +138,28 @@ def chart(summary: dict, path) -> None:
     fig.savefig(path)
 
 
+def _row(store, embedder, llm: LLM, settings: Settings, question: dict, mode) -> dict:
+    result = ask(store, embedder, llm, settings, question["question"], mode)
+    refused = not result.answer.answerable
+    usage = result.answer.usage
+    if question["type"] == "unanswerable":
+        correct, reason = refused, "refusal expected"
+    elif refused:
+        correct, reason = False, "refused an answerable question"
+    else:
+        correct, reason, _ = judge(llm, settings.reasoning_model, question, result.answer.text)
+    return {
+        "id": question["id"], "type": question["type"], "mode": mode,
+        "question": question["question"], "gold": question.get("gold", ""),
+        "answer": result.answer.text, "correct": correct, "judge_reason": reason,
+        "refused": refused, "recall": recall(question, result),
+        "latency_ms": result.retrieval.latency_ms + usage.latency_ms,
+        "cost_usd": usage.cost_usd,
+        "dropped_claims": len(result.answer.dropped_claims),
+        "evidence": [e.model_dump(exclude={"score"}) for e in result.retrieval.evidence],
+    }
+
+
 def run(settings: Settings, llm: LLM, yes: bool) -> None:
     questions = yaml.safe_load((ROOT / "eval" / "questions.yaml").read_text())
     calls = len(questions) * len(MODES)
@@ -146,33 +168,26 @@ def run(settings: Settings, llm: LLM, yes: bool) -> None:
         + cost_of(settings.reasoning_model, 600, 300)
     )
     print(f"Estimated cost: about ${estimate:.2f} (cap ${settings.spend_cap_usd:.2f})")
+    if estimate > settings.spend_cap_usd:
+        sys.exit("The estimate is above the cap. Raise GRAPHLIGHT_SPEND_CAP_USD to continue.")
     if not yes and input("Continue? [y/N] ").strip().lower() != "y":
         sys.exit("Stopped.")
     store, embedder = open_store(settings), make_embedder(settings.embedding_model)
     rows = []
     for question in questions:
         for mode in MODES:
-            result = ask(store, embedder, llm, settings, question["question"], mode)
-            refused = not result.answer.answerable
-            usage = result.answer.usage
-            if question["type"] == "unanswerable":
-                correct, reason = refused, "refusal expected"
-            elif refused:
-                correct, reason = False, "refused an answerable question"
-            else:
-                correct, reason, _ = judge(
-                    llm, settings.reasoning_model, question, result.answer.text
-                )
-            rows.append({
-                "id": question["id"], "type": question["type"], "mode": mode,
-                "question": question["question"], "gold": question.get("gold", ""),
-                "answer": result.answer.text, "correct": correct, "judge_reason": reason,
-                "refused": refused, "recall": recall(question, result),
-                "latency_ms": result.retrieval.latency_ms + usage.latency_ms,
-                "cost_usd": usage.cost_usd,
-                "dropped_claims": len(result.answer.dropped_claims),
-                "evidence": [e.model_dump(exclude={"score"}) for e in result.retrieval.evidence],
-            })
+            try:
+                rows.append(_row(store, embedder, llm, settings, question, mode))
+            except SpendCapExceeded:
+                raise
+            except LLMError as error:  # counted as wrong, and listed
+                rows.append({
+                    "id": question["id"], "type": question["type"], "mode": mode,
+                    "question": question["question"], "gold": question.get("gold", ""),
+                    "answer": "", "correct": False, "judge_reason": f"model call failed: {error}",
+                    "refused": False, "recall": None, "latency_ms": 0.0, "cost_usd": 0.0,
+                    "failed": True,
+                })
         print(f"evaluated {question['id']}", flush=True)
 
     out = ROOT / "eval" / "results"
@@ -185,13 +200,16 @@ def run(settings: Settings, llm: LLM, yes: bool) -> None:
     ))
     (out / "table.md").write_text(table(summary))
     chart(summary, out / "chart.png")
-    judged = [r for r in rows if not r["refused"] and r["type"] != "unanswerable"]
-    sample = random.Random(15).sample(judged, min(15, len(judged)))
-    (out / "judge_sample.md").write_text("\n".join(
+    judged = [
+        r for r in rows
+        if not r["refused"] and not r.get("failed") and r["type"] != "unanswerable"
+    ]
+    picked = random.Random(15).sample(judged, min(15, len(judged)))
+    (out / "judge_check.md").write_text("\n".join(
         f"## {r['id']} ({r['mode']})\n\n**Q:** {r['question']}\n\n**Reference:** {r['gold']}\n\n"
         f"**Answer:** {r['answer']}\n\n**Judge:** {'correct' if r['correct'] else 'incorrect'}: "
         f"{r['judge_reason']}\n"
-        for r in sample
+        for r in picked
     ))
     print(table(summary))
 
@@ -200,12 +218,18 @@ def run_retrieval(settings: Settings) -> None:
     """Evidence recall of plain vector search. Needs no API key: nothing is generated.
 
     Graph and hybrid retrieval are left out on purpose: the only graph available without a key
-    was written by hand by the same author as the questions, so measuring it would be rigged.
+    is the scripted one, written by the same author as the questions.
     """
     questions = [
         q for q in yaml.safe_load((ROOT / "eval" / "questions.yaml").read_text()) if q.get("facts")
     ]
     store, embedder = open_store(settings), make_embedder(settings.embedding_model)
+    # Can a single passage hold every fact? Then the question does not truly need two.
+    one_passage = set()
+    everything = vector_evidence(store, embed_query(embedder, "x"), len(store.export().chunks))
+    for question in questions:
+        if any(all(fact_in(f, [e]) for f in question["facts"]) for e in everything):
+            one_passage.add(question["id"])
     rows = []
     for k in (3, 6, 10):
         for question in questions:
@@ -217,21 +241,28 @@ def run_retrieval(settings: Settings) -> None:
                 "facts": len(question["facts"]), "found": found,
                 "retrieved": [f"{e.doc_title} #{e.chunk_id}" for e in evidence],
             })
+    def complete(k, ids):
+        return sum(r["found"] == r["facts"] for r in rows if r["k"] == k and r["id"] in ids)
+
+    multi_ids = {q["id"] for q in questions if q["type"] == "multi"}
+    easy, hard = multi_ids & one_passage, multi_ids - one_passage
+
+    def recall_of(k, kind):
+        return statistics.mean(
+            r["found"] / r["facts"] for r in rows if r["k"] == k and r["type"] == kind
+        )
+
     lines = [
-        "| Passages retrieved (k) | Single-hop evidence recall | Multi-hop evidence recall | "
-        "Multi-hop questions with every fact |",
-        "|---|---|---|---|",
+        "| Passages retrieved (k) | Single-hop recall | Multi-hop recall | "
+        f"Multi-hop, one passage can hold both facts ({len(easy)}) | "
+        f"Multi-hop, needs two passages ({len(hard)}) |",
+        "|---|---|---|---|---|",
     ]
     for k in (3, 6, 10):
-        single = [r for r in rows if r["k"] == k and r["type"] == "single"]
-        multi = [r for r in rows if r["k"] == k and r["type"] == "multi"]
-
-        def mean(group):
-            return statistics.mean(r["found"] / r["facts"] for r in group)
-
-        complete = sum(r["found"] == r["facts"] for r in multi)
         lines.append(
-            f"| {k} | {mean(single):.0%} | {mean(multi):.0%} | {complete} of {len(multi)} |"
+            f"| {k} | {recall_of(k, 'single'):.0%} | {recall_of(k, 'multi'):.0%} | "
+            f"{complete(k, easy)} of {len(easy)} complete | "
+            f"{complete(k, hard)} of {len(hard)} complete |"
         )
     out = ROOT / "eval" / "results"
     out.mkdir(parents=True, exist_ok=True)
@@ -239,6 +270,7 @@ def run_retrieval(settings: Settings) -> None:
     (out / "vector_retrieval.md").write_text(table_text)
     (out / "vector_retrieval.json").write_text(json.dumps(
         {"date": date.today().isoformat(), "embedding_model": embedder.name,
-         "chunks": len(store.export().chunks), "rows": rows}, ensure_ascii=False, indent=1,
+         "chunks": len(store.export().chunks), "needs_two_passages": sorted(hard),
+         "rows": rows}, ensure_ascii=False, indent=1,
     ) + "\n")
     print(table_text)

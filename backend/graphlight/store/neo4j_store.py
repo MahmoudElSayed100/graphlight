@@ -120,8 +120,9 @@ class Neo4jStore(GraphStore):
                 "r.chunk_id = row.chunk_id, r.vector = row.vector", rows=rows,
             )
         self._run(
-            "CREATE (:Meta {embedding_model: $model, merges: $merges})",
+            "CREATE (:Meta {embedding_model: $model, provenance: $provenance, merges: $merges})",
             model=data.embedding_model,
+            provenance=data.provenance,
             merges=[m.model_dump_json() for m in data.merges],
         )
         dim = len(next(iter(data.chunk_vectors.values()), [0] * 384))
@@ -133,6 +134,9 @@ class Neo4jStore(GraphStore):
                 "`vector.quantization.enabled`: false}}", dim=dim,
             )
         self._run("CALL db.awaitIndexes(120)")
+
+    def is_empty(self) -> bool:
+        return not self._run("MATCH (n:Meta) RETURN n LIMIT 1")
 
     def export(self):
         meta = self._run("MATCH (m:Meta) RETURN m {.*} AS m")
@@ -157,4 +161,5 @@ class Neo4jStore(GraphStore):
             relation_vectors={r["id"]: r["vector"] for r in relations},
             merges=[MergeRecord.model_validate_json(m) for m in meta.get("merges", [])],
             embedding_model=meta.get("embedding_model", ""),
+            provenance=meta.get("provenance", "extracted"),
         )

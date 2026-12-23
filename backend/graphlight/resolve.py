@@ -11,7 +11,7 @@ import numpy as np
 from .embed import Embedder
 from .ingest.chunk import stable_id
 from .ingest.extract import Mention
-from .llm import LLM
+from .llm import LLM, LLMError, SpendCapExceeded
 from .models import Entity, MergeRecord
 
 AUTO_MERGE = 0.97
@@ -212,13 +212,18 @@ def resolve(
             join(a, b, "embedding", round(score, 3))
         elif llm is not None and asked < MAX_LLM_PAIRS:
             asked += 1
-            output, _ = llm.json(
-                model=model,
-                system=MERGE_SYSTEM,
-                user=f"Type: {a[1]}\nName 1: {display(a)}\nName 2: {display(b)}",
-                schema=MERGE_SCHEMA,
-                max_tokens=1000,
-            )
+            try:
+                output, _ = llm.json(
+                    model=model,
+                    system=MERGE_SYSTEM,
+                    user=f"Type: {a[1]}\nName 1: {display(a)}\nName 2: {display(b)}",
+                    schema=MERGE_SCHEMA,
+                    max_tokens=4000,
+                )
+            except SpendCapExceeded:
+                raise
+            except LLMError:
+                continue  # in doubt, do not merge
             if output["same"]:
                 join(a, b, "llm", round(score, 3))
 

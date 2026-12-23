@@ -63,7 +63,8 @@ SCHEMA = {
     },
 }
 
-_PUNCT = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", "−": "-"})
+_PUNCT = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", "−": "-",
+                        "‹": "<", "›": ">"})
 
 
 def _normalise(text: str) -> tuple[str, list[int]]:
@@ -86,12 +87,13 @@ def _normalise(text: str) -> tuple[str, list[int]]:
 
 def locate_quote(quote: str, text: str) -> str | None:
     """Return the exact substring of `text` that the quote matches, or None."""
-    needle = _normalise(quote)[0].strip().strip('"').strip()
-    if len(needle) < MIN_QUOTE_CHARS:
-        return None
+    needle = _normalise(quote)[0].strip()
     haystack, where = _normalise(text)
     start = haystack.find(needle)
-    if start < 0:
+    if start < 0 and needle.startswith('"') and needle.endswith('"'):
+        needle = needle[1:-1].strip()  # the model wrapped its quote in quotation marks
+        start = haystack.find(needle)
+    if len(needle) < MIN_QUOTE_CHARS or start < 0:
         return None
     return text[where[start] : where[start + len(needle) - 1] + 1]
 

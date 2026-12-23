@@ -5,5 +5,6 @@ node_modules/
 frontend/dist/
 .env
 data/live_cache.jsonl
+data/spend.json
 .pytest_cache/
 .ruff_cache/

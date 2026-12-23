@@ -40,14 +40,18 @@ SCHEMA = {
 }
 
 
+def _escape(text: str) -> str:
+    """Nothing from a document (text, title or name) may look like a prompt tag."""
+    return text.replace("<", "‹").replace(">", "›").replace("\n", " ")
+
+
 def format_evidence(result: RetrievalResult) -> str:
     lines = []
     for e in result.evidence:
-        text = e.text.replace("<", "‹").replace(">", "›")
-        head = f"[{e.id}] from “{e.doc_title}”"
+        head = f"[{e.id}] from “{_escape(e.doc_title)}”"
         if e.triple:
-            head += f" — {e.triple[0]} {e.triple[1]} {e.triple[2]}"
-        lines.append(f"{head}\n{text}")
+            head += " — " + " ".join(_escape(part) for part in e.triple)
+        lines.append(f"{head}\n{_escape(e.text)}")
     return "\n\n".join(lines)
 
 

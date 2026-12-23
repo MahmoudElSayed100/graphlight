@@ -1,5 +1,10 @@
-# SAMPLE ANSWERS, written by hand. Each claim names the relations that support it; the build
+# Scripted demo answers, written by hand. Each claim names the relations that support it; the build
 # fails unless the real retrieval code finds those relations for the question.
+- question: How is John McCarthy connected to Alonzo Church?
+  claims:
+    - ["John McCarthy began developing Lisp in 1958.", [[John McCarthy, Lisp]]]
+    - ["Lisp's notation was influenced by the lambda calculus,", [[Lambda calculus, Lisp]]]
+    - ["which is Alonzo Church's best-known work.", [[Alonzo Church, Lambda calculus]]]
 - question: How is Grace Hopper connected to Charles Babbage?
   claims:
     - ["Grace Hopper was one of the first programmers on the Harvard Mark I.", [[Grace Hopper, Harvard Mark I]]]
@@ -9,11 +14,6 @@
   claims:
     - ["Ada Lovelace had a long working relationship with Charles Babbage.", [[Ada Lovelace, Charles Babbage]]]
     - ["Babbage's difference engine later inspired Howard Aiken.", [[Charles Babbage, Howard Aiken]]]
-- question: How is John McCarthy connected to Alonzo Church?
-  claims:
-    - ["John McCarthy began developing Lisp in 1958.", [[John McCarthy, Lisp]]]
-    - ["Lisp's notation was influenced by the lambda calculus,", [[Lambda calculus, Lisp]]]
-    - ["which is Alonzo Church's best-known work.", [[Alonzo Church, Lambda calculus]]]
 - question: How is Claude Shannon connected to Alonzo Church?
   claims:
     - ["Claude Shannon came into contact with Alan Turing in 1943.", [[Claude Shannon, Alan Turing]]]

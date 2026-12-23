@@ -6,11 +6,14 @@ from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 
 from ..embed import Embedder
-from ..llm import LLM
+from ..llm import LLM, LLMError, SpendCapExceeded
 from ..models import Document, GraphData, Relation
 from ..resolve import resolve
 from .chunk import chunk_text, stable_id
 from .extract import Extraction, extract_chunk
+
+MIN_FAILURES = 5
+MAX_FAILED_SHARE = 0.2
 
 
 def build_graph(
@@ -24,10 +27,23 @@ def build_graph(
 ) -> tuple[GraphData, list[dict]]:
     """Return the graph and every relation that was rejected, with the reason."""
     chunks = [c for doc, text in documents for c in chunk_text(doc.id, text)]
+    failed: list[dict] = []
+
+    def attempt(chunk):
+        try:
+            return extract_chunk(llm, bulk_model, chunk)
+        except SpendCapExceeded:
+            raise
+        except LLMError as error:  # refusal, cut off at max_tokens, broken schema
+            failed.append({"chunk_id": chunk.id, "reason": "passage_failed", "error": str(error)})
+            if len(failed) > max(MIN_FAILURES, len(chunks) * MAX_FAILED_SHARE):
+                raise LLMError(f"too many passages failed; last error: {error}") from error
+            return Extraction([], [], [])
+
     extractions: list[Extraction] = []
     with ThreadPoolExecutor(max_workers=workers) as pool:
         for done, result in enumerate(
-            pool.map(lambda c: extract_chunk(llm, bulk_model, c), chunks), start=1
+            pool.map(attempt, chunks), start=1
         ):
             extractions.append(result)
             if progress:
@@ -58,7 +74,9 @@ def build_graph(
         embedding_model=embedder.name,
     )
     embed_graph(data, embedder)
-    return data, [r for e in extractions for r in e.rejected]
+    if chunks and len(failed) == len(chunks):
+        raise LLMError(failed[0]["error"])
+    return data, [r for e in extractions for r in e.rejected] + failed
 
 
 def embed_graph(data: GraphData, embedder: Embedder) -> None:

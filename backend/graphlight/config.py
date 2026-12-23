@@ -36,6 +36,10 @@ class Settings:
     )
 
     @property
+    def ledger_path(self) -> Path:
+        return self.data_dir / "spend.json"
+
+    @property
     def snapshot_path(self) -> Path:
         return self.data_dir / "snapshot.json"
 

@@ -58,3 +58,10 @@ def test_graph_mode_returns_the_path_with_evidence(store, embedder):
 def test_every_mode_returns_the_same_type(store, embedder, mode):
     result = retrieve(store, embedder, "Who received the Turing Award?", mode)
     assert result.mode == mode and result.evidence
+
+
+def test_provenance_survives_a_round_trip(store):
+    data = store.export()
+    data.provenance = "scripted"
+    store.save(data)
+    assert store.export().provenance == "scripted"

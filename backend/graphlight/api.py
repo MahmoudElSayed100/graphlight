@@ -1,4 +1,4 @@
-"""HTTP API. Without an API key it serves recorded runs; with one, live questions and uploads."""
+"""HTTP API. Without an API key it serves the demo; with one, live questions and uploads."""
 
 from __future__ import annotations
 
@@ -38,7 +38,9 @@ def create_app(settings: Settings | None = None, store=None, llm=None, embedder=
             store.path = None  # uploads stay in memory; the committed snapshot is never edited
     live = llm is not None or settings.has_api_key
     if live and llm is None:
-        llm = ClaudeLLM(settings.data_dir / "live_cache.jsonl", settings.spend_cap_usd)
+        llm = ClaudeLLM(
+            settings.data_dir / "live_cache.jsonl", settings.spend_cap_usd, settings.ledger_path
+        )
     lock = threading.Lock()
     state: dict = {"embedder": embedder, "graph": None}
 
@@ -119,7 +121,8 @@ def create_app(settings: Settings | None = None, store=None, llm=None, embedder=
             state["graph"] = None
         return {
             "title": name, "entities": len(new.entities), "relations": len(new.relations),
-            "rejected": len(rejected),
+            "rejected": sum(r["reason"] != "passage_failed" for r in rejected),
+            "failed_passages": sum(r["reason"] == "passage_failed" for r in rejected),
         }
 
     dist = ROOT / "frontend" / "dist"

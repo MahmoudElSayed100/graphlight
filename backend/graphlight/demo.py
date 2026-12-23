@@ -1,7 +1,7 @@
-"""Build the SAMPLE graph and replays: hand-written, checked against the real article text.
+"""Build the scripted demo: a hand-written graph and answers, checked against the article text.
 
 Nothing here calls a model that writes text. The articles, the chunking, the embeddings and the
-retrieval are real; the entities, relations and answers are typed by hand in corpus/sample/.
+retrieval are real; the entities, relations and answers are typed by hand in corpus/demo/.
 """
 
 from __future__ import annotations
@@ -21,17 +21,17 @@ from .retrieve import retrieve
 from .store import SnapshotStore
 
 
-class SampleError(ValueError):
+class DemoError(ValueError):
     pass
 
 
-def sample_graph(embedder: Embedder) -> GraphData:
+def demo_graph(embedder: Embedder) -> GraphData:
     documents = corpus.load(ROOT / "corpus" / "pages")
     manifest = json.loads((ROOT / "corpus" / "pages" / "manifest.json").read_text())
     by_file = {m["file"].removesuffix(".txt"): d.id for m, (d, _) in zip(manifest, documents)}
     chunks = [c for doc, text in documents for c in chunk_text(doc.id, text)]
 
-    spec = yaml.safe_load((ROOT / "corpus" / "sample" / "graph.yaml").read_text())
+    spec = yaml.safe_load((ROOT / "corpus" / "demo" / "graph.yaml").read_text())
     entities = {
         name: Entity(id=stable_id(name.lower(), kind), name=name, type=kind)
         for kind, names in spec["entities"].items()
@@ -43,7 +43,7 @@ def sample_graph(embedder: Embedder) -> GraphData:
             if quote := locate_quote(sentence, chunk.text):
                 break
         else:
-            raise SampleError(f"quote not found in {file}: {sentence}")
+            raise DemoError(f"quote not found in {file}: {sentence}")
         a, b = entities[source].id, entities[target].id
         relations.append(Relation(
             id=stable_id(a, kind, b), source=a, target=b, type=kind,
@@ -53,17 +53,17 @@ def sample_graph(embedder: Embedder) -> GraphData:
     data = GraphData(
         documents=[d for d, _ in documents], chunks=chunks,
         entities=[e for e in entities.values() if e.id in used], relations=relations,
-        embedding_model=embedder.name, provenance="sample",
+        embedding_model=embedder.name, provenance="scripted",
     )
     embed_graph(data, embedder)
     return data
 
 
-def sample_replays(data: GraphData, embedder: Embedder) -> dict:
+def demo_replays(data: GraphData, embedder: Embedder) -> dict:
     """Run real retrieval for each question and attach the hand-written answer."""
     store = SnapshotStore(data)
     ids = {e.name: e.id for e in data.entities}
-    spec = yaml.safe_load((ROOT / "corpus" / "sample" / "replays.yaml").read_text())
+    spec = yaml.safe_load((ROOT / "corpus" / "demo" / "replays.yaml").read_text())
     questions = []
     for number, item in enumerate(spec, start=1):
         results = {}
@@ -82,24 +82,24 @@ def sample_replays(data: GraphData, embedder: Embedder) -> dict:
                     keys = [frozenset((ids[a], ids[b])) for a, b in pairs]
                     missing = [p for p, k in zip(pairs, keys) if k not in by_pair]
                     if missing:
-                        raise SampleError(f"{mode}, {item['question']!r}: not retrieved {missing}")
+                        raise DemoError(f"{mode}, {item['question']!r}: not retrieved {missing}")
                     claims.append(Claim(text=text, citations=[by_pair[k] for k in keys]))
                 answer = Answer(answerable=bool(claims), claims=claims)
             results[mode] = AskResult(retrieval=found, answer=answer).model_dump(
                 exclude={"answer": {"usage", "dropped_claims"}}
             )
         questions.append({"id": f"q{number}", "question": item["question"], "results": results})
-    return {"kind": "sample", "questions": questions}
+    return {"kind": "scripted", "questions": questions}
 
 
 def build(settings: Settings, embedder: Embedder) -> None:
-    data = sample_graph(embedder)
-    replays = sample_replays(data, embedder)
+    data = demo_graph(embedder)
+    replays = demo_replays(data, embedder)
     SnapshotStore(path=settings.snapshot_path).save(data)
     (settings.data_dir / "replays.json").write_text(
         json.dumps(replays, ensure_ascii=False, indent=1) + "\n"
     )
     print(
-        f"sample graph: {len(data.entities)} entities, {len(data.relations)} relations, "
+        f"demo graph: {len(data.entities)} entities, {len(data.relations)} relations, "
         f"{len(replays['questions'])} replays, from {len(data.documents)} articles"
     )

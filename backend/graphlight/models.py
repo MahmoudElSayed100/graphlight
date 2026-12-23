@@ -67,7 +67,7 @@ class GraphData(BaseModel):
     entity_vectors: dict[str, list[float]] = Field(default_factory=dict)
     relation_vectors: dict[str, list[float]] = Field(default_factory=dict)
     embedding_model: str = ""
-    provenance: Literal["extracted", "sample"] = "extracted"  # "sample": written by hand
+    provenance: Literal["extracted", "scripted"] = "extracted"  # scripted: written by hand
 
 
 class Evidence(BaseModel):
@@ -137,4 +137,4 @@ NOT_FOUND = "Not in these documents."
 
 class AskResult(BaseModel):
     retrieval: RetrievalResult
-    answer: Answer | None  # None in sample replays of modes nobody wrote an answer for
+    answer: Answer | None  # None where the demo has no scripted answer (vector mode)

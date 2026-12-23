@@ -1,4 +1,4 @@
-# SAMPLE DATA, written by hand from the downloaded articles. No model produced any of it.
+# Scripted demo graph, written by hand from the downloaded articles. No model produced any of it.
 # Each relation: [source, TYPE, target, article file, sentence copied from that article].
 entities:
   PERSON: [Ada Lovelace, Charles Babbage, Grace Hopper, Howard Aiken, Alan Turing, Alonzo Church,
@@ -36,7 +36,7 @@ relations:
   - [John McCarthy, RECEIVED_AWARD, Turing Award, john-mccarthy-computer-scientist, "He received many accolades and honors, such as the 1971 Turing Award for his contributions to the topic of AI"]
   - [Turing Award, NAMED_AFTER, Alan Turing, turing-award, "The award is named after Alan Turing"]
   - [Claude Shannon, RELATED_TO, Alan Turing, claude-shannon, "For two months early in 1943, Shannon came into contact with the leading British mathematician Alan Turing."]
-  - [Claude Shannon, DEVELOPED, Information theory, claude-shannon, "known as the \"father of information theory\""]
+  - [Claude Shannon, DEVELOPED, Information theory, claude-shannon, "known as the \"father of information theory\" and is generally credited with laying the foundations of the Information Age"]
   - [Claude Shannon, PROPOSED, Dartmouth workshop, dartmouth-workshop, "On September 2, 1955, the project was formally proposed by McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon."]
   - [John McCarthy, PROPOSED, Dartmouth workshop, dartmouth-workshop, "On September 2, 1955, the project was formally proposed by McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon."]
   - [Marvin Minsky, PROPOSED, Dartmouth workshop, dartmouth-workshop, "On September 2, 1955, the project was formally proposed by McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon."]

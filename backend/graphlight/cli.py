@@ -13,7 +13,7 @@ from . import corpus
 from .config import ROOT, Settings
 from .embed import make_embedder
 from .ingest.chunk import chunk_text
-from .llm import ClaudeLLM, LLMError, cost_of
+from .llm import ClaudeLLM, LLMError, SpendCapExceeded, cost_of
 from .models import GraphData
 from .service import MODES, ask
 from .store import SnapshotStore, open_store
@@ -21,7 +21,8 @@ from .web import web_graph
 
 
 def _llm(settings: Settings) -> ClaudeLLM:
-    return ClaudeLLM(settings.data_dir / "raw" / "llm_calls.jsonl", settings.spend_cap_usd)
+    cache = settings.data_dir / "raw" / "llm_calls.jsonl"
+    return ClaudeLLM(cache, settings.spend_cap_usd, settings.ledger_path)
 
 
 def _confirm_cost(estimate: float, settings: Settings, yes: bool) -> None:
@@ -30,6 +31,12 @@ def _confirm_cost(estimate: float, settings: Settings, yes: bool) -> None:
         sys.exit("The estimate is above the cap. Raise GRAPHLIGHT_SPEND_CAP_USD to continue.")
     if not yes and input("Continue? [y/N] ").strip().lower() != "y":
         sys.exit("Stopped.")
+
+
+def _require_extracted(store) -> None:
+    """Numbers and recordings only mean something on a graph the pipeline built."""
+    if store.export().provenance == "scripted":
+        sys.exit("This is the hand-written demo graph. Run `graphlight ingest` first.")
 
 
 def cmd_fetch(args, settings):
@@ -73,15 +80,17 @@ def cmd_ingest(args, settings):
         "reasoning_model": settings.reasoning_model, "embedding_model": data.embedding_model,
         "documents": len(data.documents), "chunks": len(data.chunks),
         "entities": len(data.entities), "relations": len(data.relations),
-        "rejected_relations": len(rejected), "merges": len(data.merges),
+        "rejected_relations": sum(r["reason"] != "passage_failed" for r in rejected),
+        "failed_passages": sum(r["reason"] == "passage_failed" for r in rejected),
+        "merges": len(data.merges),
         "cost_usd": round(llm.spent_usd, 4),
     }
     (raw / "ingest_stats.json").write_text(json.dumps(stats, indent=2) + "\n")
     print(json.dumps(stats, indent=2))
 
 
-def cmd_build_sample(args, settings):
-    from .sample import build
+def cmd_build_demo(args, settings):
+    from .demo import build
 
     build(settings, make_embedder(settings.embedding_model))
 
@@ -97,6 +106,9 @@ def cmd_load_neo4j(args, settings):
 
     data = GraphData.model_validate_json(settings.snapshot_path.read_text())
     store = Neo4jStore(settings.neo4j_uri, settings.neo4j_user, settings.neo4j_password)
+    if args.if_empty and not store.is_empty():
+        print("Neo4j already holds a graph; leaving it. Drop --if-empty to replace it.")
+        return
     store.save(data)
     store.close()
     print(f"Loaded {len(data.entities)} entities and {len(data.relations)} relations into Neo4j")
@@ -115,7 +127,9 @@ def cmd_ask(args, settings):
 def cmd_record(args, settings):
     """Run the demo questions in every mode and keep exactly what came back."""
     questions = yaml.safe_load((ROOT / "corpus" / "demo_questions.yaml").read_text())
-    store, embedder = open_store(settings), make_embedder(settings.embedding_model)
+    store = open_store(settings)
+    _require_extracted(store)
+    embedder = make_embedder(settings.embedding_model)
     _confirm_cost(
         cost_of(settings.reasoning_model, 3000, 600) * len(questions) * len(MODES),
         settings, args.yes,
@@ -123,10 +137,16 @@ def cmd_record(args, settings):
     llm = _llm(settings)
     recorded = []
     for i, question in enumerate(questions, start=1):
-        results = {
-            mode: ask(store, embedder, llm, settings, question, mode).model_dump()
-            for mode in MODES
-        }
+        try:
+            results = {
+                mode: ask(store, embedder, llm, settings, question, mode).model_dump()
+                for mode in MODES
+            }
+        except SpendCapExceeded:
+            raise
+        except LLMError as error:
+            print(f"skipped {question!r}: {error}")
+            continue
         recorded.append({"id": f"q{i}", "question": question, "results": results})
         print(f"recorded {i}/{len(questions)}: {question}")
     out = {
@@ -151,6 +171,7 @@ def cmd_export_web(args, settings):
 def cmd_eval(args, settings):
     from .evaluate import run
 
+    _require_extracted(open_store(settings))
     run(settings, _llm(settings), args.yes)
 
 
@@ -175,9 +196,10 @@ def main(argv: list[str] | None = None) -> None:
 
     add("fetch-corpus", cmd_fetch, "download the Wikipedia articles")
     add("ingest", cmd_ingest, "build the graph from the corpus (paid)", yes=True)
-    add("build-sample", cmd_build_sample, "rebuild the hand-written sample graph and replays")
+    add("build-demo", cmd_build_demo, "rebuild the scripted demo graph and answers")
     add("eval-retrieval", cmd_eval_retrieval, "measure vector evidence recall (no key needed)")
-    add("load-neo4j", cmd_load_neo4j, "copy the snapshot into Neo4j")
+    p = add("load-neo4j", cmd_load_neo4j, "replace the Neo4j graph with the snapshot")
+    p.add_argument("--if-empty", action="store_true", help="only when Neo4j holds no graph")
     p = add("ask", cmd_ask, "ask one question (paid)")
     p.add_argument("question")
     p.add_argument("--mode", choices=MODES, default="hybrid")

@@ -2,6 +2,13 @@
  "date": "2026-12-23",
  "embedding_model": "BAAI/bge-small-en-v1.5",
  "chunks": 311,
+ "needs_two_passages": [
+  "m04",
+  "m05",
+  "m08",
+  "m09",
+  "m10"
+ ],
  "rows": [
   {
    "id": "s01",

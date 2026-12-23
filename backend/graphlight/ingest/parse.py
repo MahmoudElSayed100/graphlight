@@ -28,6 +28,8 @@ def parse(filename: str, data: bytes, max_bytes: int, max_chars: int) -> str:
             raise UploadError("The file looks binary, not text.")
     else:
         raise UploadError("Only PDF, TXT and Markdown files are supported.")
+    # PDFs can yield lone surrogates, which cannot be encoded or sent anywhere.
+    text = text.encode("utf-8", "replace").decode("utf-8")
     if not text.strip():
         raise UploadError("No text could be read from the file.")
     if len(text) > max_chars:
